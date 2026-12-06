@@ -6,19 +6,22 @@ Inputs (public NASA LRO data, see SOURCES.md), all in data-cache/:
   avgvisib_75s_120m_201608.img         LOLA average sun visibility, 120 m/px
   avgvisib_75s_120m_201608_earth.img   LOLA average Earth visibility, 120 m/px
   diviner_prp_south.npz                Diviner polar resource product (tools/fetch_diviner.py)
+  wac_south_100m_crop.npy              LROC WAC south polar mosaic, 100 m/px (tools/fetch_wac.py)
   names/MOON_nomenclature_center_pts.zip  IAU lunar feature names (USGS Gazetteer)
 
 Output (project root):
   tileset.json     3D Tiles 1.1 tileset: schema, tileset metadata, per-tile metadata,
                    statistics, 3DTILES_ellipsoid (Moon sphere, 1737.4 km)
-  tiles/L/X/Y.glb  terrain mesh per tile (glTF 2.0, KHR_mesh_quantization normals,
-                   two custom per-vertex layer attributes)
+  tiles/L/X/Y.glb  terrain mesh per tile (glTF 2.0, KHR_mesh_quantization normals and texture
+                   coordinates, two custom per-vertex layer attributes, and a 256 x 256 grayscale
+                   JPEG of the LROC WAC mosaic as the base color texture)
   names.json/.js   IAU feature names inside the map square
   build-report.json  checks run during the build
 
 Usage:  python -I tools/build_tiles.py
 To open index.html straight from disk afterwards, run  python -I tools/make_offline.py
 """
+import io
 import json
 import math
 import struct
@@ -28,6 +31,8 @@ import zipfile
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
+from scipy.ndimage import map_coordinates
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data-cache"
@@ -41,6 +46,8 @@ CS = 2 * B / M           # finest cell size (m)
 COLD_TRAP_K = 110.0      # annual max temperature below which water ice is stable at the surface
 GENTLE_DEG = 10.0        # slope limit used for the "gentle ground" share
 YSIGN = 1.0              # set by check_projection()
+TEX = 256                # photo texture size per tile (pixels)
+PHOTO_GAMMA = 0.6        # brightens the dark polar ground; 1.0 would be linear in reflectance
 
 
 # ---------------------------------------------------------------- projection
@@ -226,6 +233,75 @@ def load_inputs(report):
     return g, dem
 
 
+# ---------------------------------------------------------------- photo (LROC WAC mosaic)
+class Photo:
+    """The LROC WAC south polar mosaic crop (tools/fetch_wac.py) as a pyramid of 2 x 2 means,
+    sampled bilinearly from the level whose pixels are just finer than what is asked for."""
+
+    def __init__(self):
+        meta = json.loads((CACHE / "wac_south_100m_crop.source.json").read_text())
+        a = np.load(CACHE / "wac_south_100m_crop.npy").astype(np.float32)
+        a = np.where(np.isfinite(a) & (a > 0), a, 0.0).astype(np.float32)
+        self.meta = meta
+        self.scale = float(meta["map_scale_m"])
+        self.r0, self.c0 = meta["rows"][0], meta["cols"][0]
+        self.offl, self.offs = meta["line_projection_offset"], meta["sample_projection_offset"]
+        self.white = float(np.percentile(a[a > 0][::97], 99.5))   # reflectance shown as white
+        self.levels = [a]
+        while len(self.levels) < 6:
+            b = self.levels[-1]
+            h, w = b.shape[0] // 2 * 2, b.shape[1] // 2 * 2
+            self.levels.append(b[:h, :w].reshape(h // 2, 2, w // 2, 2).mean((1, 3)))
+        self.sx, self.sy = 1.0, 1.0   # axis signs, set by check_photo()
+
+    def pix(self, x, y):
+        """Fractional (row, col) in the level-0 crop for stereographic x, y (m)."""
+        return (self.offl - self.sy * np.asarray(y) / self.scale - self.r0,
+                self.offs + self.sx * np.asarray(x) / self.scale - self.c0)
+
+    def sample(self, x, y, size_m):
+        k = 0
+        while k + 1 < len(self.levels) and self.scale * 2 ** (k + 1) <= size_m:
+            k += 1
+        r, c = self.pix(x, y)
+        f = 2 ** k
+        return map_coordinates(self.levels[k], [(r + 0.5) / f - 0.5, (c + 0.5) / f - 0.5], order=1, mode="nearest")
+
+    def to_u8(self, v):
+        return np.clip(np.rint(255 * np.clip(v / self.white, 0, 1) ** PHOTO_GAMMA), 0, 255).astype(np.uint8)
+
+    def tile_jpeg(self, L, tx, ty):
+        w = 2 * B / 2 ** L
+        t = (np.arange(TEX) + 0.5) / TEX * w
+        X, Y = np.meshgrid(-B + tx * w + t, B - ty * w - t)   # image row 0 = the tile's top (largest y)
+        img = self.to_u8(self.sample(X.ravel(), Y.ravel(), w / TEX).reshape(TEX, TEX))
+        buf = io.BytesIO()
+        Image.fromarray(img, "L").save(buf, "JPEG", quality=82, optimize=True)
+        return buf.getvalue()
+
+
+def check_photo(photo: Photo, g):
+    """Pick the mosaic's axis signs by matching its brightness to LOLA's average sunlight per cell:
+    ground in permanent shadow is black in the photos, ground lit most of the time is bright."""
+    k = np.arange(M) + 0.5
+    X, Y = np.meshgrid(-B + k * CS, B - k * CS)
+    sun = g["sun_mean"].ravel()
+    psr = g["psr_mean"].ravel() > 0.9
+    scores = {}
+    for sx in (1.0, -1.0):
+        for sy in (1.0, -1.0):
+            photo.sx, photo.sy = sx, sy
+            v = photo.sample(X.ravel(), Y.ravel(), CS)
+            scores[(sx, sy)] = {"corr_with_lola_sunlight": float(np.corrcoef(v, sun)[0, 1]),
+                                "mean_in_permanent_shadow": float(v[psr].mean()),
+                                "mean_elsewhere": float(v[~psr].mean())}
+    best = max(scores, key=lambda s: scores[s]["corr_with_lola_sunlight"])
+    photo.sx, photo.sy = best
+    return {"chosen_signs": list(best), "white_reflectance": photo.white, "gamma": PHOTO_GAMMA,
+            "candidates": {f"{a:+.0f},{b:+.0f}": v for (a, b), v in scores.items()},
+            "source": {k2: photo.meta[k2] for k2 in ("product_id", "product_version", "url", "sha256_of_range")}}
+
+
 # ---------------------------------------------------------------- levels
 def coarsen(a, how):
     v = a.reshape(a.shape[0] // 2, 2, a.shape[1] // 2, 2)
@@ -288,6 +364,8 @@ def tile_mesh(lat, tx, ty, skirt):
     A = lat["A"][j0:j0 + N + 1, i0:i0 + N + 1].reshape(-1, 4)
     Bq = lat["B"][j0:j0 + N + 1, i0:i0 + N + 1].reshape(-1, 4)
     W = N + 1
+    jj, ii = np.meshgrid(np.arange(W), np.arange(W), indexing="ij")
+    UV = np.stack([ii.ravel() / N, jj.ravel() / N], -1)   # u along x, v down from the tile's top edge
     idx = []
     for j in range(N):
         for i in range(N):
@@ -308,42 +386,48 @@ def tile_mesh(lat, tx, ty, skirt):
     base = len(P)
     up = P[ring] / np.linalg.norm(P[ring], axis=1, keepdims=True)
     P = np.vstack([P, P[ring] - up * skirt]); Nn = np.vstack([Nn, Nn[ring]])
-    A = np.vstack([A, A[ring]]); Bq = np.vstack([Bq, Bq[ring]])
+    A = np.vstack([A, A[ring]]); Bq = np.vstack([Bq, Bq[ring]]); UV = np.vstack([UV, UV[ring]])
     sk = []
     for k in range(len(ring) - 1):
         a, b_ = ring[k], ring[k + 1]
         a2, b2 = base + k, base + k + 1
         sk += [a, a2, b_, b_, a2, b2]
     idx = np.vstack([idx, np.array(sk, np.int64).reshape(-1, 3)])
-    return P, Nn, A, Bq, idx
+    return P, Nn, A, Bq, UV, idx
 
 
-def write_glb(path, P, Nn, A, Bq, idx):
+def write_glb(path, P, Nn, A, Bq, UV, idx, jpeg):
     center = (P.min(0) + P.max(0)) / 2
     rel = P - center
     # glTF is y-up; 3D Tiles content is rotated y-up -> z-up by the viewer: (x, y, z)body = (X, -Z, Y)gltf
     pos = np.stack([rel[:, 0], rel[:, 2], -rel[:, 1]], -1).astype(np.float32)
     nq = np.clip(np.rint(np.stack([Nn[:, 0], Nn[:, 2], -Nn[:, 1]], -1) * 127), -127, 127).astype(np.int8)
     nq4 = np.zeros((len(nq), 4), np.int8); nq4[:, :3] = nq
+    uvq = np.clip(np.rint(UV * 65535), 0, 65535).astype(np.uint16)
     n = len(pos)
     parts = [pos.tobytes(), nq4.tobytes(), A.astype(np.uint8).tobytes(), Bq.astype(np.uint8).tobytes(),
-             pad4(idx.astype(np.uint16).tobytes())]
+             pad4(idx.astype(np.uint16).tobytes()), uvq.tobytes(), pad4(jpeg)]
     views, off = [], 0
     for k, p in enumerate(parts):
-        v = {"buffer": 0, "byteOffset": off, "byteLength": len(p)}
+        v = {"buffer": 0, "byteOffset": off, "byteLength": len(jpeg) if k == 6 else len(p)}
         if k == 1:
             v["byteStride"] = 4
-        v["target"] = 34963 if k == 4 else 34962
+        if k != 6:
+            v["target"] = 34963 if k == 4 else 34962
         views.append(v); off += len(p)
     gltf = {
         "asset": {"version": "2.0", "generator": "so-lunar-water-viewer tools/build_tiles.py"},
         "extensionsUsed": ["KHR_mesh_quantization"], "extensionsRequired": ["KHR_mesh_quantization"],
         "scene": 0, "scenes": [{"nodes": [0]}],
         "nodes": [{"mesh": 0, "translation": [float(center[0]), float(center[2]), float(-center[1])]}],
-        "meshes": [{"primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1, "_LAYERS_A": 2, "_LAYERS_B": 3},
+        "meshes": [{"primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1, "_LAYERS_A": 2, "_LAYERS_B": 3,
+                                                   "TEXCOORD_0": 5},
                                     "indices": 4, "material": 0}]}],
-        "materials": [{"pbrMetallicRoughness": {"baseColorFactor": [0.77, 0.77, 0.77, 1], "metallicFactor": 0,
-                                                "roughnessFactor": 1}, "doubleSided": True}],
+        "materials": [{"name": "LROC WAC mosaic", "pbrMetallicRoughness": {
+            "baseColorTexture": {"index": 0}, "metallicFactor": 0, "roughnessFactor": 1}, "doubleSided": True}],
+        "images": [{"bufferView": 6, "mimeType": "image/jpeg"}],
+        "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}],
+        "textures": [{"sampler": 0, "source": 0}],
         "buffers": [{"byteLength": off}],
         "bufferViews": views,
         "accessors": [
@@ -353,6 +437,7 @@ def write_glb(path, P, Nn, A, Bq, idx):
             {"bufferView": 2, "componentType": 5121, "normalized": True, "count": n, "type": "VEC4"},
             {"bufferView": 3, "componentType": 5121, "normalized": True, "count": n, "type": "VEC4"},
             {"bufferView": 4, "componentType": 5123, "count": int(idx.size), "type": "SCALAR"},
+            {"bufferView": 5, "componentType": 5123, "normalized": True, "count": n, "type": "VEC2"},
         ],
     }
     js = pad4(json.dumps(gltf, separators=(",", ":")).encode(), b" ")
@@ -414,7 +499,7 @@ SCHEMA = {
     "id": "so_lunar_south_pole",
     "name": "Space Ocean lunar south pole water layers",
     "description": "Per-tile summaries of public NASA LRO data (LOLA, Diviner) for the lunar south pole.",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "classes": {
         "tileset": {
             "name": "Tileset",
@@ -489,6 +574,12 @@ def main():
     NAMES = load_names()
     names_xy = np.array([ll_to_xy(f["lat"], f["lon"]) for f in NAMES], np.float64)
     report["names"] = len(NAMES)
+    photo = Photo()
+    report["photo"] = check_photo(photo, g)
+    print("photo check:", {k: report["photo"][k] for k in ("chosen_signs", "candidates")}, flush=True)
+    if report["photo"]["candidates"]["%+.0f,%+.0f" % tuple(report["photo"]["chosen_signs"])]["corr_with_lola_sunlight"] < 0.3:
+        raise SystemExit("The LROC mosaic does not line up with LOLA sunlight; stop and check its projection.")
+    jpeg_bytes = 0
 
     # sanity: Shackleton's centre should be low and almost all in permanent shadow
     sh = next((f for f in NAMES if f["name"] == "Shackleton"), None)
@@ -504,11 +595,13 @@ def main():
     stats = {}
 
     def node(L, tx, ty, lat):
-        nonlocal total_bytes, count
+        nonlocal total_bytes, count, jpeg_bytes
         rel = f"tiles/{L}/{tx}/{ty}.glb"
         skirt = max(300.0, lat[L]["spacing"])
-        P, Nn, A, Bq, idx = tile_mesh(lat[L], tx, ty, skirt)
-        data = write_glb(ROOT / rel, P, Nn, A, Bq, idx)
+        P, Nn, A, Bq, UV, idx = tile_mesh(lat[L], tx, ty, skirt)
+        jpeg = photo.tile_jpeg(L, tx, ty)
+        jpeg_bytes += len(jpeg)
+        data = write_glb(ROOT / rel, P, Nn, A, Bq, UV, idx, jpeg)
         total_bytes += len(data); count += 1
         props = tile_stats(g, L, tx, ty, names_xy)
         for kk, v in props.items():
@@ -528,7 +621,7 @@ def main():
 
     built = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     tileset = {
-        "asset": {"version": "1.1", "tilesetVersion": "1.0.0"},
+        "asset": {"version": "1.1", "tilesetVersion": "1.1.0"},
         "extensionsUsed": ["3DTILES_ellipsoid"],
         "extensions": {"3DTILES_ellipsoid": {"body": "MOON", "radii": [R, R, R]}},
         "schema": SCHEMA,
@@ -540,6 +633,7 @@ def main():
                 "LOLA permanent shadow, sun and Earth visibility 75S 120 m (Mazarico et al. 2011, Icarus 211): https://pgda.gsfc.nasa.gov/products/69",
                 "Diviner polar resource product, south (D. A. Paige, UCLA), NASA PDS: https://pds-geosciences.wustl.edu/lro/urn-nasa-pds-lro_diviner_derived1/data_derived_prp/",
                 "IAU lunar feature names, USGS Gazetteer of Planetary Nomenclature: https://planetarynames.wr.usgs.gov/",
+                "Photo texture: LROC WAC global mosaic, south polar stereographic 100 m (WAC_GLOBAL_P900S0000_100M v1.3), NASA/GSFC/Arizona State University, NASA PDS: https://data.lroc.im-ldi.com/lroc/view_rdr_product/WAC_GLOBAL_P900S0000_100M",
             ]}},
         "statistics": {"classes": {"tile": {"count": count, "properties": {
             k: {"min": v[0], "max": v[1]} for k, v in stats.items()}}}},
@@ -550,7 +644,7 @@ def main():
     (ROOT / "tileset.json").write_bytes(tjs)
     (ROOT / "names.json").write_text(json.dumps(NAMES, indent=0))
     (ROOT / "names.js").write_text("window.SO_NAMES=" + json.dumps(NAMES, separators=(",", ":")) + ";\n")
-    report.update({"tiles": count, "glb_bytes": total_bytes, "tileset_json_bytes": len(tjs), "finished_utc": built,
+    report.update({"tiles": count, "glb_bytes": total_bytes, "photo_jpeg_bytes": jpeg_bytes, "tileset_json_bytes": len(tjs), "finished_utc": built,
                    "cell_size_m": CS, "levels": LEVELS, "vertices_per_tile_edge": N + 1})
     (ROOT / "build-report.json").write_text(json.dumps(report, indent=2))
     print(json.dumps({k: report[k] for k in ("tiles", "glb_bytes", "tileset_json_bytes")}), flush=True)

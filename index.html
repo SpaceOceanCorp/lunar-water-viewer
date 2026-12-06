@@ -61,6 +61,25 @@
 	ul.src { padding-left: 18px; font-size: 12px; word-break: break-word; }
 	a { color: var(--water); }
 	.note { font-size: 12px; color: var(--dim); border-left: 2px solid var(--line); padding-left: 8px; }
+	.btn.on { border-color: var(--water); color: var(--water); }
+	#pins { position: absolute; inset: 0; pointer-events: none; }
+	.pin { position: absolute; left: 0; top: 0; display: none; pointer-events: auto; background: none; border: 0; padding: 0; margin: -8px 0 0 -8px; cursor: pointer; color: var(--c); font: 600 11px/1 Montserrat, "Segoe UI", system-ui, sans-serif; }
+	.pin span { position: absolute; left: 19px; top: calc(3px + var(--ly, 0px)); white-space: nowrap; text-shadow: 0 0 3px #000, 0 0 2px #000, 0 0 1px #000; }
+	.pin.nolabel span { display: none; }
+	.pin:hover span, .pin:focus-visible span, .pin.on span { display: block; z-index: 2; }
+	.pin.on .mk { outline: 2px solid var(--water); outline-offset: 3px; }
+	.mk { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 2px solid #0a0a0b; box-shadow: 0 0 0 1px var(--c); vertical-align: -2px; }
+	.mk-impact { background: #0a0a0b; border: 3px solid var(--c); box-shadow: 0 0 0 1px #0a0a0b; }
+	.mk-planned { background: rgba(10,10,11,.55); border: 2px dashed var(--c); box-shadow: 0 0 0 1px #0a0a0b; }
+	.mk-artemis { border-radius: 2px; transform: rotate(45deg) scale(.86); }
+	.mk-quake { box-shadow: 0 0 0 2px #0a0a0b, 0 0 0 4px var(--c); width: 10px; height: 10px; margin: 2px; }
+	#siteList li.grp { margin: 10px 0 2px; color: var(--text); font-size: 13px; }
+	#siteList li.grp .mk { margin-right: 4px; }
+	button.site.small { padding: 5px 9px; margin: 2px 0; }
+	#siteCard h3 { font-size: 15px; margin: 4px 0 2px; }
+	#siteCard h3 .mk { margin-right: 4px; }
+	#siteCard p.kind { color: var(--text); margin-top: 0; }
+	#siteCard table { margin: 6px 0; }
 	@media (max-width: 1100px) { #app { grid-template-columns: 1fr; grid-template-rows: 60vh auto auto; } #view { grid-row: 1; } aside { border: 0; border-top: 1px solid var(--line); } }
 </style>
 </head>
@@ -74,6 +93,7 @@
 			<li>Pick what to color the ground by.</li>
 			<li>Click anywhere on the ground to read that spot and its tile.</li>
 			<li>Use <b>Find sites</b> to rank places that have ice and sunlight close together.</li>
+			<li>Click a pin to read about a landing, a planned mission or a moonquake.</li>
 		</ol>
 
 		<h2>Color the map by</h2>
@@ -96,15 +116,25 @@
 		<ul class="sites" id="sites"><li><p>Loading the tile summaries...</p></li></ul>
 		<p class="note">A high score means the tile holds icy ground and a well-lit spot near each other. This ranks areas about 19 km wide, not landing spots, and it is not a mission planning tool.</p>
 
-		<h2>Light</h2>
-		<label class="row" title="Height of the light above the horizon. At the real pole the Sun never rises more than about 1.5 degrees."><span class="tip">Light height</span><input id="lightEl" type="range" min="2" max="80" value="35"><span id="lightElVal"></span></label>
-		<label class="row" title="Direction the light comes from, as a longitude on the Moon."><span class="tip">Light from</span><input id="lightAz" type="range" min="0" max="359" value="200"><span id="lightAzVal"></span></label>
-		<p class="note">This light is only for seeing the shape of the ground. Real sunlight and shadow are in the "Sunlight" and "Permanent shadow" colors.</p>
+		<h2>Landings, plans and moonquakes</h2>
+		<label><input type="checkbox" id="showSites" checked> Show them on the map</label>
+		<p>Where spacecraft came down near the pole, where missions plan to land, NASA's candidate regions for the first crewed landing, and a moonquake the Apollo seismometers recorded. Click a pin or a name for details.</p>
+		<ul class="sites" id="siteList"></ul>
+		<p class="note">Planned landings, the Artemis III regions and the moonquake are shown at approximate places; each one says why.</p>
+
+		<h2>Light and height</h2>
+		<button class="btn" id="sunNow" type="button" title="Point the light where the Sun is at this minute.">Real Sun now</button>
+		<p class="note" id="sunNowText" aria-live="polite"></p>
+		<label class="row" title="Height of the light above the horizon at the pole. At the real pole the Sun never rises more than about 1.6 degrees."><span class="tip">Light height</span><input id="lightEl" type="range" min="-2" max="80" step="0.1" value="35"><span id="lightElVal"></span></label>
+		<label class="row" title="Direction the light comes from, as a longitude on the Moon."><span class="tip">Light from</span><input id="lightAz" type="range" min="0" max="359.9" step="0.1" value="200"><span id="lightAzVal"></span></label>
+		<label class="row" title="Makes hills and craters taller so their shape is easier to see. The heights in the readouts stay true."><span class="tip">Height stretch</span><input id="exag" type="range" min="1" max="5" step="0.5" value="1"><span id="exagVal"></span></label>
+		<p class="note">This light is for seeing the shape of the ground. "Real Sun now" points it where the Sun is at this minute, worked out on this page and checked against NASA JPL Horizons. Slopes are shaded the way the Sun shades them, but the light casts no shadows, so for real shadow use the "Sunlight" and "Permanent shadow" colors.</p>
 	</aside>
 
 	<main id="view">
 		<div id="labels"></div>
 		<div id="marker"></div>
+		<div id="pins"></div>
 		<div id="viewTools">
 			<label><input type="checkbox" id="showNames" checked> Place names</label>
 			<button class="btn" id="resetView" title="Go back to the view straight above the pole.">Reset view</button>
@@ -118,7 +148,8 @@
 
 	<aside class="right">
 		<h2>Selected place</h2>
-		<p id="detailsHint">Click the ground, or a site in the list, to see its numbers here. Hover any underlined word for what it means.</p>
+		<p id="detailsHint">Click the ground, a pin, or a name in a list, to see its numbers here. Hover any underlined word for what it means.</p>
+		<div id="siteCard" hidden></div>
 		<div id="details" hidden>
 			<table id="pointTable"></table>
 			<h2>This tile's summary</h2>
@@ -127,7 +158,7 @@
 		</div>
 
 		<h2>What this is, and is not</h2>
-		<p>A research view of public data, made to compare places. It is not a mission planning tool. Space Ocean is not affiliated with or endorsed by NASA, the USGS or the IAU.</p>
+		<p>A research view of public data, made to compare places. It is not a mission planning tool. Space Ocean is not affiliated with or endorsed by NASA, the USGS, the IAU or any mission shown.</p>
 		<ul class="src">
 			<li><b>Ice</b> layers come from a temperature model (Diviner). They show where ice <i>can</i> last, not proof that ice is there.</li>
 			<li>Grid sizes differ: elevation 80 m, shadow and sunlight 120 m, temperature about 500 m. The map shows them averaged to about 600 m.</li>
@@ -142,10 +173,18 @@
 				<li>Place names: IAU, via the USGS Gazetteer of Planetary Nomenclature.</li>
 			</ul>
 			<p>Data from NASA's Planetary Data System and Goddard's PGDA. Built <span id="built">(loading)</span>.</p>
+			<p>Pins on the map:</p>
+			<ul class="src">
+				<li>Landing, impact and planned mission places and dates: Space Exploration History data by Olaf Frohn, <a href="https://github.com/ofrohn/seh" target="_blank" rel="noopener">github.com/ofrohn/seh</a>, BSD 3-Clause license (copyright notice in <code>licenses/seh.LICENSE.txt</code>).</li>
+				<li>IM-2 landing site: LROC, NASA/GSFC/Arizona State University.</li>
+				<li>Artemis III candidate regions: NASA, 28 October 2024.</li>
+				<li>Moonquake: Apollo Seismic Event Catalog (Nakamura 1979), NASA PDS Geosciences Node.</li>
+				<li>Sun position: J. Meeus, Astronomical Algorithms (1998), checked against NASA JPL Horizons.</li>
+			</ul>
 		</details>
 		<details>
 			<summary>About the map format</summary>
-			<p>The map is a standard 3D Tiles 1.1 tileset (<code>tileset.json</code> plus one glTF file per tile). Each tile carries its summary numbers as tile metadata, described by a schema in the same file, and the file sets the Moon's size with the <code>3DTILES_ellipsoid</code> extension. It passes the CesiumGS 3D Tiles validator (3d-tiles-validator) with no errors; the reports are in the <code>checks</code> folder of the repository.</p>
+			<p>The map is a standard 3D Tiles 1.1 tileset (<code>tileset.json</code> plus one glTF file per tile). Each tile carries its summary numbers as tile metadata, described by a schema in the same file, and the file sets the Moon's size with the <code>3DTILES_ellipsoid</code> extension. Each tile also carries a grayscale LRO camera picture of its ground as its glTF base color texture. It passes the CesiumGS 3D Tiles validator (3d-tiles-validator) with no errors; the reports are in the <code>checks</code> folder of the repository.</p>
 			<p>The open-source NASA-AMMOS 3DTilesRendererJS draws the ground. That library does not read tile metadata yet, so this page reads the numbers from <code>tileset.json</code> itself.</p>
 			<p>The page, the tileset and the tools that build it from the NASA files are open source (Apache 2.0): <a href="https://github.com/SpaceOceanCorp/lunar-water-viewer" target="_blank" rel="noopener">github.com/SpaceOceanCorp/lunar-water-viewer</a>. To cite it: DOI <a href="https://doi.org/10.5281/zenodo.24884616" target="_blank" rel="noopener">10.5281/zenodo.24884616</a>.</p>
 		</details>
@@ -153,6 +192,7 @@
 </div>
 <noscript><p style="padding:20px">This viewer needs JavaScript and WebGL.</p></noscript>
 <script src="names.js"></script>
+<script src="sites.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

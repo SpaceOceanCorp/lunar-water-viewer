@@ -1,0 +1,230 @@
+{
+ "built": "2026-12-06T05:45:22Z",
+ "sources": {
+  "seh": {
+   "url": "https://raw.githubusercontent.com/ofrohn/seh/00d5fa184ff3cbefa61f8827bd13f18ed9f15637/data/probes.js",
+   "sha256": "c78ba0a8132a3369bd0eb425e479d798770aab8c4fe76b2bc150111e82f810a6"
+  },
+  "quakes": {
+   "url": "https://pds-geosciences.wustl.edu/Lunar/urn-nasa-pds-apollo_seismic_event_catalog/data/nakamura_1979_sm_locations.csv",
+   "sha256": "151307757fd66017c3e71dda2db27be4f27c58012a869b56763c0305d86759b5"
+  }
+ },
+ "sites": [
+  {
+   "id": "novac-td",
+   "kind": "landed",
+   "name": "IM-1 Odysseus",
+   "date": "2024-02-22",
+   "lat": -80.13,
+   "lon": 1.44,
+   "approx": false,
+   "note": "First commercial lunar landing. Odysseus landed near Malapert A and came to rest tipped on its side.",
+   "source": "Space Exploration History data (Olaf Frohn)",
+   "sourceUrl": "https://github.com/ofrohn/seh/blob/00d5fa184ff3cbefa61f8827bd13f18ed9f15637/data/probes.js"
+  },
+  {
+   "id": "prime1-td",
+   "kind": "landed",
+   "name": "IM-2 Athena",
+   "date": "2025-03-06",
+   "lat": -84.78,
+   "lon": 29.13,
+   "approx": false,
+   "note": "Intuitive Machines lander on Mons Mouton. Shown at the intended landing site published by the LROC team; Athena came to rest on its side in a small crater near it.",
+   "source": "LROC, NASA/GSFC/Arizona State University",
+   "sourceUrl": "https://www.lroc.asu.edu/images/1401"
+  },
+  {
+   "id": "lunarprospector-imp",
+   "kind": "impact",
+   "name": "Lunar Prospector",
+   "date": "1999-07-31",
+   "lat": -87.7,
+   "lon": 42.35,
+   "approx": false,
+   "note": "Crashed on purpose into a permanently shadowed crater near the south pole at the end of its mission, to look for water vapor in the plume.",
+   "source": "Space Exploration History data (Olaf Frohn)",
+   "sourceUrl": "https://github.com/ofrohn/seh/blob/00d5fa184ff3cbefa61f8827bd13f18ed9f15637/data/probes.js"
+  },
+  {
+   "id": "chandrayaan1-imp",
+   "kind": "impact",
+   "name": "Chandrayaan-1 Moon Impact Probe",
+   "date": "2008-11-14",
+   "lat": -89,
+   "lon": -30,
+   "approx": false,
+   "note": "Moon Impact Probe released by India's Chandrayaan-1 orbiter; it struck near Shackleton crater.",
+   "source": "Space Exploration History data (Olaf Frohn)",
+   "sourceUrl": "https://github.com/ofrohn/seh/blob/00d5fa184ff3cbefa61f8827bd13f18ed9f15637/data/probes.js"
+  },
+  {
+   "id": "lcross-imp-centaur",
+   "kind": "impact",
+   "name": "LCROSS (Centaur upper stage)",
+   "date": "2009-10-09",
+   "lat": -84.678,
+   "lon": -48.725,
+   "approx": false,
+   "note": "Crashed on purpose into permanently shadowed ground in Cabeus crater. The plume held water, about 5.6% by mass (Colaprete et al. 2010, Science 330, 463).",
+   "source": "Space Exploration History data (Olaf Frohn)",
+   "sourceUrl": "https://github.com/ofrohn/seh/blob/00d5fa184ff3cbefa61f8827bd13f18ed9f15637/data/probes.js"
+  },
+  {
+   "id": "lcross-imp-shepherding",
+   "kind": "impact",
+   "name": "LCROSS (Shepherding spacecraft)",
+   "date": "2009-10-09",
+   "lat": -84.72,
+   "lon": -49.62,
+   "approx": false,
+   "note": "Crashed on purpose into permanently shadowed ground in Cabeus crater. The plume held water, about 5.6% by mass (Colaprete et al. 2010, Science 330, 463).",
+   "source": "Space Exploration History data (Olaf Frohn)",
+   "sourceUrl": "https://github.com/ofrohn/seh/blob/00d5fa184ff3cbefa61f8827bd13f18ed9f15637/data/probes.js"
+  },
+  {
+   "id": "viper-planned",
+   "kind": "planned",
+   "name": "VIPER",
+   "date": "2027",
+   "lat": -85.2752,
+   "lon": 53.2725,
+   "approx": true,
+   "place": "Nobile",
+   "note": "NASA rover, to be carried by a Blue Origin lander, to map water ice. The source places it at Nobile crater; the pin is the crater center.",
+   "source": "Space Exploration History data (Olaf Frohn)",
+   "sourceUrl": "https://github.com/ofrohn/seh/blob/00d5fa184ff3cbefa61f8827bd13f18ed9f15637/data/probes.js"
+  },
+  {
+   "id": "chandrayaan4-planned",
+   "kind": "planned",
+   "name": "Chandrayaan-4",
+   "date": "2028",
+   "lat": -84.6,
+   "lon": 31,
+   "approx": true,
+   "place": "Mons Mouton",
+   "note": "Planned Indian sample-return mission. The source places it at Mouton; the pin is the center of Mons Mouton.",
+   "source": "Space Exploration History data (Olaf Frohn)",
+   "sourceUrl": "https://github.com/ofrohn/seh/blob/00d5fa184ff3cbefa61f8827bd13f18ed9f15637/data/probes.js"
+  },
+  {
+   "id": "lupex-td",
+   "kind": "planned",
+   "name": "Chandrayaan-5 / LUPEX",
+   "date": "2030",
+   "lat": -89.45,
+   "lon": -137.15,
+   "approx": false,
+   "note": "Planned Indian and Japanese lander and rover to study water ice near the pole. Date and site as listed in the source.",
+   "source": "Space Exploration History data (Olaf Frohn)",
+   "sourceUrl": "https://github.com/ofrohn/seh/blob/00d5fa184ff3cbefa61f8827bd13f18ed9f15637/data/probes.js"
+  },
+  {
+   "id": "artemis3-de-gerlache",
+   "kind": "artemis",
+   "name": "Artemis III: de Gerlache Rim 2",
+   "date": "",
+   "lat": -88.4849,
+   "lon": -88.3447,
+   "approx": true,
+   "place": "de Gerlache",
+   "note": "NASA candidate landing region for the first crewed landing near the south pole, listed in no priority order. NASA's release gives names, not outlines; the pin is the center of de Gerlache, the IAU feature the region is named after, so the region itself lies near it.",
+   "source": "NASA news release, 28 Oct 2024",
+   "sourceUrl": "https://www.nasa.gov/news-release/nasa-provides-update-on-artemis-iii-moon-landing-regions/"
+  },
+  {
+   "id": "artemis3-haworth",
+   "kind": "artemis",
+   "name": "Artemis III: Haworth",
+   "date": "",
+   "lat": -87.45,
+   "lon": -5.17,
+   "approx": true,
+   "place": "Haworth",
+   "note": "NASA candidate landing region for the first crewed landing near the south pole, listed in no priority order. NASA's release gives names, not outlines; the pin is the center of Haworth, the IAU feature the region is named after, so the region itself lies near it.",
+   "source": "NASA news release, 28 Oct 2024",
+   "sourceUrl": "https://www.nasa.gov/news-release/nasa-provides-update-on-artemis-iii-moon-landing-regions/"
+  },
+  {
+   "id": "artemis3-mons-malapert",
+   "kind": "artemis",
+   "name": "Artemis III: Malapert Massif",
+   "date": "",
+   "lat": -85.98,
+   "lon": -1.67,
+   "approx": true,
+   "place": "Mons Malapert",
+   "note": "NASA candidate landing region for the first crewed landing near the south pole, listed in no priority order. NASA's release gives names, not outlines; the pin is the center of Mons Malapert, the IAU feature the region is named after, so the region itself lies near it.",
+   "source": "NASA news release, 28 Oct 2024",
+   "sourceUrl": "https://www.nasa.gov/news-release/nasa-provides-update-on-artemis-iii-moon-landing-regions/"
+  },
+  {
+   "id": "artemis3-mons-mouton",
+   "kind": "artemis",
+   "name": "Artemis III: Mons Mouton Plateau, Mons Mouton",
+   "date": "",
+   "lat": -84.6,
+   "lon": 31,
+   "approx": true,
+   "place": "Mons Mouton",
+   "note": "NASA candidate landing regions for the first crewed landing near the south pole, listed in no priority order. NASA's release gives names, not outlines; the pin is the center of Mons Mouton, the IAU feature the region is named after, so the region itself lies near it.",
+   "source": "NASA news release, 28 Oct 2024",
+   "sourceUrl": "https://www.nasa.gov/news-release/nasa-provides-update-on-artemis-iii-moon-landing-regions/"
+  },
+  {
+   "id": "artemis3-nobile",
+   "kind": "artemis",
+   "name": "Artemis III: Nobile Rim 1, Nobile Rim 2",
+   "date": "",
+   "lat": -85.2752,
+   "lon": 53.2725,
+   "approx": true,
+   "place": "Nobile",
+   "note": "NASA candidate landing regions for the first crewed landing near the south pole, listed in no priority order. NASA's release gives names, not outlines; the pin is the center of Nobile, the IAU feature the region is named after, so the region itself lies near it.",
+   "source": "NASA news release, 28 Oct 2024",
+   "sourceUrl": "https://www.nasa.gov/news-release/nasa-provides-update-on-artemis-iii-moon-landing-regions/"
+  },
+  {
+   "id": "artemis3-cabeus-b",
+   "kind": "artemis",
+   "name": "Artemis III: Peak near Cabeus B",
+   "date": "",
+   "lat": -82.2587,
+   "lon": -54.5846,
+   "approx": true,
+   "place": "Cabeus B",
+   "note": "NASA candidate landing region for the first crewed landing near the south pole, listed in no priority order. NASA's release gives names, not outlines; the pin is the center of Cabeus B, the IAU feature the region is named after, so the region itself lies near it.",
+   "source": "NASA news release, 28 Oct 2024",
+   "sourceUrl": "https://www.nasa.gov/news-release/nasa-provides-update-on-artemis-iii-moon-landing-regions/"
+  },
+  {
+   "id": "artemis3-slater",
+   "kind": "artemis",
+   "name": "Artemis III: Slater Plain",
+   "date": "",
+   "lat": -88.0792,
+   "lon": 111.2881,
+   "approx": true,
+   "place": "Slater",
+   "note": "NASA candidate landing region for the first crewed landing near the south pole, listed in no priority order. NASA's release gives names, not outlines; the pin is the center of Slater, the IAU feature the region is named after, so the region itself lies near it.",
+   "source": "NASA news release, 28 Oct 2024",
+   "sourceUrl": "https://www.nasa.gov/news-release/nasa-provides-update-on-artemis-iii-moon-landing-regions/"
+  },
+  {
+   "id": "quake-1973-03-13",
+   "kind": "quake",
+   "name": "Shallow moonquake, magnitude 3.2",
+   "date": "1973-03-13",
+   "time": "07:56:30 UTC",
+   "lat": -84,
+   "lon": -134,
+   "approx": true,
+   "magnitude": 3.2,
+   "note": "Recorded by the Apollo seismometers, which stood far to the north. The catalog gives the place to the nearest whole degree and says it is less accurate than that, especially for smaller events; it works out the place assuming a depth of 100 km. Shallow moonquakes are the strongest kind the Apollo stations recorded.",
+   "source": "Apollo Seismic Event Catalog, NASA PDS Geosciences Node (nakamura_1979_sm_locations.csv)",
+   "sourceUrl": "https://pds-geosciences.wustl.edu/Lunar/urn-nasa-pds-apollo_seismic_event_catalog/"
+  }
+ ]
+}

@@ -16,7 +16,7 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24884617
     description: "Version 1.0.0"
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-06
 keywords:
   - Moon
@@ -25,6 +25,7 @@ keywords:
   - LRO
   - LOLA
   - Diviner
+  - LROC
   - 3D Tiles
   - glTF
   - site comparison

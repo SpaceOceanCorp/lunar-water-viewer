@@ -1,5 +1,5 @@
 {
-  "started_utc": "2026-12-06T02:12:28Z",
+  "started_utc": "2026-12-06T03:46:39Z",
   "projection": {
     "chosen_ysign": 1.0,
     "candidates": {
@@ -22,6 +22,42 @@
     "cells": 1048576
   },
   "names": 76,
+  "photo": {
+    "chosen_signs": [
+      1.0,
+      1.0
+    ],
+    "white_reflectance": 0.18163219094276428,
+    "gamma": 0.6,
+    "candidates": {
+      "+1,+1": {
+        "corr_with_lola_sunlight": 0.4199630390185812,
+        "mean_in_permanent_shadow": 0.002726718783378601,
+        "mean_elsewhere": 0.03606076538562775
+      },
+      "+1,-1": {
+        "corr_with_lola_sunlight": 0.11352623534839057,
+        "mean_in_permanent_shadow": 0.02491709031164646,
+        "mean_elsewhere": 0.035084523260593414
+      },
+      "-1,+1": {
+        "corr_with_lola_sunlight": 0.05316709846030854,
+        "mean_in_permanent_shadow": 0.02978881448507309,
+        "mean_elsewhere": 0.034870196133852005
+      },
+      "-1,-1": {
+        "corr_with_lola_sunlight": 0.10340210484092462,
+        "mean_in_permanent_shadow": 0.025341903790831566,
+        "mean_elsewhere": 0.03506582975387573
+      }
+    },
+    "source": {
+      "product_id": "WAC_GLOBAL_P900S0000_100M",
+      "product_version": "v1.3",
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/BDR/WAC_GLOBAL/WAC_GLOBAL_P900S0000_100M.IMG",
+      "sha256_of_range": "4c4275f06bd83980b5f9b7051b931bd10e05f6ba3e4f6d4f7919dd62045e7a57"
+    }
+  },
   "shackleton_check": {
     "lat": -89.67,
     "lon": 129.78,
@@ -31,9 +67,10 @@
     "rim_area_max_elev_m": 1376.0
   },
   "tiles": 1365,
-  "glb_bytes": 60799680,
-  "tileset_json_bytes": 928616,
-  "finished_utc": "2026-12-06T02:12:41Z",
+  "glb_bytes": 82136248,
+  "photo_jpeg_bytes": 14138915,
+  "tileset_json_bytes": 928846,
+  "finished_utc": "2026-12-06T03:48:19Z",
   "cell_size_m": 593.75,
   "levels": 6,
   "vertices_per_tile_edge": 33

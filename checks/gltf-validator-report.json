@@ -1,6 +1,6 @@
 {
   "tool": "Khronos glTF-Validator (npm gltf-validator 2.0.0-dev.3.10)",
-  "generated": "2026-12-06T03:14:23.961Z",
+  "generated": "2026-12-06T05:47:10.692Z",
   "sample": "tiles/0/0/0.glb plus every 97th tile in sorted order",
   "filesChecked": 16,
   "filesTotal": 1365,
@@ -32,21 +32,32 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 43056
+            "byteLength": 72988
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/jpeg",
+            "storage": "buffer-view",
+            "image": {
+              "width": 256,
+              "height": 256,
+              "format": "luminance",
+              "bits": 8
+            }
           }
         ],
         "animationCount": 0,
         "materialCount": 1,
         "hasMorphTargets": false,
         "hasSkins": false,
-        "hasTextures": false,
+        "hasTextures": true,
         "hasDefaultScene": true,
         "drawCallCount": 1,
         "totalVertexCount": 1218,
         "totalTriangleCount": 2304,
-        "maxUVs": 0,
+        "maxUVs": 1,
         "maxInfluences": 0,
-        "maxAttributes": 4
+        "maxAttributes": 5
       }
     },
     {
@@ -70,21 +81,32 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 43056
+            "byteLength": 72988
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/jpeg",
+            "storage": "buffer-view",
+            "image": {
+              "width": 256,
+              "height": 256,
+              "format": "luminance",
+              "bits": 8
+            }
           }
         ],
         "animationCount": 0,
         "materialCount": 1,
         "hasMorphTargets": false,
         "hasSkins": false,
-        "hasTextures": false,
+        "hasTextures": true,
         "hasDefaultScene": true,
         "drawCallCount": 1,
         "totalVertexCount": 1218,
         "totalTriangleCount": 2304,
-        "maxUVs": 0,
+        "maxUVs": 1,
         "maxInfluences": 0,
-        "maxAttributes": 4
+        "maxAttributes": 5
       }
     },
     {
@@ -108,21 +130,32 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 43056
+            "byteLength": 62832
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/jpeg",
+            "storage": "buffer-view",
+            "image": {
+              "width": 256,
+              "height": 256,
+              "format": "luminance",
+              "bits": 8
+            }
           }
         ],
         "animationCount": 0,
         "materialCount": 1,
         "hasMorphTargets": false,
         "hasSkins": false,
-        "hasTextures": false,
+        "hasTextures": true,
         "hasDefaultScene": true,
         "drawCallCount": 1,
         "totalVertexCount": 1218,
         "totalTriangleCount": 2304,
-        "maxUVs": 0,
+        "maxUVs": 1,
         "maxInfluences": 0,
-        "maxAttributes": 4
+        "maxAttributes": 5
       }
     },
     {
@@ -146,21 +179,32 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 43056
+            "byteLength": 58268
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/jpeg",
+            "storage": "buffer-view",
+            "image": {
+              "width": 256,
+              "height": 256,
+              "format": "luminance",
+              "bits": 8
+            }
           }
         ],
         "animationCount": 0,
         "materialCount": 1,
         "hasMorphTargets": false,
         "hasSkins": false,
-        "hasTextures": false,
+        "hasTextures": true,
         "hasDefaultScene": true,
         "drawCallCount": 1,
         "totalVertexCount": 1218,
         "totalTriangleCount": 2304,
-        "maxUVs": 0,
+        "maxUVs": 1,
         "maxInfluences": 0,
-        "maxAttributes": 4
+        "maxAttributes": 5
       }
     },
     {
@@ -184,21 +228,32 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 43056
+            "byteLength": 58216
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/jpeg",
+            "storage": "buffer-view",
+            "image": {
+              "width": 256,
+              "height": 256,
+              "format": "luminance",
+              "bits": 8
+            }
           }
         ],
         "animationCount": 0,
         "materialCount": 1,
         "hasMorphTargets": false,
         "hasSkins": false,
-        "hasTextures": false,
+        "hasTextures": true,
         "hasDefaultScene": true,
         "drawCallCount": 1,
         "totalVertexCount": 1218,
         "totalTriangleCount": 2304,
-        "maxUVs": 0,
+        "maxUVs": 1,
         "maxInfluences": 0,
-        "maxAttributes": 4
+        "maxAttributes": 5
       }
     },
     {
@@ -222,21 +277,32 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 43056
+            "byteLength": 57040
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/jpeg",
+            "storage": "buffer-view",
+            "image": {
+              "width": 256,
+              "height": 256,
+              "format": "luminance",
+              "bits": 8
+            }
           }
         ],
         "animationCount": 0,
         "materialCount": 1,
         "hasMorphTargets": false,
         "hasSkins": false,
-        "hasTextures": false,
+        "hasTextures": true,
         "hasDefaultScene": true,
         "drawCallCount": 1,
         "totalVertexCount": 1218,
         "totalTriangleCount": 2304,
-        "maxUVs": 0,
+        "maxUVs": 1,
         "maxInfluences": 0,
-        "maxAttributes": 4
+        "maxAttributes": 5
       }
     },
     {
@@ -260,21 +326,32 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 43056
+            "byteLength": 56744
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/jpeg",
+            "storage": "buffer-view",
+            "image": {
+              "width": 256,
+              "height": 256,
+              "format": "luminance",
+              "bits": 8
+            }
           }
         ],
         "animationCount": 0,
         "materialCount": 1,
         "hasMorphTargets": false,
         "hasSkins": false,
-        "hasTextures": false,
+        "hasTextures": true,
         "hasDefaultScene": true,
         "drawCallCount": 1,
         "totalVertexCount": 1218,
         "totalTriangleCount": 2304,
-        "maxUVs": 0,
+        "maxUVs": 1,
         "maxInfluences": 0,
-        "maxAttributes": 4
+        "maxAttributes": 5
       }
     },
     {
@@ -298,21 +375,32 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 43056
+            "byteLength": 56720
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/jpeg",
+            "storage": "buffer-view",
+            "image": {
+              "width": 256,
+              "height": 256,
+              "format": "luminance",
+              "bits": 8
+            }
           }
         ],
         "animationCount": 0,
         "materialCount": 1,
         "hasMorphTargets": false,
         "hasSkins": false,
-        "hasTextures": false,
+        "hasTextures": true,
         "hasDefaultScene": true,
         "drawCallCount": 1,
         "totalVertexCount": 1218,
         "totalTriangleCount": 2304,
-        "maxUVs": 0,
+        "maxUVs": 1,
         "maxInfluences": 0,
-        "maxAttributes": 4
+        "maxAttributes": 5
       }
     },
     {
@@ -336,21 +424,32 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 43056
+            "byteLength": 56124
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/jpeg",
+            "storage": "buffer-view",
+            "image": {
+              "width": 256,
+              "height": 256,
+              "format": "luminance",
+              "bits": 8
+            }
           }
         ],
         "animationCount": 0,
         "materialCount": 1,
         "hasMorphTargets": false,
         "hasSkins": false,
-        "hasTextures": false,
+        "hasTextures": true,
         "hasDefaultScene": true,
         "drawCallCount": 1,
         "totalVertexCount": 1218,
         "totalTriangleCount": 2304,
-        "maxUVs": 0,
+        "maxUVs": 1,
         "maxInfluences": 0,
-        "maxAttributes": 4
+        "maxAttributes": 5
       }
     },
     {
@@ -374,21 +473,32 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 43056
+            "byteLength": 57564
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/jpeg",
+            "storage": "buffer-view",
+            "image": {
+              "width": 256,
+              "height": 256,
+              "format": "luminance",
+              "bits": 8
+            }
           }
         ],
         "animationCount": 0,
         "materialCount": 1,
         "hasMorphTargets": false,
         "hasSkins": false,
-        "hasTextures": false,
+        "hasTextures": true,
         "hasDefaultScene": true,
         "drawCallCount": 1,
         "totalVertexCount": 1218,
         "totalTriangleCount": 2304,
-        "maxUVs": 0,
+        "maxUVs": 1,
         "maxInfluences": 0,
-        "maxAttributes": 4
+        "maxAttributes": 5
       }
     },
     {
@@ -412,21 +522,32 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 43056
+            "byteLength": 57612
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/jpeg",
+            "storage": "buffer-view",
+            "image": {
+              "width": 256,
+              "height": 256,
+              "format": "luminance",
+              "bits": 8
+            }
           }
         ],
         "animationCount": 0,
         "materialCount": 1,
         "hasMorphTargets": false,
         "hasSkins": false,
-        "hasTextures": false,
+        "hasTextures": true,
         "hasDefaultScene": true,
         "drawCallCount": 1,
         "totalVertexCount": 1218,
         "totalTriangleCount": 2304,
-        "maxUVs": 0,
+        "maxUVs": 1,
         "maxInfluences": 0,
-        "maxAttributes": 4
+        "maxAttributes": 5
       }
     },
     {
@@ -450,21 +571,32 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 43056
+            "byteLength": 58108
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/jpeg",
+            "storage": "buffer-view",
+            "image": {
+              "width": 256,
+              "height": 256,
+              "format": "luminance",
+              "bits": 8
+            }
           }
         ],
         "animationCount": 0,
         "materialCount": 1,
         "hasMorphTargets": false,
         "hasSkins": false,
-        "hasTextures": false,
+        "hasTextures": true,
         "hasDefaultScene": true,
         "drawCallCount": 1,
         "totalVertexCount": 1218,
         "totalTriangleCount": 2304,
-        "maxUVs": 0,
+        "maxUVs": 1,
         "maxInfluences": 0,
-        "maxAttributes": 4
+        "maxAttributes": 5
       }
     },
     {
@@ -488,21 +620,32 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 43056
+            "byteLength": 58548
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/jpeg",
+            "storage": "buffer-view",
+            "image": {
+              "width": 256,
+              "height": 256,
+              "format": "luminance",
+              "bits": 8
+            }
           }
         ],
         "animationCount": 0,
         "materialCount": 1,
         "hasMorphTargets": false,
         "hasSkins": false,
-        "hasTextures": false,
+        "hasTextures": true,
         "hasDefaultScene": true,
         "drawCallCount": 1,
         "totalVertexCount": 1218,
         "totalTriangleCount": 2304,
-        "maxUVs": 0,
+        "maxUVs": 1,
         "maxInfluences": 0,
-        "maxAttributes": 4
+        "maxAttributes": 5
       }
     },
     {
@@ -526,21 +669,32 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 43056
+            "byteLength": 57252
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/jpeg",
+            "storage": "buffer-view",
+            "image": {
+              "width": 256,
+              "height": 256,
+              "format": "luminance",
+              "bits": 8
+            }
           }
         ],
         "animationCount": 0,
         "materialCount": 1,
         "hasMorphTargets": false,
         "hasSkins": false,
-        "hasTextures": false,
+        "hasTextures": true,
         "hasDefaultScene": true,
         "drawCallCount": 1,
         "totalVertexCount": 1218,
         "totalTriangleCount": 2304,
-        "maxUVs": 0,
+        "maxUVs": 1,
         "maxInfluences": 0,
-        "maxAttributes": 4
+        "maxAttributes": 5
       }
     },
     {
@@ -564,21 +718,32 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 43056
+            "byteLength": 56864
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/jpeg",
+            "storage": "buffer-view",
+            "image": {
+              "width": 256,
+              "height": 256,
+              "format": "luminance",
+              "bits": 8
+            }
           }
         ],
         "animationCount": 0,
         "materialCount": 1,
         "hasMorphTargets": false,
         "hasSkins": false,
-        "hasTextures": false,
+        "hasTextures": true,
         "hasDefaultScene": true,
         "drawCallCount": 1,
         "totalVertexCount": 1218,
         "totalTriangleCount": 2304,
-        "maxUVs": 0,
+        "maxUVs": 1,
         "maxInfluences": 0,
-        "maxAttributes": 4
+        "maxAttributes": 5
       }
     },
     {
@@ -602,21 +767,32 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 43056
+            "byteLength": 56716
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/jpeg",
+            "storage": "buffer-view",
+            "image": {
+              "width": 256,
+              "height": 256,
+              "format": "luminance",
+              "bits": 8
+            }
           }
         ],
         "animationCount": 0,
         "materialCount": 1,
         "hasMorphTargets": false,
         "hasSkins": false,
-        "hasTextures": false,
+        "hasTextures": true,
         "hasDefaultScene": true,
         "drawCallCount": 1,
         "totalVertexCount": 1218,
         "totalTriangleCount": 2304,
-        "maxUVs": 0,
+        "maxUVs": 1,
         "maxInfluences": 0,
-        "maxAttributes": 4
+        "maxAttributes": 5
       }
     }
   ]

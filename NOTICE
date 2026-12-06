@@ -6,7 +6,13 @@ This product includes software developed by others:
 - 3DTilesRendererJS by NASA-AMMOS (Apache License 2.0), see licenses/3d-tiles-renderer.LICENSE.txt
 - Montserrat font (SIL Open Font License 1.1), see licenses/montserrat.OFL.txt
 
+This product includes data from others:
+- Space Exploration History data, Copyright (c) 2015, Olaf Frohn (BSD 3-Clause License),
+  see licenses/seh.LICENSE.txt. Landing, impact and planned mission places and dates in
+  sites.json and sites.js come from it.
+
 Source data: NASA Planetary Data System and NASA Goddard Planetary Geodesy Data Archive
-(LRO LOLA and Diviner); feature names from the IAU via the USGS Gazetteer of Planetary
-Nomenclature. See SOURCES.md. Space Ocean is not affiliated with or endorsed by NASA,
-the USGS or the IAU.
+(LRO LOLA, Diviner and LROC); the Apollo Seismic Event Catalog (NASA PDS Geosciences Node);
+NASA's list of Artemis III candidate landing regions; feature names from the IAU via the
+USGS Gazetteer of Planetary Nomenclature. See SOURCES.md. Space Ocean is not affiliated
+with or endorsed by NASA, the USGS, the IAU or any mission shown.

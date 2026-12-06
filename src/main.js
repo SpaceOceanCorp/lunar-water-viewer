@@ -2,12 +2,15 @@
 // Loads tileset.json (3D Tiles 1.1) with 3DTilesRendererJS and three.js. Each tile carries
 // summary numbers as 3D Tiles 1.1 tile metadata; this page reads them from the tileset JSON
 // directly, since the renderer does not parse tile metadata yet.
+// Also: a photo view (each tile's LRO camera picture), a height stretch, a "real Sun now" light
+// (src/sun.js) and pins for landings, planned landings, Artemis III regions and a moonquake (sites.js).
 
 import {
-	AmbientLight, Color, DirectionalLight, DoubleSide, BufferAttribute, Mesh, MeshLambertMaterial,
+	AmbientLight, Color, DirectionalLight, DoubleSide, BufferAttribute, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
 	PerspectiveCamera, Raycaster, Scene, SphereGeometry, Triangle, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { GlobeControls, TilesRenderer } from '3d-tiles-renderer';
+import { subsolarPoint } from './sun.js';
 
 const R = 1737400;
 const $ = id => document.getElementById( id );
@@ -128,6 +131,7 @@ const ICE_CYAN = hex( '#5fe8ff' );
 //   _LAYERS_B = max temperature (K / 2), ice depth code, cold-trap share, ice-at-surface share
 const POINT_MODES = {
 	terrain: { label: 'Terrain only', help: 'Plain ground, lit by the light you set below.' },
+	photo: { label: 'Photo (LRO camera)', help: 'The ground as the Lunar Reconnaissance Orbiter\'s Wide Angle Camera saw it: a mosaic of many pictures (LROC WAC, NASA/GSFC/Arizona State University). Near the pole the Sun is always low, so long shadows are part of the pictures, and ground in permanent shadow is black. The light sliders do not change this view.' },
 	psr: { label: 'Permanent shadow', ramp: null, legend: [ '#c5c5c5', '#2a5cff' ], lo: 'sunlit', hi: 'never sunlit',
 		help: 'Blue ground never sees the Sun (LOLA, Mazarico et al. 2011). These craters are where water ice can survive.' },
 	sun: { label: 'Sunlight (% of time)', ramp: 'sun', lo: '0%', hi: '100%',
@@ -164,6 +168,7 @@ const state = {
 	leafMaxCold: 1,
 	scoreRange: [ 0, 100 ],
 	selected: null,
+	exag: 1,
 };
 
 // ------------------------------------------------------------------ three.js setup
@@ -216,8 +221,17 @@ scene.add( tiles.group );
 tiles.setCamera( camera );
 
 // the rest of the Moon, plain, so the cap does not float in space
-const moon = new Mesh( new SphereGeometry( R - 9000, 128, 64 ), new MeshLambertMaterial( { color: 0x3a3a40 } ) );
+const MOON_DROP = 9000;
+const moon = new Mesh( new SphereGeometry( R - MOON_DROP, 128, 64 ), new MeshLambertMaterial( { color: 0x3a3a40 } ) );
 scene.add( moon );
+
+// keep the plain sphere under the lowest ground when heights are stretched (the lowest point on the map is 7.3 km down)
+function updateMoonScale() {
+
+	const drop = Math.max( MOON_DROP, 7400 * state.exag + 1600 );
+	moon.scale.setScalar( ( R - drop ) / ( R - MOON_DROP ) );
+
+}
 
 const controls = new GlobeControls( scene, camera, renderer.domElement, null );
 controls.enableDamping = true;
@@ -362,10 +376,81 @@ function recolor( mesh ) {
 
 }
 
+// the photo view shows each tile's own picture (its glTF base color texture) as it is, without the light
+function setMaterial( o ) {
+
+	o.material = state.mode === 'point:photo' && o.userData.photo ? o.userData.photo : material;
+
+}
+
 function recolorAll() {
 
-	meshes.forEach( recolor );
+	meshes.forEach( o => {
+
+		setMaterial( o );
+		recolor( o );
+
+	} );
 	updateLegend();
+
+}
+
+// ------------------------------------------------------------------ height stretch
+// A point h metres above the 1737.4 km sphere moves to h x k. Normals get the same stretch (their
+// sideways part grows by k), so slopes shade the way they look and tile edges still match.
+function prepareHeights( o ) {
+
+	const g = o.geometry;
+	const pos = g.getAttribute( 'position' ), nrm = g.getAttribute( 'normal' );
+	if ( ! pos || ! nrm ) return;
+	// where the Moon's centre is in this mesh's own frame
+	const m = new Matrix4();
+	for ( let x = o; x && x !== tiles.group; x = x.parent ) {
+
+		if ( x.matrixAutoUpdate ) x.updateMatrix();
+		m.premultiply( x.matrix );
+
+	}
+	const c = new Vector3().applyMatrix4( m.invert() );
+	const n = pos.count;
+	const p0 = new Float32Array( n * 3 ), n0 = new Float32Array( n * 3 );
+	for ( let i = 0; i < n; i ++ ) {
+
+		p0[ 3 * i ] = pos.getX( i ); p0[ 3 * i + 1 ] = pos.getY( i ); p0[ 3 * i + 2 ] = pos.getZ( i );
+		const nx = nrm.getX( i ), ny = nrm.getY( i ), nz = nrm.getZ( i ), l = Math.hypot( nx, ny, nz ) || 1;
+		n0[ 3 * i ] = nx / l; n0[ 3 * i + 1 ] = ny / l; n0[ 3 * i + 2 ] = nz / l;
+
+	}
+	// not the frame expected: leave this mesh unstretched
+	if ( Math.abs( Math.hypot( p0[ 0 ] - c.x, p0[ 1 ] - c.y, p0[ 2 ] - c.z ) - R ) > 60000 ) return;
+	if ( ! ( pos.array instanceof Float32Array ) || pos.normalized ) g.setAttribute( 'position', new BufferAttribute( p0.slice(), 3 ) );
+	g.setAttribute( 'normal', new BufferAttribute( n0.slice(), 3 ) );
+	o.userData.heights = { p0, n0, c, k: 1 };
+
+}
+
+function applyHeights( o ) {
+
+	const H = o.userData.heights;
+	const k = state.exag;
+	if ( ! H || H.k === k ) return;
+	const g = o.geometry, P = g.getAttribute( 'position' ), N = g.getAttribute( 'normal' );
+	const p = P.array, nn = N.array, { p0, n0, c } = H;
+	for ( let i = 0; i < p0.length; i += 3 ) {
+
+		const dx = p0[ i ] - c.x, dy = p0[ i + 1 ] - c.y, dz = p0[ i + 2 ] - c.z;
+		const r = Math.hypot( dx, dy, dz ), s = ( R + ( r - R ) * k ) / r;
+		p[ i ] = c.x + dx * s; p[ i + 1 ] = c.y + dy * s; p[ i + 2 ] = c.z + dz * s;
+		const ux = dx / r, uy = dy / r, uz = dz / r;
+		const a = n0[ i ] * ux + n0[ i + 1 ] * uy + n0[ i + 2 ] * uz;
+		const x = k * ( n0[ i ] - a * ux ) + a * ux, y = k * ( n0[ i + 1 ] - a * uy ) + a * uy, z = k * ( n0[ i + 2 ] - a * uz ) + a * uz;
+		const l = Math.hypot( x, y, z ) || 1;
+		nn[ i ] = x / l; nn[ i + 1 ] = y / l; nn[ i + 2 ] = z / l;
+
+	}
+	P.needsUpdate = true; N.needsUpdate = true;
+	g.computeBoundingBox(); g.computeBoundingSphere();
+	H.k = k;
 
 }
 
@@ -377,16 +462,31 @@ tiles.addEventListener( 'load-model', ( { scene: s, tile } ) => {
 		if ( ! o.isMesh || ! o.geometry.getAttribute( '_layers_a' ) ) return;
 		const n = o.geometry.getAttribute( 'position' ).count;
 		o.geometry.setAttribute( 'color', new BufferAttribute( new Float32Array( n * 3 ), 3 ) );
+		// the renderer frees the tile's own textures when it drops the tile; the photo material is freed below
+		const map = o.material && o.material.map;
+		if ( map ) o.userData.photo = new MeshBasicMaterial( { map, side: DoubleSide } );
 		if ( o.material && o.material.dispose ) o.material.dispose();
-		o.material = material;
+		prepareHeights( o );
+		applyHeights( o );
 		meshes.add( o );
 		recolor( o );
+		setMaterial( o );
 
 	} );
 
 } );
 
-tiles.addEventListener( 'dispose-model', ( { scene: s } ) => s.traverse( o => meshes.delete( o ) ) );
+tiles.addEventListener( 'dispose-model', ( { scene: s } ) => s.traverse( o => {
+
+	meshes.delete( o );
+	if ( o.userData.photo ) {
+
+		o.userData.photo.dispose();
+		o.userData.photo = null;
+
+	}
+
+} ) );
 
 let loadErrors = 0;
 tiles.addEventListener( 'load-error', e => {
@@ -500,7 +600,7 @@ function updateLegend() {
 	$( 'legendHi' ).textContent = hi;
 	$( 'legendSpecial' ).textContent = special;
 	$( 'modeHelp' ).textContent = help;
-	$( 'legend' ).hidden = key === 'terrain';
+	$( 'legend' ).hidden = key === 'terrain' || key === 'photo';
 
 }
 
@@ -535,21 +635,45 @@ renderer.domElement.addEventListener( 'pointerup', e => {
 } );
 
 const marker = $( 'marker' );
-let markerWorld = null;
+let markerGeo = null;      // { lat, lon, h } of the marked spot, h in true metres
+let pendingRead = null;    // a site whose ground readout is refreshed while finer tiles arrive
+
+function groundHit( ray ) {
+
+	return ray.intersectObject( tiles.group, true ).find( h => h.object.geometry?.getAttribute( '_layers_a' ) ) || null;
+
+}
+
+// the ground straight below a latitude and longitude, among the tiles now shown
+function radialHit( lat, lon ) {
+
+	const from = bodyToWorld( latLonToBody( lat, lon, 80000 ) );
+	const to = bodyToWorld( latLonToBody( lat, lon, - 80000 ) );
+	raycaster.set( from, to.sub( from ).normalize() );
+	return groundHit( raycaster );
+
+}
 
 function pick( e ) {
 
 	const rect = renderer.domElement.getBoundingClientRect();
 	ndc.set( ( e.clientX - rect.left ) / rect.width * 2 - 1, - ( e.clientY - rect.top ) / rect.height * 2 + 1 );
 	raycaster.setFromCamera( ndc, camera );
-	const hits = raycaster.intersectObject( tiles.group, true ).filter( h => h.object.geometry?.getAttribute( '_layers_a' ) );
-	if ( ! hits.length ) {
+	const h = groundHit( raycaster );
+	if ( ! h ) {
 
 		setStatus( 'That click missed the map. The map covers 80 degrees south to the pole; click on the detailed ground.' );
 		return;
 
 	}
-	const h = hits[ 0 ];
+	pendingRead = null;
+	selectPin( null );
+	readGround( h );
+
+}
+
+function readGround( h ) {
+
 	const g = h.object.geometry;
 	const pos = g.getAttribute( 'position' );
 	const { a, b, c } = h.face;
@@ -573,11 +697,11 @@ function pick( e ) {
 	const lon = Math.atan2( body.y, body.x ) * 180 / Math.PI;
 	const iceCode = B[ 4 * near + 1 ];
 	const point = {
-		lat, lon, elev: r - R,
+		lat, lon, elev: ( r - R ) / state.exag,
 		psr: mix( A, 0 ) / 255, sun: mix( A, 1 ) / 255 * 100, earth: mix( A, 2 ) / 255 * 100, slope: mix( A, 3 ) / 4,
 		tmax: mix( B, 0 ) * 2, iceCode, cold: mix( B, 2 ) / 255, ice0: mix( B, 3 ) / 255,
 	};
-	markerWorld = h.point.clone();
+	markerGeo = { lat, lon, h: point.elev };
 	showPoint( point, tileOf( h.object ) );
 
 }
@@ -679,11 +803,13 @@ function rankSites() {
 
 		const r = ranked[ + b.dataset.i ];
 		flyTo( r.p );
+		pendingRead = null;
+		selectPin( null );
 		showTile( r.t );
 		$( 'pointTable' ).innerHTML = '<tr><td>Click the ground to read a single spot.</td></tr>';
 		$( 'details' ).hidden = false;
 		$( 'detailsHint' ).hidden = true;
-		markerWorld = bodyToWorld( latLonToBody( r.p.centerLatDeg, r.p.centerLonDeg, ( r.p.elevMinM + r.p.elevMaxM ) / 2 ) );
+		markerGeo = { lat: r.p.centerLatDeg, lon: r.p.centerLonDeg, h: ( r.p.elevMinM + r.p.elevMaxM ) / 2 };
 
 	} ) );
 
@@ -714,12 +840,17 @@ let flight = null;
 
 function flyTo( p ) {
 
-	const target = bodyToWorld( latLonToBody( p.centerLatDeg, p.centerLonDeg, ( p.elevMinM + p.elevMaxM ) / 2 ) );
+	flyToWorld( bodyToWorld( latLonToBody( p.centerLatDeg, p.centerLonDeg, ( p.elevMinM + p.elevMaxM ) / 2 * state.exag ) ), p.widthKm * 1000 );
+
+}
+
+function flyToWorld( target, widthM ) {
+
 	const up = target.clone().normalize();
 	const side = new Vector3().crossVectors( up, new Vector3( 0, 1, 0 ) );
 	if ( side.lengthSq() < 1e-6 ) side.set( 1, 0, 0 );
 	side.normalize();
-	const dist = p.widthKm * 1000 * 4.5;
+	const dist = widthM * 4.5;
 	const end = target.clone().addScaledVector( up, dist * 0.85 ).addScaledVector( side, dist * 0.45 );
 	flight = { from: camera.position.clone(), to: end, target, up, t0: performance.now(), dur: 1400 };
 
@@ -830,7 +961,8 @@ function updateLabels() {
 	const show = $( 'showNames' ).checked;
 	const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
 	const v = new Vector3();
-	const placed = [];
+	// pins and their names first; place names give way to them
+	const placed = updatePins( w, h ).map( b => [ b[ 0 ] - 6, b[ 1 ], b[ 2 ] ] );
 	for ( const L of labels ) {
 
 		if ( ! show ) {
@@ -858,13 +990,210 @@ function updateLabels() {
 		if ( on ) L.el.style.transform = `translate(${ sx }px, ${ sy }px)`;
 
 	}
-	if ( markerWorld ) {
+	if ( markerGeo ) {
 
-		v.copy( markerWorld ).project( camera );
+		v.copy( bodyToWorld( latLonToBody( markerGeo.lat, markerGeo.lon, markerGeo.h * state.exag ) ) ).project( camera );
 		marker.style.display = v.z < 1 ? 'block' : 'none';
 		marker.style.transform = `translate(${ ( v.x + 1 ) / 2 * w }px, ${ ( 1 - v.y ) / 2 * h }px)`;
 
+	} else {
+
+		marker.style.display = 'none';
+
 	}
+
+}
+
+// ------------------------------------------------------------------ landings, plans and moonquakes
+// sites.js is built by tools/build_sites.mjs from public sources; each entry names its own
+const SITES = window.SO_SITES || [];
+const KINDS = {
+	landed: { title: 'Landed', one: 'Landed', color: '#9dffb0' },
+	impact: { title: 'Crashed on purpose', one: 'Crashed on purpose', color: '#ff7a7a' },
+	planned: { title: 'Planned landings', one: 'Planned landing', color: '#ffd166' },
+	artemis: { title: 'NASA Artemis III candidate regions', one: 'NASA Artemis III candidate region', color: '#b9a4ff' },
+	quake: { title: 'Moonquake', one: 'Shallow moonquake', color: '#ff6fd8' },
+};
+const shortName = s => s.kind === 'artemis' ? s.name.replace( /^Artemis III: /, '' ) : s.name;
+const pins = SITES.filter( s => KINDS[ s.kind ] ).map( s => {
+
+	const el = document.createElement( 'button' );
+	el.type = 'button';
+	el.className = 'pin';
+	el.style.setProperty( '--c', KINDS[ s.kind ].color );
+	el.title = `${ s.name } (${ KINDS[ s.kind ].one.toLowerCase() }${ s.approx ? ', approximate place' : '' })`;
+	el.innerHTML = `<i class="mk mk-${ s.kind }"></i><span>${ escapeHtml( shortName( s ) ) }</span>`;
+	$( 'pins' ).appendChild( el );
+	const pin = { s, el, world: null };
+	el.addEventListener( 'click', () => selectSite( pin ) );
+	return pin;
+
+} );
+
+function locatePins() {
+
+	if ( $( 'showSites' ).checked ) {
+
+		for ( const p of pins ) {
+
+			const h = radialHit( p.s.lat, p.s.lon );
+			p.world = h ? h.point.clone() : bodyToWorld( latLonToBody( p.s.lat, p.s.lon, 0 ) );
+
+		}
+
+	}
+	// place names on screen go onto the ground too (until then they sit on the reference sphere)
+	for ( const L of labels ) {
+
+		if ( L.el.style.display !== 'block' ) continue;
+		const h = radialHit( L.f.lat, L.f.lon );
+		if ( h ) L.world = h.point.clone();
+
+	}
+
+}
+
+function updatePins( w, h ) {
+
+	const show = $( 'showSites' ).checked;
+	const v = new Vector3();
+	const placed = [];
+	// boxes the names must not cover: [left, middle y, width]; every dot is one
+	const boxes = [];
+	for ( const p of pins ) {
+
+		if ( ! show || ! p.world ) {
+
+			p.el.style.display = 'none';
+			continue;
+
+		}
+		const facing = p.world.clone().normalize().dot( camera.position.clone().sub( p.world ).normalize() ) > 0.02;
+		v.copy( p.world ).project( camera );
+		if ( ! facing || v.z > 1 || Math.abs( v.x ) > 1.05 || Math.abs( v.y ) > 1.05 ) {
+
+			p.el.style.display = 'none';
+			continue;
+
+		}
+		let sx = ( v.x + 1 ) / 2 * w;
+		const sy = ( 1 - v.y ) / 2 * h;
+		// pins on the same spot (a planned landing inside an Artemis III region, for example) sit side by side
+		while ( placed.some( q => Math.abs( q.sx - sx ) < 13 && Math.abs( q.sy - sy ) < 13 ) ) sx += 15;
+		placed.push( { p, sx, sy } );
+		boxes.push( [ sx - 9, sy, 18 ] );
+
+	}
+	// the name goes beside its pin, moved down or up if a pin or another name is there; hidden if no room
+	for ( const { p, sx, sy } of placed ) {
+
+		const width = 6.6 * shortName( p.s ).length + 6;
+		const ly = [ 0, 15, - 15, 30, - 30 ].find( dy => ! boxes.some( b =>
+			Math.abs( b[ 1 ] - ( sy + dy ) ) < 14 && sx + 10 < b[ 0 ] + b[ 2 ] && b[ 0 ] < sx + 10 + width ) );
+		if ( ly !== undefined ) boxes.push( [ sx + 10, sy + ly, width ] );
+		p.el.classList.toggle( 'nolabel', ly === undefined );
+		p.el.style.setProperty( '--ly', ( ly || 0 ) + 'px' );
+		p.el.style.display = 'block';
+		p.el.style.transform = `translate(${ sx }px, ${ sy }px)`;
+
+	}
+	return boxes;
+
+}
+
+function selectPin( pin ) {
+
+	pins.forEach( q => q.el.classList.toggle( 'on', q === pin ) );
+	if ( ! pin ) $( 'siteCard' ).hidden = true;
+
+}
+
+function selectSite( pin ) {
+
+	const { s } = pin;
+	const target = pin.world || bodyToWorld( latLonToBody( s.lat, s.lon, 0 ) );
+	flyToWorld( target, s.approx ? 40000 : 20000 );
+	selectPin( pin );
+	const place = `${ fmt( Math.abs( s.lat ), 3 ) } S, ${ fmt( ( s.lon + 360 ) % 360, 2 ) } E`;
+	const when = s.date ? s.date + ( s.time ? ', ' + s.time : '' ) : '';
+	$( 'siteCard' ).innerHTML = `
+		<h3><i class="mk mk-${ s.kind }" style="--c:${ KINDS[ s.kind ].color }"></i> ${ escapeHtml( s.name ) }</h3>
+		<p class="kind">${ KINDS[ s.kind ].one }${ when ? ', ' + escapeHtml( when ) : '' }</p>
+		<p>${ escapeHtml( s.note ) }</p>
+		${ s.approx ? `<table><tr><th>Place</th><td>${ place }<br><small>approximate${ s.place ? ': the center of ' + escapeHtml( s.place ) : '' }</small></td></tr></table>` : '' }
+		<p class="note">Source: <a href="${ escapeHtml( s.sourceUrl ) }" target="_blank" rel="noopener">${ escapeHtml( s.source ) }</a></p>`;
+	$( 'siteCard' ).hidden = false;
+	$( 'detailsHint' ).hidden = true;
+	// read the ground there too, again as finer tiles arrive
+	markerGeo = null;
+	$( 'details' ).hidden = true;
+	pendingRead = { lat: s.lat, lon: s.lon, until: performance.now() + 15000 };
+
+}
+
+function buildSiteList() {
+
+	$( 'siteList' ).innerHTML = Object.keys( KINDS ).map( k => {
+
+		const items = pins.filter( p => p.s.kind === k );
+		if ( ! items.length ) return '';
+		return `<li class="grp"><i class="mk mk-${ k }" style="--c:${ KINDS[ k ].color }"></i> ${ KINDS[ k ].title }</li>` + items.map( p =>
+			`<li><button class="site small" data-pin="${ pins.indexOf( p ) }">${ escapeHtml( shortName( p.s ) ) }
+			<small>${ escapeHtml( p.s.date ) }${ p.s.approx ? ( p.s.date ? ', ' : '' ) + 'approximate place' : '' }</small></button></li>` ).join( '' );
+
+	} ).join( '' );
+	$( 'siteList' ).querySelectorAll( 'button[data-pin]' ).forEach( b => b.addEventListener( 'click', () => selectSite( pins[ + b.dataset.pin ] ) ) );
+
+}
+
+// ------------------------------------------------------------------ real Sun
+let sunTimer = null;
+
+function realSun() {
+
+	const now = new Date();
+	const s = subsolarPoint( now );
+	const lon = ( s.lon + 360 ) % 360;
+	// light height above the horizon at the pole is minus the latitude where the Sun is overhead
+	$( 'lightEl' ).value = ( - s.lat ).toFixed( 1 );
+	$( 'lightAz' ).value = lon.toFixed( 1 );
+	setLight();
+	$( 'sunNowText' ).textContent = `${ now.toISOString().slice( 0, 16 ).replace( 'T', ' ' ) } UTC: the Sun is overhead at ${ fmt( Math.abs( s.lat ), 2 ) } ${ s.lat < 0 ? 'S' : 'N' }, ${ fmt( lon, 1 ) } E, so at the pole it is ${ fmt( Math.abs( s.lat ), 1 ) } degrees ${ s.lat <= 0 ? 'above' : 'below' } the horizon. Updates every minute until you move a light slider.`;
+
+}
+
+function handLight() {
+
+	if ( sunTimer ) {
+
+		clearInterval( sunTimer );
+		sunTimer = null;
+		$( 'sunNow' ).classList.remove( 'on' );
+		$( 'sunNowText' ).textContent = 'Light set by hand.';
+
+	}
+	setLight();
+
+}
+
+$( 'sunNow' ).addEventListener( 'click', () => {
+
+	realSun();
+	clearInterval( sunTimer );
+	sunTimer = setInterval( realSun, 60000 );
+	$( 'sunNow' ).classList.add( 'on' );
+
+} );
+
+// ------------------------------------------------------------------ height stretch control
+function setExag() {
+
+	state.exag = + $( 'exag' ).value;
+	$( 'exagVal' ).textContent = state.exag + 'x';
+	meshes.forEach( applyHeights );
+	updateMoonScale();
+	labels.forEach( L => L.world = null );
+	locatePins();
 
 }
 
@@ -889,17 +1218,39 @@ function animate() {
 	tiles.update();
 	renderer.render( scene, camera );
 	if ( ++ frame % 2 === 0 ) updateLabels();
+	// pins sit on the ground of the tiles now shown, which get finer as they load
+	if ( frame % 30 === 0 ) locatePins();
+	if ( pendingRead && frame % 30 === 15 && ! flight ) {
+
+		if ( performance.now() > pendingRead.until ) pendingRead = null;
+		else {
+
+			const hit = radialHit( pendingRead.lat, pendingRead.lon );
+			if ( hit ) readGround( hit );
+
+		}
+
+	}
 
 }
 
 buildModeMenu();
 bindWeights();
+buildSiteList();
 updateLegend();
 setLight();
-$( 'lightEl' ).addEventListener( 'input', setLight );
-$( 'lightAz' ).addEventListener( 'input', setLight );
+$( 'lightEl' ).addEventListener( 'input', handLight );
+$( 'lightAz' ).addEventListener( 'input', handLight );
+$( 'exag' ).addEventListener( 'input', setExag );
+$( 'exagVal' ).textContent = $( 'exag' ).value + 'x';
 $( 'showNames' ).addEventListener( 'change', updateLabels );
+$( 'showSites' ).addEventListener( 'change', () => {
+
+	locatePins();
+	updateLabels();
+
+} );
 window.addEventListener( 'resize', resize );
 resize();
 animate();
-window.__so = { tiles, camera, controls, state };
+window.__so = { tiles, camera, controls, state, pins, subsolarPoint };

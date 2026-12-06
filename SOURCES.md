@@ -38,6 +38,39 @@ All inputs are public. The files below are the exact copies this map was built f
 - Background: Paige, D. A., et al. (2010), Diviner Lunar Radiometer observations of cold traps in the Moon's south polar region, Science 330, 479-482.
 - Ice depth codes as used here: 0 = stable at the surface; a positive value = depth in metres below which buried ice loses less than 1 kg per square metre per billion years; -999 = deeper than the model's 2.87 m. The code -1 is not explained in the product label; see README.md, "Data notes", for how this build reads it.
 
+## LROC Wide Angle Camera mosaic (the photo layer)
+
+- Product: LRO LROC WAC global morphology mosaic, south polar stereographic, 100 m per pixel, `WAC_GLOBAL_P900S0000_100M`, product version v1.3 (18,622 x 18,622 float32 reflectance, 90 S to 60 S, 1737.4 km sphere). NASA/GSFC/Arizona State University.
+- Product page: https://data.lroc.im-ldi.com/lroc/view_rdr_product/WAC_GLOBAL_P900S0000_100M
+- File: https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/BDR/WAC_GLOBAL/WAC_GLOBAL_P900S0000_100M.IMG
+- `tools/fetch_wac.py` downloads only rows 6266 to 12355 (bytes 466,816,296 to 920,448,215, SHA-256 of that range `4c4275f06bd83980b5f9b7051b931bd10e05f6ba3e4f6d4f7919dd62045e7a57`) and keeps columns 6266 to 12355: the map square plus 4 pixels.
+- In the tiles: each tile has a 256 x 256 grayscale JPEG of its ground (about 75 m per pixel on the finest tiles, 2.4 km on the whole-map tile), brightness stretched as (value / 99.5th percentile) ^ 0.6. The build checks the picture's orientation against LOLA sunlight before writing it: the orientation used correlates at 0.42 and its reflectance in permanent shadow averages 0.0027 against 0.036 elsewhere, while the three mirrored orientations correlate at only 0.05 to 0.11 (`build-report.json`, "photo").
+
+## Landings, impacts and planned landings
+
+- Space Exploration History data by Olaf Frohn, `data/probes.js` at commit `00d5fa184ff3cbefa61f8827bd13f18ed9f15637`: https://github.com/ofrohn/seh/blob/00d5fa184ff3cbefa61f8827bd13f18ed9f15637/data/probes.js
+- SHA-256 `c78ba0a8132a3369bd0eb425e479d798770aab8c4fe76b2bc150111e82f810a6`. BSD 3-Clause license, see `licenses/seh.LICENSE.txt`.
+- Used for IM-1 Odysseus (80.13 S, 1.44 E), the Lunar Prospector, Chandrayaan-1 Moon Impact Probe and LCROSS impacts, Chandrayaan-5 / LUPEX (planned, 89.45 S, 222.85 E), and VIPER (Nobile crater, 2027) and Chandrayaan-4 (Mons Mouton, 2028), which the data places by name only, so they are pinned at the IAU feature center and marked approximate.
+- IM-2 Athena: the intended landing site, 84.78 S, 29.13 E, from LROC (NASA/GSFC/Arizona State University), "IM-2 Landing Region": https://www.lroc.asu.edu/images/1401
+- LCROSS plume water: Colaprete, A., et al. (2010), Detection of water in the LCROSS ejecta plume, Science 330, 463-468.
+
+## NASA Artemis III candidate landing regions
+
+- NASA news release, 28 October 2024, "NASA Provides Update on Artemis III Moon Landing Regions": https://www.nasa.gov/news-release/nasa-provides-update-on-artemis-iii-moon-landing-regions/
+- The nine regions as NASA lists them: Peak near Cabeus B, Haworth, Malapert Massif, Mons Mouton Plateau, Mons Mouton, Nobile Rim 1, Nobile Rim 2, de Gerlache Rim 2, Slater Plain. NASA gives names, not outlines, so the map shows one pin per IAU feature they are named after (7 pins), at the feature center, marked approximate.
+
+## Moonquake
+
+- Apollo Seismic Event Catalog, NASA PDS Geosciences Node, shallow moonquake locations `nakamura_1979_sm_locations.csv`: https://pds-geosciences.wustl.edu/Lunar/urn-nasa-pds-apollo_seismic_event_catalog/
+- SHA-256 `151307757fd66017c3e71dda2db27be4f27c58012a869b56763c0305d86759b5`.
+- Nakamura, Y., et al. (1979), Shallow moonquakes: Depth, distribution and implications as to the present state of the lunar interior, Tenth Lunar and Planetary Science Conference, abstract 1316: https://www.lpi.usra.edu/meetings/lpsc1979/pdf/1316.pdf
+- One event in the catalog falls inside the map square: 1973-03-13 07:56:30 UTC, 84 S, 134 W, magnitude 3.2. The catalog gives epicenters to the nearest degree, says they are less accurate than that, and assumes a 100 km depth.
+
+## Sun position
+
+- `src/sun.js` follows J. Meeus, Astronomical Algorithms, 2nd ed. (1998), chapter 53, with the Sun of chapter 25 and the main Moon terms of chapter 47.
+- `tools/check_sun.mjs` compares it with NASA JPL Horizons (https://ssd.jpl.nasa.gov/horizons/, observer quantity 15, the Sun's sub-longitude and sub-latitude on the Moon): over 122 dates in 2026 the largest differences were 0.008 degrees in longitude and 0.027 degrees in latitude.
+
 ## Feature names
 
 - IAU lunar feature names, from the USGS Gazetteer of Planetary Nomenclature: https://planetarynames.wr.usgs.gov/
@@ -49,6 +82,6 @@ All inputs are public. The files below are the exact copies this map was built f
 - three.js 0.187.0 (MIT license).
 - NASA-AMMOS 3DTilesRendererJS 0.5.4 (Apache 2.0 license).
 - esbuild 0.28.2 to bundle `app.js`.
-- NumPy for the build.
+- NumPy, SciPy and Pillow for the build.
 
-Space Ocean is not affiliated with or endorsed by NASA, the USGS or the IAU.
+Space Ocean is not affiliated with or endorsed by NASA, the USGS, the IAU or any mission shown.
