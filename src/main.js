@@ -211,10 +211,35 @@ class TidyUrlPlugin {
 
 }
 
+// The renderer never asks again for a tile whose download failed. Small local servers (python -m
+// http.server) sometimes refuse a connection when many tiles are asked for at once, so try again.
+class RetryFetchPlugin {
+
+	constructor() {
+
+		this.name = 'SO_RETRY_FETCH';
+
+	}
+
+	fetchData( url, options ) {
+
+		const attempt = n => fetch( url, options ).catch( err => {
+
+			if ( n >= 2 || options?.signal?.aborted ) throw err;
+			return new Promise( r => setTimeout( r, 400 * ( n + 1 ) ) ).then( () => attempt( n + 1 ) );
+
+		} );
+		return attempt( 0 );
+
+	}
+
+}
+
 const tiles = new TilesRenderer( new URL( 'tileset.json', location.href ).href );
 tiles.registerPlugin( new TidyUrlPlugin() );
 // ?bundled forces the from-disk loader over http too, for testing
 if ( location.protocol === 'file:' || new URLSearchParams( location.search ).has( 'bundled' ) ) tiles.registerPlugin( new BundledFilesPlugin() );
+else tiles.registerPlugin( new RetryFetchPlugin() );
 tiles.errorTarget = 4;
 tiles.group.rotation.x = - Math.PI / 2;
 scene.add( tiles.group );
