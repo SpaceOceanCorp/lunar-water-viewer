@@ -29,7 +29,14 @@ The page needs a browser with WebGL (any current Edge, Chrome, Firefox or Safari
 3. **Move around:** drag to turn, scroll or use the **+** and **−** buttons (bottom right of the map) to zoom toward or away from the middle of the view, and **Reset view** to go back above the pole.
 4. **Find sites:** set how much buried ice, cold traps, sunlight, Earth view and gentle ground matter. Each tile about 19 km wide gets a score from 0 to 100, and the top ten are listed. Click one to fly there.
 5. **Landings, plans and moonquakes:** pins for IM-1 Odysseus and IM-2 Athena; the Lunar Prospector, Chandrayaan-1 Moon Impact Probe and LCROSS impacts; the planned VIPER, Chandrayaan-4 and Chandrayaan-5 / LUPEX landings; NASA's nine Artemis III candidate regions (7 pins); and the 1973-03-13 shallow moonquake at 84 S, 134 W. Click a pin or a name in the list to fly there and read what it is, where the place comes from, and the ground there.
-6. **Light and height:** **Real Sun now** points the light where the Sun is at this minute, updated every minute until you move a light slider. **Height stretch** makes hills and craters up to 5 times taller so their shape is easier to see; the heights in the readouts stay true.
+6. **Sun and shadows:** **Real Sun now** puts the Sun where it is at this minute, and **Play** runs the clock (1 hour to 3 days a second). Any date and time from 1950 to 2150 can be set. **True shadows** darken the ground that hills hide from the Sun, worked out on the page from the LOLA heights. The light can also be set by hand. **Height stretch** makes hills and craters up to 5 times taller; the heights in the readouts and the shadows stay true.
+7. **A spot's sky and year:** clicking the ground also shows that spot's skyline with the Sun's and the Earth's paths, whether each is in view now, and over the next 12 months: the share of time in sunlight, the longest night, the longest sunlit spell and the share of time the Earth is in view.
+8. **Ice seen from orbit:** rings mark the 160 permanently shadowed regions where the Moon Mineralogy Mapper saw water ice at the surface (Lemelin et al. 2021, Li et al. 2018). Bigger rings hold more detections.
+9. **Hydrogen:** a color layer from the Lunar Prospector neutron spectrometer, a sign of water over areas tens of kilometres across.
+10. **Tools above the map:** **Find a place** by name or by latitude and longitude; **Place names**; a latitude and longitude **Grid**; **Measure** for the distance, rise, slope and height profile between two points; **Share** for a link that opens the map exactly as it is (place, color, light and time), the device's share menu, and buttons for X, Facebook, LinkedIn, Reddit, Bluesky, WhatsApp, Telegram and email; **Save picture** for a PNG of the view with its credits; a scale bar.
+11. **Take the tour:** eight short stops that set the map up and say what you are looking at.
+
+The Share buttons are plain links. The page loads nothing from those sites; each one opens the site's own share page in a new tab only when clicked.
 
 A high score means icy ground and a well-lit spot sit near each other in the same 19 km tile. It ranks areas, not landing spots, and it is not a mission planning tool.
 
@@ -42,13 +49,19 @@ Planned landings, the Artemis III regions and the moonquake are shown at approxi
 | `index.html` | The viewer page (guide, controls, details panel). |
 | `app.js` | The viewer code, bundled: three.js 0.187.0 and NASA-AMMOS 3DTilesRendererJS 0.5.4 plus `src/main.js`. |
 | `tileset.json` | The 3D Tiles 1.1 tileset: schema, tileset metadata, per-tile metadata, statistics. |
-| `tiles/L/X/Y.glb` | One glTF 2.0 terrain mesh per tile with its LRO camera picture, 1,365 tiles in 6 levels. |
+| `tiles/L/X/Y.glb` | One glTF 2.0 terrain mesh per tile with its LRO camera picture, 2,565 tiles in 8 levels. |
 | `tools/make_offline.py` | Writes script copies of the map files (not stored in the repository) so the page also works when opened from disk. |
+| `heights.png` | LOLA heights on 296.875 m cells, for true shadows, the spot report and the measure tool. |
+| `hydrogen.json`, `hydrogen.js` | Lunar Prospector hydrogen, 0.5 degree bins from 90 S to 75 S. |
+| `ice-seen.json`, `ice-seen.js` | 160 regions with water ice seen at the surface (CC BY 4.0, see `NOTICE`). |
+| `social-preview.jpg` | The picture social sites show when the page link is shared. |
+| `tests/` | Unit tests for the map math, Sun, heights, spot report, hydrogen and PNG reading (`npm test`). |
 | `names.json`, `names.js` | 76 IAU feature names inside the map square. |
 | `sites.json`, `sites.js` | 17 pins: landings, impacts, planned landings, Artemis III regions and the moonquake, each with its source. |
 | `build-report.json` | Checks run during the build (see below). |
 | `tools/` | Scripts that download the data and build the tileset (`fetch_lola.ps1`, `fetch_diviner.py`, `fetch_wac.py`, `build_tiles.py`), the pins (`build_sites.mjs`), and check the Sun position (`check_sun.mjs`). |
-| `src/main.js`, `src/sun.js` | Viewer source, and where the Sun is over the Moon at a given time. |
+| `src/` | Viewer source: `main.js` (the page), `sun.js` (where the Sun and Earth are over the Moon at a given time), `geo.js` (map projection), `heights.js` and `light.js` (heights and true shadows), `spot.js` (a spot's skyline and year), `tour.js` (the tour stops). |
+| `tools/build_heights.py`, `tools/build_hydrogen.mjs`, `tools/build_ice_seen.mjs`, `tools/check_light.mjs` | Build `heights.png`, the hydrogen and ice files, and check the shadows against LOLA. |
 | `SOURCES.md` | Data sources, file checksums and citations. |
 | `fonts/` | Montserrat 400, 600 and 700 (Latin), the page font. |
 | `checks/` | Full reports from the 3D Tiles and glTF validators. |
@@ -58,7 +71,7 @@ Planned landings, the Artemis III regions and the moonquake are shown at approxi
 ## The tileset
 
 - **Area:** a square 608 km on a side, centered on the south pole, in south polar stereographic coordinates on a 1737.4 km sphere (the reference all these LOLA and Diviner products use). Its edges reach about 80 degrees south at the middle of each side.
-- **Quadtree:** 6 levels (0 to 5), 1,365 tiles. Each tile is 32 x 32 cells (33 x 33 vertices) plus a skirt that hides cracks between levels. The finest cells are 593.75 m.
+- **Quadtree:** 8 levels (0 to 7), 2,565 tiles. Levels 0 to 5 cover the whole map (1,365 tiles, cells down to 593.75 m). Level 6 (896 tiles, 296.875 m cells) and level 7 (304 tiles, 148.4375 m cells) cover only ground near the pole; `build-report.json` lists the limits. Each tile is 32 x 32 cells (33 x 33 vertices) plus a skirt that hides cracks between levels.
 - **Meshes:** positions in metres relative to each tile's center (glTF node translation), normals and texture coordinates quantized with `KHR_mesh_quantization`, 16-bit indices.
 - **Picture:** each tile's material has a 256 x 256 grayscale JPEG base color texture cut from the LROC WAC south polar mosaic (100 m per pixel): about 75 m per pixel on the finest tiles. Any glTF viewer shows it.
 - **Per-vertex layers:** two custom glTF attributes, 4 unsigned bytes each:
@@ -73,7 +86,9 @@ NASA-AMMOS 3DTilesRendererJS draws the meshes and reads `3DTILES_ellipsoid`. It 
 ## Checks
 
 - **3D Tiles validator** (CesiumGS `3d-tiles-validator`) on `tileset.json` and its tile contents: 0 errors, 1 warning (`3DTILES_ellipsoid` is an extension the validator does not know). Report: `checks/3d-tiles-validator-report.json`.
-- **glTF validator** (Khronos `gltf-validator`) on 16 sampled tiles: 0 errors, 0 warnings. Report: `checks/gltf-validator-report.json`.
+- **glTF validator** (Khronos `gltf-validator`) on 27 sampled tiles from levels 0 to 7: 0 errors, 0 warnings. Report: `checks/gltf-validator-report.json`.
+- **Unit tests:** `npm test` runs 84 tests of the map projection, the Sun and Earth positions, height reading, the spot report, the hydrogen lookup and PNG reading: all pass.
+- **True shadows:** `tools/check_light.mjs` compares the page's sunlight math with the LOLA permanent shadow map at 64,516 points: the same answer at 99.1% of them (`checks/light-check.json`). In headless Edge at 2026-12-06 06:00 UTC, the floor of Shackleton reads dark and the ridge toward de Gerlache reads lit.
 - **Opened from disk** (file://, after `tools/make_offline.py`) in headless Microsoft Edge: tiles load with none failed, the site list fills and the pins show.
 - **Map projection:** 200,000 Diviner points have their own altitude. Compared with the LOLA elevation at the same spot, they agree with a correlation of 0.9996 and a median difference of 28 m. The opposite axis direction gives -0.29, so the orientation is confirmed.
 - **Shackleton crater** (89.67 S, 129.78 E): floor at -2,781 m, fully in permanent shadow, hottest temperature 81.6 K; rim area up to +1,376 m.
@@ -87,8 +102,8 @@ NASA-AMMOS 3DTilesRendererJS draws the meshes and reads `3DTILES_ellipsoid`. It 
 
 - The ice layers come from a **temperature model** (Diviner polar resource product). They show where water ice **can** last, by how deep you would dig before buried ice loses less than 1 kg per square metre per billion years. They are not proof that ice is there.
 - The Diviner product marks ice depth as **-1** on 100,319 triangles, a code its label, format file and data guide do not explain (they describe only 0 and a code for depths beyond 2.87 m). The -1 follows a sharp temperature cut: every triangle with a yearly maximum of 101.299 K or less is -1, and every 0 starts at 101.301 K, with no overlap. So -1 marks the coldest ground in the product, colder than ground the product already calls stable at the surface. Colder ground cannot be less stable, so this build reads -1 under 110 K as 0 (stable at the surface). The count is in `build-report.json` and the note is in the tileset schema.
-- Grid sizes differ: elevation 80 m, shadow and sunlight 120 m, Diviner temperature about 500 m. All are averaged to the 593.75 m map cells.
-- The light only shades slopes; it casts no shadows. Even with **Real Sun now**, crater floors in real shadow still look lit, so real sunlight and shadow are in the sunlight and permanent shadow layers.
+- Grid sizes differ: elevation 80 m, shadow and sunlight 120 m, Diviner temperature about 500 m, Lunar Prospector hydrogen about 15 km. All are averaged to the map cells: 593.75 m, 296.875 m on level 6 and 148.4375 m on level 7. On levels 6 and 7 each cell shows the nearest Diviner triangle, since Diviner has no finer data.
+- **True shadows** are worked out in the browser from the LOLA heights (`heights.png`, 296.875 m cells) for the Sun's place at the chosen time. Shadows of anything smaller than that cell size are missing. Long-term sunlight and permanent shadow are in the sunlight and permanent shadow layers.
 - The camera mosaic is made of many pictures taken with the Sun low over the horizon, so long shadows are part of it, and permanently shadowed ground is black. Seams between pictures show in places.
 
 ## Rebuild from the source data

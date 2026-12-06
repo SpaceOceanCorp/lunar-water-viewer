@@ -10,9 +10,17 @@ This product includes data from others:
 - Space Exploration History data, Copyright (c) 2015, Olaf Frohn (BSD 3-Clause License),
   see licenses/seh.LICENSE.txt. Landing, impact and planned mission places and dates in
   sites.json and sites.js come from it.
+- Database of water ice-bearing permanently shaded regions in the lunar south polar region,
+  version 1, by M. Lemelin, S. Li, E. Mazarico, M. A. Siegler, D. A. Kring and D. A. Paige
+  (2021), doi:10.5281/zenodo.4646092, licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). ice-seen.json and ice-seen.js are made from
+  it, with rows outside the map dropped, columns reduced, numbers rounded and one region
+  center replaced; they stay under CC BY 4.0. Detections by Li, S., et al. (2018),
+  doi:10.1073/pnas.1802345115.
 
 Source data: NASA Planetary Data System and NASA Goddard Planetary Geodesy Data Archive
-(LRO LOLA, Diviner and LROC); the Apollo Seismic Event Catalog (NASA PDS Geosciences Node);
+(LRO LOLA, Diviner and LROC; Lunar Prospector hydrogen); the Apollo Seismic Event Catalog
+(NASA PDS Geosciences Node);
 NASA's list of Artemis III candidate landing regions; feature names from the IAU via the
 USGS Gazetteer of Planetary Nomenclature. See SOURCES.md. Space Ocean is not affiliated
 with or endorsed by NASA, the USGS, the IAU or any mission shown.

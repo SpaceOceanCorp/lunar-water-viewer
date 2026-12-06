@@ -1,5 +1,5 @@
 {
-  "started_utc": "2026-12-06T03:46:39Z",
+  "started_utc": "2026-12-06T17:19:58Z",
   "projection": {
     "chosen_ysign": 1.0,
     "candidates": {
@@ -66,12 +66,117 @@
     "tmax_K": 81.62899780273438,
     "rim_area_max_elev_m": 1376.0
   },
-  "tiles": 1365,
-  "glb_bytes": 82136248,
-  "photo_jpeg_bytes": 14138915,
-  "tileset_json_bytes": 928846,
-  "finished_utc": "2026-12-06T03:48:19Z",
+  "tiles": 2565,
+  "glb_bytes": 144239984,
+  "photo_jpeg_bytes": 16458141,
+  "tileset_json_bytes": 1731916,
+  "finished_utc": "2026-12-06T17:20:30Z",
   "cell_size_m": 593.75,
-  "levels": 6,
-  "vertices_per_tile_edge": 33
+  "levels": 8,
+  "vertices_per_tile_edge": 33,
+  "whole_map_levels": 6,
+  "finest_cell_size_m": 148.4375,
+  "photo_px": {
+    "0": 256,
+    "1": 256,
+    "2": 256,
+    "3": 256,
+    "4": 256,
+    "5": 256,
+    "6": 128,
+    "7": 64
+  },
+  "by_level": {
+    "0": {
+      "tiles": 1,
+      "glb_bytes": 74860,
+      "photo_jpeg_bytes": 25058,
+      "files_changed": 0
+    },
+    "1": {
+      "tiles": 4,
+      "glb_bytes": 286564,
+      "photo_jpeg_bytes": 87350,
+      "files_changed": 0
+    },
+    "2": {
+      "tiles": 16,
+      "glb_bytes": 1088448,
+      "photo_jpeg_bytes": 291557,
+      "files_changed": 0
+    },
+    "3": {
+      "tiles": 64,
+      "glb_bytes": 4136996,
+      "photo_jpeg_bytes": 949203,
+      "files_changed": 0
+    },
+    "4": {
+      "tiles": 256,
+      "glb_bytes": 15944260,
+      "photo_jpeg_bytes": 3191751,
+      "files_changed": 0
+    },
+    "5": {
+      "tiles": 1024,
+      "glb_bytes": 60605120,
+      "photo_jpeg_bytes": 9593996,
+      "files_changed": 0
+    },
+    "6": {
+      "tiles": 896,
+      "glb_bytes": 46736004,
+      "photo_jpeg_bytes": 2097596,
+      "files_changed": 896
+    },
+    "7": {
+      "tiles": 304,
+      "glb_bytes": 15367732,
+      "photo_jpeg_bytes": 221630,
+      "files_changed": 304
+    }
+  },
+  "fine_levels": {
+    "6": {
+      "split_south_of_lat_deg": -85.0,
+      "parents_split": 224,
+      "photo_px": 128,
+      "cell_size_m": 296.875,
+      "window_cells_per_side": 1028,
+      "window_half_width_km": 152.594,
+      "diviner_triangles_in_window": 744200,
+      "diviner_km2_per_triangle": 0.1285,
+      "diviner_centre_to_nearest_centre_m_median": 238.8,
+      "cell_centre_to_its_triangle_centre_m_median": 146.3,
+      "cell_centre_to_its_triangle_centre_m_max": 266.8
+    },
+    "7": {
+      "split_south_of_lat_deg": -88.7,
+      "parents_split": 76,
+      "photo_px": 64,
+      "cell_size_m": 148.4375,
+      "window_cells_per_side": 644,
+      "window_half_width_km": 47.797,
+      "diviner_triangles_in_window": 76832,
+      "diviner_km2_per_triangle": 0.1291,
+      "diviner_centre_to_nearest_centre_m_median": 238.8,
+      "cell_centre_to_its_triangle_centre_m_median": 146.5,
+      "cell_centre_to_its_triangle_centre_m_max": 266.9
+    },
+    "layers": "Elevation, slope, permanent shadow, Sun and Earth: reduced from the LOLA 80 m and 120 m rasters over each finer cell, the same way as level 5. Temperature and ice: each finer cell takes the Diviner triangle whose centre is nearest to the cell centre. Tile summaries: LOLA numbers from the tile's own cells, Diviner numbers from the 593.75 m cells."
+  },
+  "tile_files_changed_levels_0_to_5": 0,
+  "tile_files_changed": 1200,
+  "stale_fine_tiles_removed": 0,
+  "build_seconds": 32.2,
+  "heights": {
+    "cells": 2048,
+    "cell_m": 296.875,
+    "min_m": -7287,
+    "max_m": 7022,
+    "bytes": 2933025,
+    "sha256": "5981501bd61cc1d73fe251099df5f159be74c0e3bb7c6c1ba7014238c2d0a8fa",
+    "corr_with_nearest_lola_pixel": 0.9999965839231574,
+    "median_abs_diff_from_nearest_lola_pixel_m": 2.733154296875
+  }
 }

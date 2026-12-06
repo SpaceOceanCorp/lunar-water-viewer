@@ -66,10 +66,35 @@ All inputs are public. The files below are the exact copies this map was built f
 - Nakamura, Y., et al. (1979), Shallow moonquakes: Depth, distribution and implications as to the present state of the lunar interior, Tenth Lunar and Planetary Science Conference, abstract 1316: https://www.lpi.usra.edu/meetings/lpsc1979/pdf/1316.pdf
 - One event in the catalog falls inside the map square: 1973-03-13 07:56:30 UTC, 84 S, 134 W, magnitude 3.2. The catalog gives epicenters to the nearest degree, says they are less accurate than that, and assumes a 100 km depth.
 
+## Heights for the shadows (`heights.png`)
+
+- Made by `tools/build_heights.py` from the LOLA `LDEM_80S_80M` file above: heights averaged to a 2048 x 2048 grid of 296.875 m cells over the map square, from -7,287 m to +7,022 m.
+- Compared with the nearest LOLA pixel: correlation 0.999997, median difference 2.7 m (`build-report.json`, "heights").
+- The page uses it for true shadows, the skyline and year of sunlight at a clicked spot, and the height profile of the measure tool.
+
+## Lunar Prospector hydrogen
+
+- Product: Lunar Prospector neutron spectrometer hydrogen abundance in 0.5 degree bins, "Hydrogen_halfdeg", December 2001, NASA PDS Geosciences Node: https://pds-geosciences.wustl.edu/missions/lunarp/reduced_special.html
+- File: https://pds-geosciences.wustl.edu/missions/lunarp/reduced/hydrogenhd.txt, SHA-256 `10b218a29a8998070863a7da91e173c91aea5fdd1fe3d61dd9063af90c1b8083`.
+- `tools/build_hydrogen.mjs` keeps the bins from 90 S to 75 S in `hydrogen.json` and `hydrogen.js`.
+- Feldman, W. C., et al. (2001), Evidence for water ice near the lunar poles, J. Geophys. Res. 106(E10), 23231-23251, doi:10.1029/2000JE001444.
+- Each value blends ground tens of kilometres across. Hydrogen is a sign of water, not proof of it.
+
+## Water ice seen at the surface
+
+- Lemelin, M., Li, S., Mazarico, E., Siegler, M. A., Kring, D. A., and Paige, D. A. (2021), Database of water ice-bearing permanently shaded regions in the lunar south polar region, version 1, Zenodo, doi:10.5281/zenodo.4646092. License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- File: `Lemelin_et_al_2021_PSJ_south_pole_volatiles_ROIs_supp.zip`, SHA-256 `8effb0e9e0fd1ece78b1a865e4562a4210a57e983bda3220ff1c1fcd32ce4b53`.
+- Paper: Lemelin, M., et al. (2021), Framework for Coordinated Efforts in the Exploration of Volatiles in the South Polar Region of the Moon, Planet. Sci. J. 2(3), 103, doi:10.3847/PSJ/abf3c5.
+- The detections are from the Moon Mineralogy Mapper on Chandrayaan-1: Li, S., et al. (2018), Direct evidence of surface exposed water ice in the lunar polar regions, Proc. Natl. Acad. Sci. U.S.A. 115(36), 8907-8912, doi:10.1073/pnas.1802345115 (cited only; nothing is copied from it).
+- Changes made by `tools/build_ice_seen.mjs`: rows outside the map square dropped; columns other than center, detection count, area and name dropped; numbers rounded; one region (Wiechert J) placed at the center of its own outline, since the center in the table is 105 km from it.
+- In the map: 160 of the 169 regions, holding 802 of the 820 detections. 86 of the 160 rest on a single detection. A ring marks the middle of a region, not the icy spots.
+- `ice-seen.json` and `ice-seen.js` keep the CC BY 4.0 license of this database. The Apache License 2.0 of this repository does not cover them.
+
 ## Sun position
 
 - `src/sun.js` follows J. Meeus, Astronomical Algorithms, 2nd ed. (1998), chapter 53, with the Sun of chapter 25 and the main Moon terms of chapter 47.
 - `tools/check_sun.mjs` compares it with NASA JPL Horizons (https://ssd.jpl.nasa.gov/horizons/, observer quantity 15, the Sun's sub-longitude and sub-latitude on the Moon): over 122 dates in 2026 the largest differences were 0.008 degrees in longitude and 0.027 degrees in latitude.
+- True shadows: `tools/check_light.mjs` runs the page's own sunlight math on `heights.png` and compares it with the LOLA permanent shadow map at 64,516 test points. They give the same answer at 99.1% of them (`checks/light-check.json`).
 
 ## Feature names
 

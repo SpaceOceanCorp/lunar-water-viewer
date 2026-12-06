@@ -5,3 +5,4 @@ notes/
 # offline copies, made by tools/make_offline.py
 *.glb.js
 tileset.json.js
+heights.png.js

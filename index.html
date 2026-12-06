@@ -4,12 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lunar South Pole Water Viewer | Space Ocean</title>
+<meta name="description" content="Where water ice can last at the Moon's south pole, and where the Sun shines and when. A free 3D map built from NASA LRO data, with true shadows for any date.">
+<link rel="canonical" href="https://spaceoceancorp.github.io/lunar-water-viewer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Space Ocean">
+<meta property="og:title" content="Lunar South Pole Water Viewer">
+<meta property="og:description" content="Where water ice can last at the Moon's south pole, and where the Sun shines and when. A free 3D map built from NASA LRO data, with true shadows for any date.">
+<meta property="og:url" content="https://spaceoceancorp.github.io/lunar-water-viewer/">
+<meta property="og:image" content="https://spaceoceancorp.github.io/lunar-water-viewer/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D map of the Moon's south pole near Shackleton crater, with sunlit ridges and crater floors in shadow.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lunar South Pole Water Viewer">
+<meta name="twitter:description" content="Where water ice can last at the Moon's south pole, and where the Sun shines and when. A free 3D map built from NASA LRO data.">
+<meta name="twitter:image" content="https://spaceoceancorp.github.io/lunar-water-viewer/social-preview.jpg">
 <style>
 	@font-face { font-family: Montserrat; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/montserrat-latin-400-normal.woff2) format('woff2'); }
 	@font-face { font-family: Montserrat; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/montserrat-latin-600-normal.woff2) format('woff2'); }
 	@font-face { font-family: Montserrat; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/montserrat-latin-700-normal.woff2) format('woff2'); }
 	:root { --bg: #0a0a0b; --panel: #141418; --line: #2a2a31; --text: #e9e9ee; --dim: #a3a3ad; --silver: #c5c5c5; --water: #5fe8ff; }
 	* { box-sizing: border-box; }
+	[hidden] { display: none !important; }
 	html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.45 Montserrat, "Segoe UI", system-ui, sans-serif; }
 	#app { display: grid; grid-template-columns: 330px 1fr 330px; height: 100vh; }
 	aside { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding: 14px 16px 24px; }
@@ -21,17 +37,34 @@
 	p.lead { color: var(--text); }
 	ol.steps { margin: 6px 0 0 18px; padding: 0; color: var(--dim); }
 	ol.steps li { margin: 4px 0; }
-	select, button { font: inherit; }
-	select { width: 100%; background: #0f0f13; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px; }
+	select, button, input { font: inherit; }
+	select, input[type=search], input[type=datetime-local] { width: 100%; background: #0f0f13; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px; color-scheme: dark; }
+	input[type=search]:focus-visible, input[type=datetime-local]:focus-visible, select:focus-visible { outline: 2px solid var(--water); outline-offset: 0; }
 	.help { font-size: 13px; color: var(--dim); margin-top: 6px; min-height: 3em; }
 	#legend { margin-top: 8px; }
 	#legendBar { height: 12px; border-radius: 3px; border: 1px solid var(--line); }
 	.legendLabels { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); margin-top: 3px; }
 	#legendKind, #legendSpecial { font-size: 12px; color: var(--dim); }
-	label.row { display: grid; grid-template-columns: 1fr 120px 28px; align-items: center; gap: 6px; margin: 5px 0; color: var(--dim); }
+	label.row { display: grid; grid-template-columns: 1fr 108px 54px; align-items: center; gap: 6px; margin: 5px 0; color: var(--dim); }
+	label.row > span:last-child { text-align: right; font-size: 12px; white-space: nowrap; }
+	label.col { display: block; margin: 8px 0 5px; color: var(--dim); }
+	label.col input { margin-top: 4px; }
+	label.check { display: block; margin: 6px 0; color: var(--text); }
 	input[type=range] { width: 100%; accent-color: var(--water); }
+	input[type=checkbox] { accent-color: var(--water); }
 	.btn { background: #1d1d24; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
 	.btn:hover { border-color: var(--water); }
+	.btn:focus-visible { outline: 2px solid var(--water); outline-offset: 1px; }
+	.btn:disabled { opacity: .45; cursor: default; border-color: var(--line); }
+	.btn.on { border-color: var(--water); color: var(--water); }
+	.btn.big { width: 100%; padding: 9px 10px; font-weight: 600; border-color: var(--water); color: var(--water); margin: 8px 0 4px; }
+	.btnrow { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+	.btnrow select { flex: 1 1 100%; }
+	.ice { position: absolute; left: 0; top: 0; display: none; pointer-events: auto; background: rgba(95,232,255,.10); border: 2px solid #7ff3ff; border-radius: 50%; padding: 0; cursor: pointer; box-shadow: 0 0 0 1px rgba(10,10,11,.8); }
+	.ice:hover, .ice.on { background: rgba(95,232,255,.38); }
+	.ice.on { outline: 2px solid #fff; outline-offset: 2px; }
+	.mk-ice { background: rgba(95,232,255,.15); border: 2px solid #7ff3ff; box-shadow: none; }
+	.btnrow input[type=search] { flex: 1; min-width: 0; width: auto; }
 	ul.sites { list-style: none; padding: 0; margin: 6px 0; }
 	button.site { width: 100%; text-align: left; background: #101015; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; margin: 4px 0; cursor: pointer; }
 	button.site:hover { border-color: var(--water); }
@@ -39,17 +72,35 @@
 	.score { float: right; color: var(--water); font-weight: 700; }
 	#view { position: relative; overflow: hidden; }
 	#view canvas { display: block; }
-	#status { position: absolute; left: 12px; bottom: 12px; background: rgba(10,10,11,.78); border: 1px solid var(--line); padding: 6px 10px; border-radius: 6px; font-size: 13px; max-width: 70%; }
+	#status { position: absolute; left: 12px; bottom: 12px; background: rgba(10,10,11,.78); border: 1px solid var(--line); padding: 6px 10px; border-radius: 6px; font-size: 13px; max-width: 58%; }
 	#status.bad { border-color: #c0392b; color: #ffb4a8; }
-	#viewTools { position: absolute; right: 12px; top: 12px; display: flex; gap: 8px; align-items: center; background: rgba(10,10,11,.78); border: 1px solid var(--line); padding: 6px 10px; border-radius: 6px; font-size: 13px; }
+	#viewTools { position: absolute; right: 12px; top: 12px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 10px; align-items: center; background: rgba(10,10,11,.78); border: 1px solid var(--line); padding: 6px 10px; border-radius: 6px; font-size: 13px; max-width: calc(100% - 24px); }
+	#viewTools .btn { padding: 4px 9px; }
+	.btn.accent { border-color: var(--water); color: var(--water); font-weight: 600; }
+	#sharePanel { position: absolute; right: 12px; top: 58px; width: min(360px, calc(100% - 24px)); background: rgba(16,16,21,.97); border: 1px solid var(--water); border-radius: 8px; padding: 12px 14px; z-index: 6; box-shadow: 0 6px 24px rgba(0,0,0,.5); font-size: 13px; }
+	#sharePanel h3 { margin: 0; font-size: 15px; }
+	.shareHead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+	.shareHead .btn { padding: 3px 8px; font-size: 12px; }
+	#shareUrl { flex: 1; min-width: 0; background: #0f0f13; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px; font-size: 12px; }
+	#shareNative { width: 100%; margin: 2px 0 4px; }
+	.social { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 6px; }
+	.social a.btn { display: block; text-align: center; text-decoration: none; padding: 6px 2px; font-size: 12px; white-space: nowrap; }
 	#zoomTools { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; background: rgba(10,10,11,.78); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 	#zoomTools button { width: 40px; height: 40px; background: transparent; color: var(--text); border: 0; font: 600 22px/1 Montserrat, "Segoe UI", system-ui, sans-serif; cursor: pointer; }
 	#zoomTools button + button { border-top: 1px solid var(--line); }
 	#zoomTools button:hover { color: var(--water); background: #1d1d24; }
 	#zoomTools button:focus-visible { outline: 2px solid var(--water); outline-offset: -2px; }
+	#scaleBar { position: absolute; right: 66px; bottom: 14px; height: 17px; min-width: 20px; border: 2px solid var(--silver); border-top: 0; color: var(--text); font-size: 11px; line-height: 12px; text-align: center; white-space: nowrap; text-shadow: 0 0 3px #000, 0 0 2px #000; pointer-events: none; }
 	#labels { position: absolute; inset: 0; pointer-events: none; }
 	.label { position: absolute; left: 0; top: 0; font-size: 11px; color: #e8e8f0; text-shadow: 0 0 3px #000, 0 0 2px #000; white-space: nowrap; margin: -8px 0 0 6px; pointer-events: none; }
+	.label.glabel { color: #9fe8ff; font-size: 10px; margin: -7px 0 0 4px; display: none; }
+	.mpt { position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--water); color: #0a0a0b; font: 700 11px/18px Montserrat, "Segoe UI", system-ui, sans-serif; text-align: center; pointer-events: none; display: none; box-shadow: 0 0 0 2px #0a0a0b; }
 	#marker { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border: 2px solid var(--water); border-radius: 50%; box-shadow: 0 0 6px var(--water); pointer-events: none; display: none; }
+	#tourCard { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); width: min(560px, calc(100% - 24px)); background: rgba(16,16,21,.96); border: 1px solid var(--water); border-radius: 8px; padding: 12px 14px; z-index: 5; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+	#tourStep { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--water); }
+	#tourCard h3 { margin: 3px 0 6px; font-size: 16px; }
+	#tourCard p { color: var(--text); margin: 0 0 10px; }
+	#tourCard .btnrow { justify-content: flex-end; margin: 0; }
 	table { width: 100%; border-collapse: collapse; font-size: 13px; }
 	th { text-align: left; color: var(--dim); font-weight: 400; padding: 4px 6px 4px 0; vertical-align: top; width: 46%; }
 	td { padding: 4px 0; }
@@ -61,7 +112,9 @@
 	ul.src { padding-left: 18px; font-size: 12px; word-break: break-word; }
 	a { color: var(--water); }
 	.note { font-size: 12px; color: var(--dim); border-left: 2px solid var(--line); padding-left: 8px; }
-	.btn.on { border-color: var(--water); color: var(--water); }
+	.chart { width: 100%; display: block; margin: 8px 0 4px; }
+	.chart text { fill: #a3a3ad; font-size: 9px; font-family: Montserrat, "Segoe UI", system-ui, sans-serif; }
+	#spotBox table th, #measureBox table th { width: 38%; }
 	#pins { position: absolute; inset: 0; pointer-events: none; }
 	.pin { position: absolute; left: 0; top: 0; display: none; pointer-events: auto; background: none; border: 0; padding: 0; margin: -8px 0 0 -8px; cursor: pointer; color: var(--c); font: 600 11px/1 Montserrat, "Segoe UI", system-ui, sans-serif; }
 	.pin span { position: absolute; left: 19px; top: calc(3px + var(--ly, 0px)); white-space: nowrap; text-shadow: 0 0 3px #000, 0 0 2px #000, 0 0 1px #000; }
@@ -80,7 +133,7 @@
 	#siteCard h3 .mk { margin-right: 4px; }
 	#siteCard p.kind { color: var(--text); margin-top: 0; }
 	#siteCard table { margin: 6px 0; }
-	@media (max-width: 1100px) { #app { grid-template-columns: 1fr; grid-template-rows: 60vh auto auto; } #view { grid-row: 1; } aside { border: 0; border-top: 1px solid var(--line); } }
+	@media (max-width: 1100px) { #app { grid-template-columns: 1fr; grid-template-rows: 60vh auto auto; height: auto; } #view { grid-row: 1; height: 60vh; } aside { border: 0; border-top: 1px solid var(--line); } }
 </style>
 </head>
 <body>
@@ -88,13 +141,22 @@
 	<aside class="left">
 		<div class="brand">SPACE OCEAN</div>
 		<h1>Lunar South Pole Water Viewer</h1>
-		<p class="lead">The Moon's south pole, from 80 degrees south to the pole, built from NASA <abbr title="Lunar Reconnaissance Orbiter, a NASA spacecraft mapping the Moon since 2009.">LRO</abbr> measurements. It shows where water ice can survive, where the Sun shines, and where the ground is gentle.</p>
+		<p class="lead">The Moon's south pole, from 80 degrees south to the pole, built from NASA <abbr title="Lunar Reconnaissance Orbiter, a NASA spacecraft mapping the Moon since 2009.">LRO</abbr> measurements. It shows where water ice can survive, where the Sun shines and when, and where the ground is gentle.</p>
+		<button class="btn big" id="tourStart" type="button" title="Eight short stops that set the map up for you and say what you are looking at.">Take the tour (8 stops)</button>
 		<ol class="steps">
 			<li>Pick what to color the ground by.</li>
-			<li>Click anywhere on the ground to read that spot and its tile.</li>
+			<li>Click anywhere on the ground to read that spot: its numbers, its skyline, and its year of sunlight.</li>
+			<li>Press <b>Real Sun now</b> or <b>Play</b> to see the true shadows move.</li>
 			<li>Use <b>Find sites</b> to rank places that have ice and sunlight close together.</li>
 			<li>Click a pin to read about a landing, a planned mission or a moonquake.</li>
 		</ol>
+
+		<h2>Find a place</h2>
+		<div class="btnrow">
+			<input id="search" type="search" list="placeList" placeholder="Shackleton, or 89.5 S, 130 E" aria-label="Find a place by name or by latitude and longitude" autocomplete="off">
+			<button class="btn" id="searchGo" type="button">Go</button>
+		</div>
+		<datalist id="placeList"></datalist>
 
 		<h2>Color the map by</h2>
 		<select id="mode" aria-label="Color the map by"></select>
@@ -105,6 +167,32 @@
 			<div id="legendSpecial"></div>
 			<div id="legendKind"></div>
 		</div>
+
+		<h2>Sun and shadows</h2>
+		<div class="btnrow">
+			<button class="btn" id="sunNow" type="button" title="Put the Sun where it is at this minute, and keep it in step with the clock.">Real Sun now</button>
+			<button class="btn" id="sunPlay" type="button" title="Run the clock forward and watch the shadows move. At the pole the Sun circles the horizon about once a month.">Play</button>
+			<select id="sunSpeed" aria-label="How fast the clock runs when playing" title="How fast the clock runs when playing">
+				<option value="3600">1 hour a second</option>
+				<option value="21600">6 hours a second</option>
+				<option value="86400" selected>1 day a second</option>
+				<option value="259200">3 days a second</option>
+			</select>
+		</div>
+		<label class="check" title="Darken the ground the Sun cannot reach because hills stand in the way. Worked out on this page from the heights of the ground."><input type="checkbox" id="shadowsOn"> <span class="tip">True shadows</span></label>
+		<p class="note" id="shadowText" aria-live="polite"></p>
+		<label class="col">Date and time (UTC)<input id="sunTime" type="datetime-local" min="1950-01-01T00:00" max="2150-12-31T23:59"></label>
+		<label class="row" title="Slide the clock up to 15 days back or forward from the date above."><span class="tip">Move the clock</span><input id="sunScrub" type="range" min="-15" max="15" step="0.01" value="0"><span id="sunScrubVal">+0.0 d</span></label>
+		<p class="note" id="sunNowText" aria-live="polite"></p>
+		<label class="row" title="Height of the light above the horizon at the pole. At the real pole the Sun never rises more than about 1.6 degrees."><span class="tip">Light height</span><input id="lightEl" type="range" min="-2" max="80" step="0.1" value="35"><span id="lightElVal"></span></label>
+		<label class="row" title="Direction the light comes from, as a longitude on the Moon."><span class="tip">Light from</span><input id="lightAz" type="range" min="0" max="359.9" step="0.1" value="200"><span id="lightAzVal"></span></label>
+		<label class="row" title="Makes hills and craters taller so their shape is easier to see. The heights in the readouts stay true, and so do the shadows."><span class="tip">Height stretch</span><input id="exag" type="range" min="1" max="5" step="0.5" value="1"><span id="exagVal"></span></label>
+		<p class="note">The page opens with a high light set by hand, which is good for seeing the shape of the ground. The real Sun is worked out on this page and checked against NASA JPL Horizons. True shadows come from LOLA heights averaged to about 300 m: ground goes dark where hills block the Sun, and half dark where they block part of it. Checked against the LOLA permanent shadow map, the page gives the same answer on 99% of the ground. Hills beyond the edge of the map cast no shadow here, and low sunlight is brightened the way a camera exposure would, so the ground stays readable.</p>
+
+		<h2>Ice seen from orbit</h2>
+		<label class="check"><input type="checkbox" id="showIce"> Show where ice was seen</label>
+		<p>Rings mark the permanently shadowed regions where the Moon Mineralogy Mapper on the Chandrayaan-1 orbiter saw the signature of water ice at the surface (Li et al. 2018). Bigger rings hold more detections. Click a ring for its numbers.</p>
+		<p class="note" id="iceNote">A ring sits at the middle of its shadowed region, not on the icy spots themselves.</p>
 
 		<h2>Find sites</h2>
 		<p>Each tile about 19 km wide gets a score from 0 to 100. Set how much each thing matters to you:</p>
@@ -117,18 +205,10 @@
 		<p class="note">A high score means the tile holds icy ground and a well-lit spot near each other. This ranks areas about 19 km wide, not landing spots, and it is not a mission planning tool.</p>
 
 		<h2>Landings, plans and moonquakes</h2>
-		<label><input type="checkbox" id="showSites" checked> Show them on the map</label>
+		<label class="check"><input type="checkbox" id="showSites" checked> Show them on the map</label>
 		<p>Where spacecraft came down near the pole, where missions plan to land, NASA's candidate regions for the first crewed landing, and a moonquake the Apollo seismometers recorded. Click a pin or a name for details.</p>
 		<ul class="sites" id="siteList"></ul>
 		<p class="note">Planned landings, the Artemis III regions and the moonquake are shown at approximate places; each one says why.</p>
-
-		<h2>Light and height</h2>
-		<button class="btn" id="sunNow" type="button" title="Point the light where the Sun is at this minute.">Real Sun now</button>
-		<p class="note" id="sunNowText" aria-live="polite"></p>
-		<label class="row" title="Height of the light above the horizon at the pole. At the real pole the Sun never rises more than about 1.6 degrees."><span class="tip">Light height</span><input id="lightEl" type="range" min="-2" max="80" step="0.1" value="35"><span id="lightElVal"></span></label>
-		<label class="row" title="Direction the light comes from, as a longitude on the Moon."><span class="tip">Light from</span><input id="lightAz" type="range" min="0" max="359.9" step="0.1" value="200"><span id="lightAzVal"></span></label>
-		<label class="row" title="Makes hills and craters taller so their shape is easier to see. The heights in the readouts stay true."><span class="tip">Height stretch</span><input id="exag" type="range" min="1" max="5" step="0.5" value="1"><span id="exagVal"></span></label>
-		<p class="note">This light is for seeing the shape of the ground. "Real Sun now" points it where the Sun is at this minute, worked out on this page and checked against NASA JPL Horizons. Slopes are shaded the way the Sun shades them, but the light casts no shadows, so for real shadow use the "Sunlight" and "Permanent shadow" colors.</p>
 	</aside>
 
 	<main id="view">
@@ -137,8 +217,40 @@
 		<div id="pins"></div>
 		<div id="viewTools">
 			<label><input type="checkbox" id="showNames" checked> Place names</label>
-			<button class="btn" id="resetView" title="Go back to the view straight above the pole.">Reset view</button>
+			<label title="Latitude lines every degree (every tenth of a degree close up) and longitude lines every 15 degrees."><input type="checkbox" id="showGrid"> Grid</label>
+			<button class="btn" id="measureBtn" type="button" title="Click two points on the ground to get the distance, the rise and the height of the ground along the line.">Measure</button>
+			<button class="btn accent" id="shareBtn" type="button" aria-expanded="false" aria-controls="sharePanel" title="Share this map: copy a link, or post it to a social site.">Share</button>
+			<button class="btn" id="savePic" type="button" title="Save this view as a picture, with its credits along the bottom.">Save picture</button>
+			<button class="btn" id="resetView" type="button" title="Go back to the view straight above the pole.">Reset view</button>
 		</div>
+		<div id="sharePanel" role="dialog" aria-labelledby="shareTitle" hidden>
+			<div class="shareHead"><h3 id="shareTitle">Share this map</h3><button class="btn" id="shareClose" type="button">Close</button></div>
+			<label class="check"><input type="checkbox" id="shareView" checked> Open at this view: place, color, light and time</label>
+			<div class="btnrow"><input id="shareUrl" type="text" readonly aria-label="Link to share"><button class="btn" id="shareCopy" type="button">Copy</button></div>
+			<button class="btn" id="shareNative" type="button" hidden>Share with an app on this device</button>
+			<div class="social" aria-label="Post to a social site">
+				<a class="btn" id="shX" target="_blank" rel="noopener noreferrer">X</a>
+				<a class="btn" id="shFacebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+				<a class="btn" id="shLinkedIn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+				<a class="btn" id="shReddit" target="_blank" rel="noopener noreferrer">Reddit</a>
+				<a class="btn" id="shBluesky" target="_blank" rel="noopener noreferrer">Bluesky</a>
+				<a class="btn" id="shWhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+				<a class="btn" id="shTelegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+				<a class="btn" id="shEmail">Email</a>
+			</div>
+			<p class="note">Each button opens that site in a new tab with the link filled in. Nothing is posted until you post it there, and this page loads nothing from those sites.</p>
+		</div>
+		<div id="tourCard" role="dialog" aria-live="polite" aria-labelledby="tourTitle" hidden>
+			<div id="tourStep"></div>
+			<h3 id="tourTitle"></h3>
+			<p id="tourText"></p>
+			<div class="btnrow">
+				<button class="btn" id="tourEnd" type="button">End tour</button>
+				<button class="btn" id="tourBack" type="button">Back</button>
+				<button class="btn on" id="tourNext" type="button">Next</button>
+			</div>
+		</div>
+		<div id="scaleBar" title="Scale at the middle of the view." hidden></div>
 		<div id="zoomTools">
 			<button id="zoomIn" type="button" title="Zoom in (closer to the middle of the view)" aria-label="Zoom in">+</button>
 			<button id="zoomOut" type="button" title="Zoom out" aria-label="Zoom out">&minus;</button>
@@ -147,11 +259,29 @@
 	</main>
 
 	<aside class="right">
+		<div id="measureBox" hidden>
+			<h2>Measure</h2>
+			<div id="measureBody"></div>
+			<button class="btn" id="measureClear" type="button">Done measuring</button>
+		</div>
+
 		<h2>Selected place</h2>
 		<p id="detailsHint">Click the ground, a pin, or a name in a list, to see its numbers here. Hover any underlined word for what it means.</p>
 		<div id="siteCard" hidden></div>
 		<div id="details" hidden>
 			<table id="pointTable"></table>
+			<div id="spotBox" hidden>
+				<h2>Sun and Earth from this spot</h2>
+				<p class="note" id="spotWait"></p>
+				<div id="spotBody" hidden>
+					<table id="spotNow"></table>
+					<div id="spotSky"></div>
+					<p class="note">Gray is the skyline around this spot, all the way round the compass. The yellow line is the Sun's path over 12 months and the blue line is the Earth's. The dots show where each one is at the time set under Sun and shadows; a hollow dot is hidden by the ground.</p>
+					<table id="spotYear"></table>
+					<div id="spotStrips"></div>
+					<p class="note" id="spotNote"></p>
+				</div>
+			</div>
 			<h2>This tile's summary</h2>
 			<p class="note">These numbers travel inside the map file itself, as <abbr title="3D Tiles is an open standard (OGC) for streaming 3D map data. Version 1.1 lets each tile carry its own named, typed values.">3D Tiles 1.1</abbr> tile metadata. Zoom out and the tiles get bigger and the numbers cover more ground.</p>
 			<table id="tileTable"></table>
@@ -161,7 +291,10 @@
 		<p>A research view of public data, made to compare places. It is not a mission planning tool. Space Ocean is not affiliated with or endorsed by NASA, the USGS, the IAU or any mission shown.</p>
 		<ul class="src">
 			<li><b>Ice</b> layers come from a temperature model (Diviner). They show where ice <i>can</i> last, not proof that ice is there.</li>
-			<li>Grid sizes differ: elevation 80 m, shadow and sunlight 120 m, temperature about 500 m. The map shows them averaged to about 600 m.</li>
+			<li><b>Hydrogen</b> (Lunar Prospector) is a sign of water, not proof of it, and each reading blends ground tens of kilometres across.</li>
+			<li><b>Ice seen from orbit</b>: rings mark shadowed regions where an instrument saw surface ice, at the middle of each region and not on the icy spots. Many regions rest on a single detection.</li>
+			<li><b>True shadows</b>, the skyline and the year of sunlight are worked out on this page from heights averaged to about 300 m. Hills beyond the edge of the map are not counted.</li>
+			<li>Grid sizes differ: elevation 80 m, shadow and sunlight 120 m, temperature about 500 m, hydrogen 15 km. The map shows them averaged to about 600 m cells, about 300 m south of 85 S and about 150 m closest to the pole.</li>
 			<li>Heights are above a 1737.4 km sphere, the reference all these NASA products use.</li>
 		</ul>
 
@@ -173,13 +306,17 @@
 				<li>Place names: IAU, via the USGS Gazetteer of Planetary Nomenclature.</li>
 			</ul>
 			<p>Data from NASA's Planetary Data System and Goddard's PGDA. Built <span id="built">(loading)</span>.</p>
-			<p>Pins on the map:</p>
+			<p>Also on this page:</p>
 			<ul class="src">
+				<li>Hydrogen: Lunar Prospector neutron spectrometer, half-degree hydrogen map (Feldman et al. 2001, J. Geophys. Res. 106, 23231), NASA PDS Geosciences Node.</li>
+				<li>Ice seen from orbit: Lemelin, Li, Mazarico, Siegler, Kring and Paige (2021), Database of water ice-bearing permanently shaded regions in the lunar south polar region, Zenodo, <a href="https://doi.org/10.5281/zenodo.4646092" target="_blank" rel="noopener">doi:10.5281/zenodo.4646092</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; region centers, areas and detection counts are used, cut to this map. The detections are from Li et al. (2018), Proc. Natl. Acad. Sci. 115, 8907.</li>
+				<li>Heights for shadows, the skyline and the measuring line: LOLA 80 m elevation averaged to 297 m (<code>heights.png</code>).</li>
+				<li>Sun and Earth positions: J. Meeus, Astronomical Algorithms (1998), checked against NASA JPL Horizons. Shadows and sunlight checked against the LOLA permanent shadow, sunlight and Earth maps; the numbers are in <code>checks/light-check.json</code> in the repository.</li>
 				<li>Landing, impact and planned mission places and dates: Space Exploration History data by Olaf Frohn, <a href="https://github.com/ofrohn/seh" target="_blank" rel="noopener">github.com/ofrohn/seh</a>, BSD 3-Clause license (copyright notice in <code>licenses/seh.LICENSE.txt</code>).</li>
 				<li>IM-2 landing site: LROC, NASA/GSFC/Arizona State University.</li>
 				<li>Artemis III candidate regions: NASA, 28 October 2024.</li>
 				<li>Moonquake: Apollo Seismic Event Catalog (Nakamura 1979), NASA PDS Geosciences Node.</li>
-				<li>Sun position: J. Meeus, Astronomical Algorithms (1998), checked against NASA JPL Horizons.</li>
+				<li>LCROSS water measurement quoted in the tour: Colaprete et al. 2010, Science 330, 463.</li>
 			</ul>
 		</details>
 		<details>
@@ -193,6 +330,8 @@
 <noscript><p style="padding:20px">This viewer needs JavaScript and WebGL.</p></noscript>
 <script src="names.js"></script>
 <script src="sites.js"></script>
+<script src="hydrogen.js"></script>
+<script src="ice-seen.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

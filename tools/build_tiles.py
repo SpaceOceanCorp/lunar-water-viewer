@@ -13,17 +13,30 @@ Output (project root):
   tileset.json     3D Tiles 1.1 tileset: schema, tileset metadata, per-tile metadata,
                    statistics, 3DTILES_ellipsoid (Moon sphere, 1737.4 km)
   tiles/L/X/Y.glb  terrain mesh per tile (glTF 2.0, KHR_mesh_quantization normals and texture
-                   coordinates, two custom per-vertex layer attributes, and a 256 x 256 grayscale
-                   JPEG of the LROC WAC mosaic as the base color texture)
+                   coordinates, two custom per-vertex layer attributes, and a grayscale JPEG of the
+                   LROC WAC mosaic as the base color texture: 256 x 256 pixels on levels 0 to 5,
+                   128 x 128 on level 6, 64 x 64 on level 7; the mosaic is 100 m per pixel)
   names.json/.js   IAU feature names inside the map square
-  build-report.json  checks run during the build
+  build-report.json  checks run during the build (keys written by other tools are kept)
 
-Usage:  python -I tools/build_tiles.py
+Levels 0 to 5 cover the whole map square; level 5 cells are 593.75 m. Levels 6 and 7 exist only
+near the pole (see FINE below): a level-5 tile is split in four when any part of it lies south of
+the level-6 limit, and a level-6 tile when any part of it lies south of the level-7 limit. On those
+two levels the elevation, slope, permanent shadow, Sun and Earth values are worked out again from
+the LOLA 80 m and 120 m rasters at the finer cell size (296.875 m and 148.4375 m). The Diviner
+product is a mesh of triangles with about one value per 0.13 square km, coarser than those cells,
+so there each cell takes the triangle whose centre is nearest to the cell centre.
+
+A file that already holds the same bytes is left alone, and tileset.json is written last.
+
+Usage:  python -I tools/build_tiles.py            build
+        python -I tools/build_tiles.py --dry-run  write nothing; say how many files would change
 To open index.html straight from disk afterwards, run  python -I tools/make_offline.py
 """
 import io
 import json
 import math
+import os
 import struct
 import sys
 import time
@@ -33,20 +46,27 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy.ndimage import map_coordinates
+from scipy.spatial import cKDTree
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data-cache"
 
 R = 1737400.0            # reference sphere radius used by all LOLA/Diviner products (m)
 B = 304000.0             # half-width of the map square in polar stereographic metres (80S at the axes)
-LEVELS = 6               # quadtree levels 0..5
+LEVELS = 6               # quadtree levels 0..5 cover the whole map square
 N = 32                   # cells per tile edge (33 x 33 vertices)
 M = N * 2 ** (LEVELS - 1)  # 1024 cells across the map at the finest level (593.75 m)
 CS = 2 * B / M           # finest cell size (m)
 COLD_TRAP_K = 110.0      # annual max temperature below which water ice is stable at the surface
 GENTLE_DEG = 10.0        # slope limit used for the "gentle ground" share
 YSIGN = 1.0              # set by check_projection()
-TEX = 256                # photo texture size per tile (pixels)
+TEX = 256                # photo texture size per tile on levels 0..5 (pixels)
+# Finer levels near the pole. "limit": a tile one level up is split in four when any part of it lies
+# south of this latitude. "tex": photo texture size; 128 and 64 pixels keep level 5's 74 m per pixel,
+# which is already finer than the 100 m mosaic.
+FINE = {6: {"limit": -85.0, "tex": 128},
+        7: {"limit": -88.7, "tex": 64}}
+FINE_PAD = 2             # cells kept around a fine window so edge vertices and normals see real neighbours
 PHOTO_GAMMA = 0.6        # brightens the dark polar ground; 1.0 would be linear in reflectance
 
 
@@ -87,12 +107,13 @@ class Raster:
             raise SystemExit(f"{name}: {got} bytes, expected {expect}")
         self.mm = np.memmap(self.path, dtype="<i2", mode="r", shape=(size, size))
 
-    def edges(self):
-        """Pixel edge index of each finest-cell boundary, columns and rows."""
-        k = np.arange(M + 1)
-        xe = -B + k * CS
+    def edges(self, x0=-B, ytop=B, cs=CS, m=M):
+        """Pixel edge index of each cell boundary, columns and rows, for a square window of m x m
+        cells of size cs whose top left corner is at x0, ytop (default: the whole map, level 5)."""
+        k = np.arange(m + 1)
+        xe = x0 + k * cs
         cols = np.clip(np.rint(xe / self.scale + self.off + 0.5), 0, self.size).astype(np.int64)
-        ye = B - k * CS
+        ye = ytop - k * cs
         rows = np.clip(np.rint(self.off + 0.5 - ye / self.scale), 0, self.size).astype(np.int64)
         return cols, rows
 
@@ -105,13 +126,18 @@ class Raster:
         return self.value(self.mm[row, col])
 
 
-def aggregate(r: Raster, fields, halo=0):
-    """Walk the raster one finest-cell row at a time. `fields(block, valid_rows)` returns a
+def aggregate(r: Raster, fields, halo=0, win=None):
+    """Walk the raster one cell row at a time. `fields(block, valid_rows)` returns a
     dict of per-pixel float arrays; each is reduced over every cell as mean, min or max
-    depending on the key suffix (_mean/_min/_max). Memory stays at a few cell rows."""
-    cols, rows = r.edges()
+    depending on the key suffix (_mean/_min/_max). Memory stays at a few cell rows.
+    `win` = (x0, ytop, cell size, cells per side) picks a square window of other cells;
+    left out, the cells are the level-5 cells of the whole map."""
+    x0, ytop, cs, m = win or (-B, B, CS, M)
+    cols, rows = r.edges(x0, ytop, cs, m)
+    if (np.diff(cols) <= 0).any() or (np.diff(rows) <= 0).any():
+        raise SystemExit(f"{r.path.name}: cells of {cs} m are finer than its pixels")
     out = {}
-    for ci in range(M):
+    for ci in range(m):
         r0, r1 = rows[ci], rows[ci + 1]
         a0, a1 = max(r0 - halo, 0), min(r1 + halo, r.size)
         block = r.value(np.asarray(r.mm[a0:a1, cols[0]:cols[-1]]))
@@ -119,7 +145,7 @@ def aggregate(r: Raster, fields, halo=0):
         c_idx = cols[:-1] - cols[0]
         for key, arr in res.items():
             if key not in out:
-                out[key] = np.zeros((M, M), np.float32)
+                out[key] = np.zeros((m, m), np.float32)
             if key.endswith("_mean"):
                 s = np.add.reduceat(arr.sum(0, dtype=np.float64), c_idx)
                 out[key][ci] = s / (np.diff(cols) * arr.shape[0])
@@ -133,12 +159,13 @@ def aggregate(r: Raster, fields, halo=0):
 def fill_empty(grid, empty):
     """Fill cells with no data from the mean of their filled neighbours (repeat until none)."""
     g = grid.copy(); e = empty.copy()
+    n0, n1 = g.shape
     for _ in range(50):
         if not e.any():
             break
         p = np.pad(np.where(e, 0, g), 1, mode="edge"); w = np.pad((~e).astype(np.float32), 1, mode="edge")
-        s = sum(p[1 + dy:M + 1 + dy, 1 + dx:M + 1 + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1))
-        c = sum(w[1 + dy:M + 1 + dy, 1 + dx:M + 1 + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1))
+        s = sum(p[1 + dy:n0 + 1 + dy, 1 + dx:n1 + 1 + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1))
+        c = sum(w[1 + dy:n0 + 1 + dy, 1 + dx:n1 + 1 + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1))
         newly = e & (c > 0)
         g[newly] = (s[newly] / c[newly])
         e = e & ~newly
@@ -166,6 +193,26 @@ def check_projection(dem: Raster, div):
 
 
 # ---------------------------------------------------------------- inputs
+def dem_fields(block, rows):
+    gy, gx = np.gradient(block, 80.0)
+    slope = np.degrees(np.arctan(np.hypot(gx, gy)))[rows]
+    h = block[rows]
+    return {"elev_mean": h, "elev_min": h, "elev_max": h, "slope_mean": slope,
+            "gentle_mean": (slope < GENTLE_DEG).astype(np.float32)}
+
+
+def psr_fields(b, r):
+    return {"psr_mean": (b[r] >= 0.5).astype(np.float32)}
+
+
+def sun_fields(b, r):
+    return {"sun_mean": b[r], "sun_max": b[r]}
+
+
+def earth_fields(b, r):
+    return {"earth_mean": b[r], "earth_max": b[r]}
+
+
 def load_inputs(report):
     dem = Raster("ldem_80s_80m.img", 7600, 80.0, 3799.5, 0.5, 0.0)
     psr = Raster("lpsr_75s_120m_201608.img", 7624, 120.0, 3811.5, 0.000025, 0.5)
@@ -181,18 +228,12 @@ def load_inputs(report):
     g = {}
     t0 = time.time()
 
-    def dem_fields(block, rows):
-        gy, gx = np.gradient(block, 80.0)
-        slope = np.degrees(np.arctan(np.hypot(gx, gy)))[rows]
-        h = block[rows]
-        return {"elev_mean": h, "elev_min": h, "elev_max": h, "slope_mean": slope,
-                "gentle_mean": (slope < GENTLE_DEG).astype(np.float32)}
     g.update(aggregate(dem, dem_fields, halo=1))
     print(f"elevation + slope cells done ({time.time()-t0:.0f} s)", flush=True)
 
-    g.update(aggregate(psr, lambda b, r: {"psr_mean": (b[r] >= 0.5).astype(np.float32)}))
-    g.update(aggregate(sun, lambda b, r: {"sun_mean": b[r], "sun_max": b[r]}))
-    g.update(aggregate(earth, lambda b, r: {"earth_mean": b[r], "earth_max": b[r]}))
+    g.update(aggregate(psr, psr_fields))
+    g.update(aggregate(sun, sun_fields))
+    g.update(aggregate(earth, earth_fields))
     print(f"shadow + sun + Earth cells done ({time.time()-t0:.0f} s)", flush=True)
 
     # Diviner triangles binned into the finest cells by their centre point
@@ -230,7 +271,10 @@ def load_inputs(report):
                          "ice_depth_code_minus1_under_110K_read_as_surface": int(blank_cold.sum()),
                          "cells": M * M}
     print("Diviner cells done:", report["diviner"], flush=True)
-    return g, dem
+    # the triangles themselves, for the finer levels near the pole
+    pts = {"x": x[ok].astype(np.float32), "y": y[ok].astype(np.float32),
+           "tmax": np.asarray(tmax, np.float32), "ice": ice}
+    return g, {"dem": dem, "psr": psr, "sun": sun, "earth": earth}, pts
 
 
 # ---------------------------------------------------------------- photo (LROC WAC mosaic)
@@ -270,11 +314,11 @@ class Photo:
     def to_u8(self, v):
         return np.clip(np.rint(255 * np.clip(v / self.white, 0, 1) ** PHOTO_GAMMA), 0, 255).astype(np.uint8)
 
-    def tile_jpeg(self, L, tx, ty):
+    def tile_jpeg(self, L, tx, ty, tex=TEX):
         w = 2 * B / 2 ** L
-        t = (np.arange(TEX) + 0.5) / TEX * w
+        t = (np.arange(tex) + 0.5) / tex * w
         X, Y = np.meshgrid(-B + tx * w + t, B - ty * w - t)   # image row 0 = the tile's top (largest y)
-        img = self.to_u8(self.sample(X.ravel(), Y.ravel(), w / TEX).reshape(TEX, TEX))
+        img = self.to_u8(self.sample(X.ravel(), Y.ravel(), w / tex).reshape(tex, tex))
         buf = io.BytesIO()
         Image.fromarray(img, "L").save(buf, "JPEG", quality=82, optimize=True)
         return buf.getvalue()
@@ -317,20 +361,30 @@ def corners(cells):
     return 0.25 * (p[:-1, :-1] + p[1:, :-1] + p[:-1, 1:] + p[1:, 1:])
 
 
+LATTICE_KEYS = ("elev_mean", "psr_mean", "sun_mean", "earth_mean", "slope_mean",
+                "tmax_mean", "icedepth_mean", "icevalid_mean", "cold_mean", "ice0_mean")
+
+
 def level_lattice(g, L):
-    """Vertex lattice for level L: positions, normals and the two packed layer bytes."""
+    """Vertex lattice for a whole-map level L (0..5), from the level-5 cells."""
     f = 2 ** (LEVELS - 1 - L)
     cells = {}
-    for key in ("elev_mean", "psr_mean", "sun_mean", "earth_mean", "slope_mean",
-                "tmax_mean", "icedepth_mean", "icevalid_mean", "cold_mean", "ice0_mean"):
+    for key in LATTICE_KEYS:
         a = g[key]
         for _ in range(int(math.log2(f))):
             a = coarsen(a, "mean")
         cells[key] = a
     m = M // f
-    s = 2 * B / m
+    return lattice(cells, -B, B, 2 * B / m)
+
+
+def lattice(cells, x0, ytop, s):
+    """Vertex lattice over a square grid of cells of size s whose top left corner is at x0, ytop:
+    positions, normals and the two packed layer bytes. i0 and j0 give the lattice's first column
+    and row in cells counted from the map's top left corner (0 for a whole-map level)."""
+    m = cells["elev_mean"].shape[0]
     k = np.arange(m + 1)
-    X, Y = np.meshgrid(-B + k * s, B - k * s)  # row j = y decreasing, col i = x increasing
+    X, Y = np.meshgrid(x0 + k * s, ytop - k * s)  # row j = y decreasing, col i = x increasing
     H = corners(cells["elev_mean"])
     P = xyh_to_body(X, Y, H)
 
@@ -343,13 +397,82 @@ def level_lattice(g, L):
     flip = (nrm * P).sum(-1) < 0
     nrm[flip] *= -1
 
-    c = {kk: corners(v) for kk, v in cells.items()}
+    c = {kk: corners(cells[kk]) for kk in LATTICE_KEYS}
     u8 = lambda v: np.clip(np.rint(v), 0, 255).astype(np.uint8)
     icecode = np.where(c["icevalid_mean"] >= 0.5, u8(c["icedepth_mean"] / 3.0 * 250), 255).astype(np.uint8)
     A = np.stack([u8(c["psr_mean"] * 255), u8(c["sun_mean"] * 255), u8(c["earth_mean"] * 255),
                   u8(c["slope_mean"] * 4)], -1)
     Bq = np.stack([u8(c["tmax_mean"] / 2), icecode, u8(c["cold_mean"] * 255), u8(c["ice0_mean"] * 255)], -1)
-    return {"P": P, "N": nrm, "A": A, "B": Bq, "spacing": s}
+    return {"P": P, "N": nrm, "A": A, "B": Bq, "spacing": s, "i0": 0, "j0": 0}
+
+
+# ---------------------------------------------------------------- finer levels near the pole
+def reaches_south(L, tx, ty, lat_deg):
+    """True when any part of tile (L, tx, ty) lies south of lat_deg."""
+    w = 2 * B / 2 ** L
+    xa, xb = -B + tx * w, -B + (tx + 1) * w
+    yb, ya = B - ty * w, B - (ty + 1) * w
+    dx = 0.0 if xa <= 0.0 <= xb else min(abs(xa), abs(xb))
+    dy = 0.0 if ya <= 0.0 <= yb else min(abs(ya), abs(yb))
+    return math.hypot(dx, dy) < 2 * R * math.tan(math.radians(lat_deg + 90.0) / 2)
+
+
+def fine_tiles():
+    """Which tiles are split in four, and which tiles exist, past level 5.
+    split[L] = set of (tx, ty) on level L that have children; tiles[L] = list of (tx, ty)."""
+    split, tiles = {}, {}
+    top = LEVELS - 1
+    parents = [(tx, ty) for ty in range(2 ** top) for tx in range(2 ** top)]
+    for L in sorted(FINE):
+        split[L - 1] = {t for t in parents if reaches_south(L - 1, t[0], t[1], FINE[L]["limit"])}
+        tiles[L] = [(2 * tx + dx, 2 * ty + dy) for tx, ty in sorted(split[L - 1]) for dy in (0, 1) for dx in (0, 1)]
+        parents = tiles[L]
+    return split, tiles
+
+
+def fine_cells(L, tiles, rasters, div):
+    """Cells of level L's size in a square window around the pole that holds every tile in `tiles`
+    plus a margin of FINE_PAD cells. Elevation, slope, shadow, Sun and Earth are reduced from the
+    rasters exactly as for level 5, only over smaller cells. Each Diviner value is that of the
+    triangle whose centre is nearest to the cell centre.
+    Returns (cells, lattice, first cell index of the window, notes for the build report)."""
+    s = 2 * B / (N * 2 ** L)
+    lo = min(min(t) for t in tiles) * N - FINE_PAD
+    m = (max(max(t) for t in tiles) + 1) * N + FINE_PAD - lo
+    x0, ytop = -B + lo * s, B - lo * s
+    win = (x0, ytop, s, m)
+    c = {}
+    c.update(aggregate(rasters["dem"], dem_fields, halo=1, win=win))
+    c.update(aggregate(rasters["psr"], psr_fields, win=win))
+    c.update(aggregate(rasters["sun"], sun_fields, win=win))
+    c.update(aggregate(rasters["earth"], earth_fields, win=win))
+
+    pad = 2000.0
+    sel = ((div["x"] > x0 - pad) & (div["x"] < x0 + m * s + pad) &
+           (div["y"] < ytop + pad) & (div["y"] > ytop - m * s - pad))
+    pts = np.stack([div["x"][sel], div["y"][sel]], -1).astype(np.float64)
+    tree = cKDTree(pts)
+    k = np.arange(m) + 0.5
+    X, Y = np.meshgrid(x0 + k * s, ytop - k * s)
+    dist, t = tree.query(np.stack([X.ravel(), Y.ravel()], -1))
+    tm = div["tmax"][sel][t].reshape(m, m).astype(np.float32)
+    ic = div["ice"][sel][t].reshape(m, m)
+    valid = ic >= 0
+    c["tmax_mean"] = tm
+    c["cold_mean"] = (tm < COLD_TRAP_K).astype(np.float32)
+    c["ice0_mean"] = (ic == 0).astype(np.float32)
+    c["icevalid_mean"] = valid.astype(np.float32)
+    c["icedepth_mean"] = fill_empty(np.where(valid, ic, 0).astype(np.float32), ~valid)
+    between = tree.query(pts[::7], k=2)[0][:, 1]   # centre to nearest other centre, every 7th triangle
+    notes = {"cell_size_m": s, "window_cells_per_side": int(m), "window_half_width_km": round(m * s / 2000, 3),
+             "diviner_triangles_in_window": int(sel.sum()),
+             "diviner_km2_per_triangle": round((m * s + 2 * pad) ** 2 / 1e6 / max(int(sel.sum()), 1), 4),
+             "diviner_centre_to_nearest_centre_m_median": round(float(np.median(between)), 1),
+             "cell_centre_to_its_triangle_centre_m_median": round(float(np.median(dist)), 1),
+             "cell_centre_to_its_triangle_centre_m_max": round(float(dist.max()), 1)}
+    lt = lattice(c, x0, ytop, s)
+    lt["i0"] = lt["j0"] = int(lo)
+    return c, lt, int(lo), notes
 
 
 # ---------------------------------------------------------------- glb
@@ -358,7 +481,7 @@ def pad4(b, fill=b"\0"):
 
 
 def tile_mesh(lat, tx, ty, skirt):
-    i0, j0 = tx * N, ty * N
+    i0, j0 = tx * N - lat["i0"], ty * N - lat["j0"]
     P = lat["P"][j0:j0 + N + 1, i0:i0 + N + 1].reshape(-1, 3)
     Nn = lat["N"][j0:j0 + N + 1, i0:i0 + N + 1].reshape(-1, 3)
     A = lat["A"][j0:j0 + N + 1, i0:i0 + N + 1].reshape(-1, 4)
@@ -396,7 +519,7 @@ def tile_mesh(lat, tx, ty, skirt):
     return P, Nn, A, Bq, UV, idx
 
 
-def write_glb(path, P, Nn, A, Bq, UV, idx, jpeg):
+def make_glb(P, Nn, A, Bq, UV, idx, jpeg):
     center = (P.min(0) + P.max(0)) / 2
     rel = P - center
     # glTF is y-up; 3D Tiles content is rotated y-up -> z-up by the viewer: (x, y, z)body = (X, -Z, Y)gltf
@@ -445,8 +568,6 @@ def write_glb(path, P, Nn, A, Bq, UV, idx, jpeg):
     total = 12 + 8 + len(js) + 8 + len(binp)
     data = (struct.pack("<III", 0x46546C67, 2, total) + struct.pack("<II", len(js), 0x4E4F534A) + js +
             struct.pack("<II", len(binp), 0x004E4942) + binp)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(data)
     return data
 
 
@@ -514,8 +635,9 @@ SCHEMA = {
         },
         "tile": {
             "name": "Tile summary",
+            "description": "Levels 0 to 5 cover the whole map; level 5 cells are 593.75 m. Levels 6 (296.875 m cells) and 7 (148.4375 m cells) exist only near the pole. On those two levels the elevation, slope, permanent shadow, Sun and Earth values of each cell are worked out from the LOLA 80 m and 120 m maps at that cell size. The Diviner product has about one value per 0.13 square km, so there each cell shows the Diviner triangle whose centre is nearest to it. The Diviner numbers in a tile summary are worked out from the 593.75 m cells on every level.",
             "properties": {
-                "level": {"type": "SCALAR", "componentType": "UINT8", "description": "Quadtree level, 0 = the whole map."},
+                "level": {"type": "SCALAR", "componentType": "UINT8", "description": "Quadtree level, 0 = the whole map. Levels 6 and 7 exist only near the pole."},
                 "centerLatDeg": {"type": "SCALAR", "componentType": "FLOAT32", "description": "Latitude of the tile centre (degrees)."},
                 "centerLonDeg": {"type": "SCALAR", "componentType": "FLOAT32", "description": "East longitude of the tile centre (degrees)."},
                 "widthKm": {"type": "SCALAR", "componentType": "FLOAT32", "description": "Tile width on the map (km)."},
@@ -528,9 +650,9 @@ SCHEMA = {
                 "tmaxMeanK": {"type": "SCALAR", "componentType": "FLOAT32", "description": "Average of the yearly maximum surface temperature (Diviner), kelvin."},
                 "tmaxMinK": {"type": "SCALAR", "componentType": "FLOAT32", "description": "Coldest yearly maximum temperature in the tile (Diviner), kelvin."},
                 "sunMeanPercent": {"type": "SCALAR", "componentType": "FLOAT32", "description": "Average share of time in sunlight over an 18.6-year cycle (LOLA), percent."},
-                "sunMaxPercent": {"type": "SCALAR", "componentType": "FLOAT32", "description": "Best-lit spot in the tile: share of time in sunlight (LOLA, about 594 m cells), percent."},
+                "sunMaxPercent": {"type": "SCALAR", "componentType": "FLOAT32", "description": "Best-lit spot in the tile: share of time in sunlight at the best pixel of the LOLA 120 m map, percent."},
                 "earthMeanPercent": {"type": "SCALAR", "componentType": "FLOAT32", "description": "Average share of time the Earth is in view, for direct radio contact (LOLA), percent."},
-                "earthMaxPercent": {"type": "SCALAR", "componentType": "FLOAT32", "description": "Best spot in the tile for Earth in view (LOLA, about 594 m cells), percent."},
+                "earthMaxPercent": {"type": "SCALAR", "componentType": "FLOAT32", "description": "Best spot in the tile for Earth in view: share of time at the best pixel of the LOLA 120 m map, percent."},
                 "slopeMeanDeg": {"type": "SCALAR", "componentType": "FLOAT32", "description": "Average slope over 160 m baselines from LOLA 80 m elevation, degrees."},
                 "gentlePercent": {"type": "SCALAR", "componentType": "FLOAT32", "description": "Share of the tile with slope under 10 degrees, percent."},
                 "elevMinM": {"type": "SCALAR", "componentType": "FLOAT32", "semantic": "TILE_MINIMUM_HEIGHT", "description": "Lowest ground, metres above the 1737.4 km sphere."},
@@ -541,10 +663,12 @@ SCHEMA = {
 }
 
 
-def tile_stats(g, L, tx, ty, names_xy):
-    k = M // 2 ** L
-    sl = (slice(ty * k, (ty + 1) * k), slice(tx * k, (tx + 1) * k))
-    mean = lambda key: float(g[key][sl].mean())
+DIVINER_KEYS = {"cold_mean", "ice0_mean", "ice1_mean", "tmax_mean", "tmax_min"}
+
+
+def tile_stats(cells, L, tx, ty, names_xy):
+    """cells(key) returns the tile's cells of one input grid."""
+    mean = lambda key: float(cells(key).mean())
     w = 2 * B / 2 ** L
     cx, cy = -B + (tx + 0.5) * w, B - (ty + 0.5) * w
     lat, lon = xy_to_ll(cx, cy)
@@ -556,21 +680,41 @@ def tile_stats(g, L, tx, ty, names_xy):
         "nearestFeature": NAMES[ni]["name"], "nearestFeatureKm": r2(d[ni] / 1000),
         "psrPercent": r2(100 * mean("psr_mean")), "coldTrapPercent": r2(100 * mean("cold_mean")),
         "iceSurfacePercent": r2(100 * mean("ice0_mean")), "iceShallowPercent": r2(100 * mean("ice1_mean")),
-        "tmaxMeanK": r2(mean("tmax_mean")), "tmaxMinK": r2(g["tmax_min"][sl].min()),
-        "sunMeanPercent": r2(100 * mean("sun_mean")), "sunMaxPercent": r2(100 * g["sun_max"][sl].max()),
-        "earthMeanPercent": r2(100 * mean("earth_mean")), "earthMaxPercent": r2(100 * g["earth_max"][sl].max()),
+        "tmaxMeanK": r2(mean("tmax_mean")), "tmaxMinK": r2(cells("tmax_min").min()),
+        "sunMeanPercent": r2(100 * mean("sun_mean")), "sunMaxPercent": r2(100 * cells("sun_max").max()),
+        "earthMeanPercent": r2(100 * mean("earth_mean")), "earthMaxPercent": r2(100 * cells("earth_max").max()),
         "slopeMeanDeg": r2(mean("slope_mean")), "gentlePercent": r2(100 * mean("gentle_mean")),
-        "elevMinM": r2(g["elev_min"][sl].min()), "elevMaxM": r2(g["elev_max"][sl].max()),
+        "elevMinM": r2(cells("elev_min").min()), "elevMaxM": r2(cells("elev_max").max()),
     }
 
 
 NAMES = []
 
 
+def put_bytes(path, data, dry):
+    """Write data to path unless the file already holds the same bytes. True when it differs."""
+    if path.exists() and path.stat().st_size == len(data) and path.read_bytes() == data:
+        return False
+    if not dry:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    return True
+
+
+def put_text(path, text, dry):
+    if path.exists() and path.read_text() == text:
+        return False
+    if not dry:
+        path.write_text(text)
+    return True
+
+
 def main():
     global NAMES
+    dry = "--dry-run" in sys.argv[1:]
+    t_start = time.time()
     report = {"started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-    g, dem = load_inputs(report)
+    g, rasters, div = load_inputs(report)
     NAMES = load_names()
     names_xy = np.array([ll_to_xy(f["lat"], f["lon"]) for f in NAMES], np.float64)
     report["names"] = len(NAMES)
@@ -579,7 +723,6 @@ def main():
     print("photo check:", {k: report["photo"][k] for k in ("chosen_signs", "candidates")}, flush=True)
     if report["photo"]["candidates"]["%+.0f,%+.0f" % tuple(report["photo"]["chosen_signs"])]["corr_with_lola_sunlight"] < 0.3:
         raise SystemExit("The LROC mosaic does not line up with LOLA sunlight; stop and check its projection.")
-    jpeg_bytes = 0
 
     # sanity: Shackleton's centre should be low and almost all in permanent shadow
     sh = next((f for f in NAMES if f["name"] == "Shackleton"), None)
@@ -591,33 +734,66 @@ def main():
                                       "rim_area_max_elev_m": float(g["elev_max"][max(j-12,0):j+13, max(i-12,0):i+13].max())}
         print("Shackleton check:", report["shackleton_check"], flush=True)
 
-    total_bytes, count = 0, 0
-    stats = {}
+    lat = {L: level_lattice(g, L) for L in range(LEVELS)}
+    split, ftiles = fine_tiles()
+    fcells, flo, fine_notes = {}, {}, {}
+    for L in sorted(FINE):
+        fcells[L], lat[L], flo[L], fine_notes[L] = fine_cells(L, ftiles[L], rasters, div)
+        print(f"level {L} cells done ({time.time()-t_start:.0f} s):", fine_notes[L], flush=True)
+    del div
+    print("lattices ready; writing tiles" + (" (dry run: nothing is written)" if dry else ""), flush=True)
 
-    def node(L, tx, ty, lat):
-        nonlocal total_bytes, count, jpeg_bytes
+    stats = {}
+    by_level = {}
+    wanted = set()
+
+    def node(L, tx, ty):
         rel = f"tiles/{L}/{tx}/{ty}.glb"
-        skirt = max(300.0, lat[L]["spacing"])
+        fine = L >= LEVELS
+        # A fine tile can lie next to a level-5 tile, whose edge runs straight between vertices
+        # 593.75 m apart, so its skirt hangs as deep as a level-5 skirt.
+        skirt = CS if fine else max(300.0, lat[L]["spacing"])
         P, Nn, A, Bq, UV, idx = tile_mesh(lat[L], tx, ty, skirt)
-        jpeg = photo.tile_jpeg(L, tx, ty)
-        jpeg_bytes += len(jpeg)
-        data = write_glb(ROOT / rel, P, Nn, A, Bq, UV, idx, jpeg)
-        total_bytes += len(data); count += 1
-        props = tile_stats(g, L, tx, ty, names_xy)
+        jpeg = photo.tile_jpeg(L, tx, ty, FINE[L]["tex"] if fine else TEX)
+        data = make_glb(P, Nn, A, Bq, UV, idx, jpeg)
+        wanted.add(rel)
+        bl = by_level.setdefault(L, {"tiles": 0, "glb_bytes": 0, "photo_jpeg_bytes": 0, "files_changed": 0})
+        bl["tiles"] += 1; bl["glb_bytes"] += len(data); bl["photo_jpeg_bytes"] += len(jpeg)
+        bl["files_changed"] += int(put_bytes(ROOT / rel, data, dry))
+        k = M // 2 ** L
+        gs = (slice(ty * k, (ty + 1) * k), slice(tx * k, (tx + 1) * k))
+        if fine:
+            # LOLA numbers from the tile's own finer cells, Diviner numbers from the 593.75 m cells
+            o = flo[L]
+            fs = (slice(ty * N - o, (ty + 1) * N - o), slice(tx * N - o, (tx + 1) * N - o))
+            cells = lambda key: g[key][gs] if key in DIVINER_KEYS else fcells[L][key][fs]
+        else:
+            cells = lambda key: g[key][gs]
+        props = tile_stats(cells, L, tx, ty, names_xy)
         for kk, v in props.items():
             if isinstance(v, (int, float)):
                 s = stats.setdefault(kk, [v, v]); s[0] = min(s[0], v); s[1] = max(s[1], v)
+        kids = L < LEVELS - 1 or (tx, ty) in split.get(L, ())
         t = {"boundingVolume": {"box": obb(P)},
-             "geometricError": 0.0 if L == LEVELS - 1 else round(lat[L]["spacing"], 2),
+             "geometricError": round(lat[L]["spacing"], 2) if kids else 0.0,
              "refine": "REPLACE", "content": {"uri": rel},
              "metadata": {"class": "tile", "properties": props}}
-        if L < LEVELS - 1:
-            t["children"] = [node(L + 1, 2 * tx + dx, 2 * ty + dy, lat) for dy in (0, 1) for dx in (0, 1)]
+        if kids:
+            t["children"] = [node(L + 1, 2 * tx + dx, 2 * ty + dy) for dy in (0, 1) for dx in (0, 1)]
         return t
 
-    lat = [level_lattice(g, L) for L in range(LEVELS)]
-    print("lattices ready; writing tiles", flush=True)
-    root = node(0, 0, 0, lat)
+    root = node(0, 0, 0)
+    count = sum(v["tiles"] for v in by_level.values())
+    total_bytes = sum(v["glb_bytes"] for v in by_level.values())
+    jpeg_bytes = sum(v["photo_jpeg_bytes"] for v in by_level.values())
+
+    # tiles of the finer levels left over from a build with other limits
+    stale = [q for d in (ROOT / "tiles").iterdir() if d.is_dir() and d.name.isdigit() and int(d.name) >= LEVELS
+             for q in d.rglob("*.glb") if q.relative_to(ROOT).as_posix() not in wanted]
+    if not dry:
+        for q in stale:
+            q.unlink()
+            q.with_name(q.name + ".js").unlink(missing_ok=True)
 
     built = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     tileset = {
@@ -641,13 +817,48 @@ def main():
         "root": root,
     }
     tjs = json.dumps(tileset, separators=(",", ":")).encode()
-    (ROOT / "tileset.json").write_bytes(tjs)
-    (ROOT / "names.json").write_text(json.dumps(NAMES, indent=0))
-    (ROOT / "names.js").write_text("window.SO_NAMES=" + json.dumps(NAMES, separators=(",", ":")) + ";\n")
+
+    fine_report = {}
+    for L in sorted(FINE):
+        fine_report[str(L)] = {"split_south_of_lat_deg": FINE[L]["limit"], "parents_split": len(split[L - 1]),
+                               "photo_px": FINE[L]["tex"], **fine_notes[L]}
+    fine_report["layers"] = ("Elevation, slope, permanent shadow, Sun and Earth: reduced from the LOLA 80 m and 120 m "
+                             "rasters over each finer cell, the same way as level 5. Temperature and ice: each finer cell "
+                             "takes the Diviner triangle whose centre is nearest to the cell centre. Tile summaries: LOLA "
+                             "numbers from the tile's own cells, Diviner numbers from the 593.75 m cells.")
+    low_changed = sum(v["files_changed"] for L, v in by_level.items() if L < LEVELS)
     report.update({"tiles": count, "glb_bytes": total_bytes, "photo_jpeg_bytes": jpeg_bytes, "tileset_json_bytes": len(tjs), "finished_utc": built,
-                   "cell_size_m": CS, "levels": LEVELS, "vertices_per_tile_edge": N + 1})
-    (ROOT / "build-report.json").write_text(json.dumps(report, indent=2))
-    print(json.dumps({k: report[k] for k in ("tiles", "glb_bytes", "tileset_json_bytes")}), flush=True)
+                   "cell_size_m": CS, "levels": LEVELS + len(FINE), "vertices_per_tile_edge": N + 1,
+                   "whole_map_levels": LEVELS, "finest_cell_size_m": 2 * B / (N * 2 ** max(FINE)),
+                   "photo_px": {**{str(L): TEX for L in range(LEVELS)}, **{str(L): FINE[L]["tex"] for L in FINE}},
+                   "by_level": {str(L): by_level[L] for L in sorted(by_level)},
+                   "fine_levels": fine_report,
+                   "tile_files_changed_levels_0_to_5": low_changed,
+                   "tile_files_changed": sum(v["files_changed"] for v in by_level.values()),
+                   "stale_fine_tiles_removed": len(stale),
+                   "build_seconds": round(time.time() - t_start, 1)})
+    # keys this build does not write (such as "heights" from tools/build_heights.py) are kept
+    rp = ROOT / "build-report.json"
+    if rp.exists():
+        try:
+            for k, v in json.loads(rp.read_text()).items():
+                report.setdefault(k, v)
+        except ValueError:
+            pass
+    for L in sorted(by_level):
+        print(f"level {L}: {by_level[L]}", flush=True)
+    print(json.dumps({k: report[k] for k in ("tiles", "glb_bytes", "tileset_json_bytes", "tile_files_changed_levels_0_to_5",
+                                             "tile_files_changed", "stale_fine_tiles_removed", "build_seconds")}), flush=True)
+    if dry:
+        print("dry run: nothing was written", flush=True)
+        return
+    put_text(ROOT / "names.json", json.dumps(NAMES, indent=0), dry)
+    put_text(ROOT / "names.js", "window.SO_NAMES=" + json.dumps(NAMES, separators=(",", ":")) + ";\n", dry)
+    rp.write_text(json.dumps(report, indent=2))
+    # tileset.json last, in one step, so a viewer never reads a tileset that names a missing tile
+    tmp = ROOT / "tileset.json.tmp"
+    tmp.write_bytes(tjs)
+    os.replace(tmp, ROOT / "tileset.json")
 
 
 if __name__ == "__main__":

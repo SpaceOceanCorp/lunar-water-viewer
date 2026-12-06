@@ -1,0 +1,121 @@
+{
+  "made_utc": "2026-12-06T06:33:41Z",
+  "what": "The page's own sunlight math on the 297 m height grid, compared with the LOLA maps (120 m, Mazarico et al. 2011) at test points across the map.",
+  "test_points": 64516,
+  "sweep_cells_per_side": 2896,
+  "highest_sun_deg": 1.5896,
+  "permanent_shadow": {
+    "lola_share_of_points": 0.0542,
+    "page_share_of_points": 0.0458,
+    "same_answer_share": 0.9914,
+    "of_lola_shadow_points_page_agrees": 0.8434,
+    "of_page_shadow_points_lola_agrees": 0.997
+  },
+  "sunlight_share": {
+    "average_share_of_disc": {
+      "whole_map": {
+        "points": 64516,
+        "lola_mean": 0.2898,
+        "page_mean": 0.2907,
+        "correlation": 0.9912,
+        "mean_abs_difference": 0.0117,
+        "share_within_5_points": 0.9721,
+        "share_within_10_points": 0.995
+      },
+      "south_of_85": {
+        "points": 12832,
+        "lola_mean": 0.2121,
+        "page_mean": 0.2073,
+        "correlation": 0.9918,
+        "mean_abs_difference": 0.013,
+        "share_within_5_points": 0.9793,
+        "share_within_10_points": 0.9963
+      },
+      "south_of_88": {
+        "points": 2042,
+        "lola_mean": 0.1368,
+        "page_mean": 0.1307,
+        "correlation": 0.988,
+        "mean_abs_difference": 0.0135,
+        "share_within_5_points": 0.9804,
+        "share_within_10_points": 0.9961
+      }
+    },
+    "any_part_in_view": {
+      "whole_map": {
+        "points": 64516,
+        "lola_mean": 0.2898,
+        "page_mean": 0.302,
+        "correlation": 0.9908,
+        "mean_abs_difference": 0.0126,
+        "share_within_5_points": 0.952,
+        "share_within_10_points": 0.9915
+      },
+      "south_of_85": {
+        "points": 12832,
+        "lola_mean": 0.2121,
+        "page_mean": 0.2234,
+        "correlation": 0.9914,
+        "mean_abs_difference": 0.0116,
+        "share_within_5_points": 0.9529,
+        "share_within_10_points": 0.9921
+      },
+      "south_of_88": {
+        "points": 2042,
+        "lola_mean": 0.1368,
+        "page_mean": 0.148,
+        "correlation": 0.9901,
+        "mean_abs_difference": 0.0116,
+        "share_within_5_points": 0.9476,
+        "share_within_10_points": 0.9907
+      }
+    }
+  },
+  "earth_in_view_share": {
+    "average_share_of_disc": {
+      "whole_map": {
+        "points": 64516,
+        "lola_mean": 0.2924,
+        "page_mean": 0.266,
+        "correlation": 0.9929,
+        "mean_abs_difference": 0.0317,
+        "share_within_5_points": 0.7344,
+        "share_within_10_points": 0.966
+      },
+      "south_of_85": {
+        "points": 12832,
+        "lola_mean": 0.2574,
+        "page_mean": 0.2215,
+        "correlation": 0.9882,
+        "mean_abs_difference": 0.0392,
+        "share_within_5_points": 0.6811,
+        "share_within_10_points": 0.9522
+      }
+    },
+    "any_part_in_view": {
+      "whole_map": {
+        "points": 64516,
+        "lola_mean": 0.2924,
+        "page_mean": 0.3026,
+        "correlation": 0.9961,
+        "mean_abs_difference": 0.0116,
+        "share_within_5_points": 0.9321,
+        "share_within_10_points": 0.9781
+      },
+      "south_of_85": {
+        "points": 12832,
+        "lola_mean": 0.2574,
+        "page_mean": 0.267,
+        "correlation": 0.9941,
+        "mean_abs_difference": 0.0109,
+        "share_within_5_points": 0.9368,
+        "share_within_10_points": 0.9839
+      }
+    }
+  },
+  "notes": [
+    "The LOLA labels describe each map both as average illumination by the disc and as the share of time steps lit by any fraction of the disc, so the page's answer is compared both ways.",
+    "The page treats the skyline as level across the width of the disc, ignores ground outside the map, and uses a grid 2.5 times coarser than LOLA's, so small shadows and narrow lit ridges differ.",
+    "For this map-wide check the Earth is lowered by a fixed 0.255 degrees for being close; when the page reads one spot it works the Earth's direction out from that spot."
+  ]
+}
