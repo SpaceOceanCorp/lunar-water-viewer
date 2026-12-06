@@ -1,0 +1,16 @@
+{
+  "name": "so-lunar-water-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Space Ocean lunar south pole water viewer: 3D Tiles 1.1 tileset with tile metadata from public LRO data",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=iife --minify --target=es2020 --outfile=app.js"
+  },
+  "dependencies": {
+    "3d-tiles-renderer": "0.5.4",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

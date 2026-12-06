@@ -1,0 +1,534 @@
+[
+{
+"name": "Ashbrook",
+"lat": -81.1043,
+"lon": -110.575,
+"diameterKm": 157.68,
+"type": "Crater, craters"
+},
+{
+"name": "Mons Mouton",
+"lat": -84.6,
+"lon": 31.0,
+"diameterKm": 130.0,
+"type": "Mons, montes"
+},
+{
+"name": "Scott",
+"lat": -82.3532,
+"lon": 48.5154,
+"diameterKm": 107.82,
+"type": "Crater, craters"
+},
+{
+"name": "Amundsen",
+"lat": -84.4398,
+"lon": 83.0691,
+"diameterKm": 103.39,
+"type": "Crater, craters"
+},
+{
+"name": "Cabeus",
+"lat": -85.3303,
+"lon": -42.1327,
+"diameterKm": 100.58,
+"type": "Crater, craters"
+},
+{
+"name": "Lacus Tenebrarum",
+"lat": -86.71,
+"lon": -87.67,
+"diameterKm": 85.0,
+"type": "Lacus, lac\u016bs"
+},
+{
+"name": "Nobile",
+"lat": -85.2752,
+"lon": 53.2725,
+"diameterKm": 79.27,
+"type": "Crater, craters"
+},
+{
+"name": "Ganswindt",
+"lat": -79.4155,
+"lon": 111.1673,
+"diameterKm": 77.52,
+"type": "Crater, craters"
+},
+{
+"name": "H\u00e9derv\u00e1ri",
+"lat": -81.7719,
+"lon": 85.6005,
+"diameterKm": 74.14,
+"type": "Crater, craters"
+},
+{
+"name": "Malapert",
+"lat": -84.9998,
+"lon": 11.4031,
+"diameterKm": 72.38,
+"type": "Crater, craters"
+},
+{
+"name": "Mons Kocher",
+"lat": -85.46,
+"lon": -118.06,
+"diameterKm": 67.0,
+"type": "Mons, montes"
+},
+{
+"name": "Mons Malapert",
+"lat": -85.98,
+"lon": -1.67,
+"diameterKm": 67.0,
+"type": "Mons, montes"
+},
+{
+"name": "Newton A",
+"lat": -80.051,
+"lon": -20.8151,
+"diameterKm": 62.26,
+"type": "Satellite Feature"
+},
+{
+"name": "Idel'son",
+"lat": -81.3478,
+"lon": 112.6939,
+"diameterKm": 59.82,
+"type": "Crater, craters"
+},
+{
+"name": "Cabeus B",
+"lat": -82.2587,
+"lon": -54.5846,
+"diameterKm": 59.62,
+"type": "Satellite Feature"
+},
+{
+"name": "Oberbeck",
+"lat": -83.55,
+"lon": 68.14,
+"diameterKm": 58.0,
+"type": "Crater, craters"
+},
+{
+"name": "Nefed'ev",
+"lat": -81.0719,
+"lon": 135.7723,
+"diameterKm": 52.94,
+"type": "Crater, craters"
+},
+{
+"name": "Shoemaker",
+"lat": -88.137,
+"lon": 45.911,
+"diameterKm": 51.82,
+"type": "Crater, craters"
+},
+{
+"name": "Haworth",
+"lat": -87.45,
+"lon": -5.17,
+"diameterKm": 51.42,
+"type": "Crater, craters"
+},
+{
+"name": "Newton B",
+"lat": -81.4541,
+"lon": -16.7199,
+"diameterKm": 45.98,
+"type": "Satellite Feature"
+},
+{
+"name": "Henson",
+"lat": -88.57,
+"lon": -130.63,
+"diameterKm": 43.0,
+"type": "Crater, craters"
+},
+{
+"name": "Mons Cabeus",
+"lat": -83.67,
+"lon": -36.16,
+"diameterKm": 43.0,
+"type": "Mons, montes"
+},
+{
+"name": "Faustini",
+"lat": -87.1832,
+"lon": 84.3099,
+"diameterKm": 42.48,
+"type": "Crater, craters"
+},
+{
+"name": "Cabeus A",
+"lat": -82.077,
+"lon": -40.2403,
+"diameterKm": 40.88,
+"type": "Satellite Feature"
+},
+{
+"name": "Wiechert",
+"lat": -84.0334,
+"lon": 164.701,
+"diameterKm": 40.82,
+"type": "Crater, craters"
+},
+{
+"name": "Malapert C",
+"lat": -80.9816,
+"lon": 10.0832,
+"diameterKm": 38.99,
+"type": "Satellite Feature"
+},
+{
+"name": "Wiechert P",
+"lat": -85.1276,
+"lon": 151.7574,
+"diameterKm": 38.62,
+"type": "Satellite Feature"
+},
+{
+"name": "Mons Amundsen",
+"lat": -82.57,
+"lon": 75.71,
+"diameterKm": 38.0,
+"type": "Mons, montes"
+},
+{
+"name": "Wiechert J",
+"lat": -85.2019,
+"lon": -177.637,
+"diameterKm": 34.89,
+"type": "Satellite Feature"
+},
+{
+"name": "Demonax E",
+"lat": -78.2391,
+"lon": 43.2097,
+"diameterKm": 33.75,
+"type": "Satellite Feature"
+},
+{
+"name": "Malapert A",
+"lat": -80.1827,
+"lon": -3.7897,
+"diameterKm": 33.33,
+"type": "Satellite Feature"
+},
+{
+"name": "Sverdrup",
+"lat": -88.3209,
+"lon": -153.3875,
+"diameterKm": 32.83,
+"type": "Crater, craters"
+},
+{
+"name": "de Gerlache",
+"lat": -88.4849,
+"lon": -88.3447,
+"diameterKm": 32.71,
+"type": "Crater, craters"
+},
+{
+"name": "Wiechert U",
+"lat": -83.43,
+"lon": 149.0414,
+"diameterKm": 29.96,
+"type": "Satellite Feature"
+},
+{
+"name": "Scott E",
+"lat": -81.17,
+"lon": 35.7005,
+"diameterKm": 29.22,
+"type": "Satellite Feature"
+},
+{
+"name": "Idel'son L",
+"lat": -83.9919,
+"lon": 118.5631,
+"diameterKm": 28.04,
+"type": "Satellite Feature"
+},
+{
+"name": "Drygalski P",
+"lat": -80.9663,
+"lon": -99.6946,
+"diameterKm": 27.98,
+"type": "Satellite Feature"
+},
+{
+"name": "Wiechert A",
+"lat": -82.3752,
+"lon": 168.6353,
+"diameterKm": 26.87,
+"type": "Satellite Feature"
+},
+{
+"name": "Slater",
+"lat": -88.0792,
+"lon": 111.2881,
+"diameterKm": 25.12,
+"type": "Crater, craters"
+},
+{
+"name": "Amundsen C",
+"lat": -80.7588,
+"lon": 85.2121,
+"diameterKm": 24.22,
+"type": "Satellite Feature"
+},
+{
+"name": "Kocher",
+"lat": -84.4671,
+"lon": -134.0244,
+"diameterKm": 24.03,
+"type": "Crater, craters"
+},
+{
+"name": "Demonax B",
+"lat": -81.4678,
+"lon": 72.0459,
+"diameterKm": 23.17,
+"type": "Satellite Feature"
+},
+{
+"name": "Burbidge",
+"lat": -86.35,
+"lon": 48.6,
+"diameterKm": 21.0,
+"type": "Crater, craters"
+},
+{
+"name": "Shackleton",
+"lat": -89.67,
+"lon": 129.78,
+"diameterKm": 20.92,
+"type": "Crater, craters"
+},
+{
+"name": "Wiechert E",
+"lat": -83.5634,
+"lon": 176.0168,
+"diameterKm": 20.87,
+"type": "Satellite Feature"
+},
+{
+"name": "Demonax A",
+"lat": -79.3502,
+"lon": 65.8617,
+"diameterKm": 20.12,
+"type": "Satellite Feature"
+},
+{
+"name": "Whitaker",
+"lat": -84.67,
+"lon": 0.69,
+"diameterKm": 20.0,
+"type": "Crater, craters"
+},
+{
+"name": "Malapert E",
+"lat": -83.9404,
+"lon": 19.8292,
+"diameterKm": 19.47,
+"type": "Satellite Feature"
+},
+{
+"name": "Scott M",
+"lat": -83.8646,
+"lon": 34.7362,
+"diameterKm": 17.85,
+"type": "Satellite Feature"
+},
+{
+"name": "Cartwright",
+"lat": -87.65,
+"lon": -46.95,
+"diameterKm": 17.0,
+"type": "Crater, craters"
+},
+{
+"name": "Haynes",
+"lat": -88.75,
+"lon": 167.39,
+"diameterKm": 17.0,
+"type": "Crater, craters"
+},
+{
+"name": "Brill",
+"lat": -88.27,
+"lon": -93.41,
+"diameterKm": 17.0,
+"type": "Crater, craters"
+},
+{
+"name": "Stose",
+"lat": -86.38,
+"lon": 32.13,
+"diameterKm": 16.7,
+"type": "Crater, craters"
+},
+{
+"name": "Kuhn",
+"lat": -84.482,
+"lon": -152.4779,
+"diameterKm": 16.61,
+"type": "Crater, craters"
+},
+{
+"name": "Newton E",
+"lat": -79.8572,
+"lon": -37.3584,
+"diameterKm": 16.2,
+"type": "Satellite Feature"
+},
+{
+"name": "Schomberger L",
+"lat": -80.6893,
+"lon": 17.2723,
+"diameterKm": 15.98,
+"type": "Satellite Feature"
+},
+{
+"name": "Svedberg",
+"lat": -81.6806,
+"lon": 65.1505,
+"diameterKm": 15.34,
+"type": "Crater, craters"
+},
+{
+"name": "von Baeyer",
+"lat": -81.8013,
+"lon": 61.8738,
+"diameterKm": 13.46,
+"type": "Crater, craters"
+},
+{
+"name": "Spudis",
+"lat": -89.51,
+"lon": -84.61,
+"diameterKm": 13.0,
+"type": "Crater, craters"
+},
+{
+"name": "Laveran",
+"lat": -81.7989,
+"lon": -159.7841,
+"diameterKm": 12.52,
+"type": "Crater, craters"
+},
+{
+"name": "Ibn Bajja",
+"lat": -86.2964,
+"lon": -75.0361,
+"diameterKm": 11.98,
+"type": "Crater, craters"
+},
+{
+"name": "Wapowski",
+"lat": -83.0777,
+"lon": 53.7893,
+"diameterKm": 11.45,
+"type": "Crater, craters"
+},
+{
+"name": "Malapert F",
+"lat": -81.5259,
+"lon": 14.7265,
+"diameterKm": 11.41,
+"type": "Satellite Feature"
+},
+{
+"name": "Braude",
+"lat": -81.8201,
+"lon": 158.8802,
+"diameterKm": 11.28,
+"type": "Crater, craters"
+},
+{
+"name": "Schomberger F",
+"lat": -80.1762,
+"lon": 20.1668,
+"diameterKm": 10.65,
+"type": "Satellite Feature"
+},
+{
+"name": "Demonax C",
+"lat": -80.2823,
+"lon": 56.2918,
+"diameterKm": 10.37,
+"type": "Satellite Feature"
+},
+{
+"name": "Floss",
+"lat": -84.28,
+"lon": 42.27,
+"diameterKm": 9.0,
+"type": "Crater, craters"
+},
+{
+"name": "Malinkin",
+"lat": -87.2217,
+"lon": 75.9366,
+"diameterKm": 8.28,
+"type": "Crater, craters"
+},
+{
+"name": "Tooley",
+"lat": -88.04,
+"lon": 51.31,
+"diameterKm": 7.0,
+"type": "Crater, craters"
+},
+{
+"name": "Marvin",
+"lat": -89.13,
+"lon": -87.78,
+"diameterKm": 4.6,
+"type": "Crater, craters"
+},
+{
+"name": "Rubin",
+"lat": -82.82,
+"lon": 77.65,
+"diameterKm": 4.0,
+"type": "Crater, craters"
+},
+{
+"name": "Bay",
+"lat": -88.76,
+"lon": -36.85,
+"diameterKm": 3.5,
+"type": "Crater, craters"
+},
+{
+"name": "Jaci",
+"lat": -85.42,
+"lon": 31.23,
+"diameterKm": 1.8,
+"type": "Crater, craters"
+},
+{
+"name": "Lhamu",
+"lat": -85.92,
+"lon": -1.62,
+"diameterKm": 1.4,
+"type": "Crater, craters"
+},
+{
+"name": "Masina",
+"lat": -85.42,
+"lon": 32.15,
+"diameterKm": 1.4,
+"type": "Crater, craters"
+},
+{
+"name": "Dawa",
+"lat": -85.45,
+"lon": 31.66,
+"diameterKm": 0.65,
+"type": "Crater, craters"
+}
+]

@@ -1,0 +1,7 @@
+data-cache/
+node_modules/
+notes/
+*.log
+# offline copies, made by tools/make_offline.py
+*.glb.js
+tileset.json.js

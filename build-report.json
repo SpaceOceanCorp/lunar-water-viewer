@@ -1,0 +1,40 @@
+{
+  "started_utc": "2026-12-06T02:12:28Z",
+  "projection": {
+    "chosen_ysign": 1.0,
+    "candidates": {
+      "1.0": {
+        "corr": 0.9995737309265268,
+        "median_abs_diff_m": 28.102401733398438,
+        "points": 199315
+      },
+      "-1.0": {
+        "corr": -0.2868652121146085,
+        "median_abs_diff_m": 2207.6279296875,
+        "points": 199315
+      }
+    }
+  },
+  "diviner": {
+    "triangles_in_square": 2880000,
+    "empty_cells_filled": 0,
+    "ice_depth_code_minus1_under_110K_read_as_surface": 100319,
+    "cells": 1048576
+  },
+  "names": 76,
+  "shackleton_check": {
+    "lat": -89.67,
+    "lon": 129.78,
+    "elev_m": -2781.22314453125,
+    "psr_share": 1.0,
+    "tmax_K": 81.62899780273438,
+    "rim_area_max_elev_m": 1376.0
+  },
+  "tiles": 1365,
+  "glb_bytes": 60799680,
+  "tileset_json_bytes": 928616,
+  "finished_utc": "2026-12-06T02:12:41Z",
+  "cell_size_m": 593.75,
+  "levels": 6,
+  "vertices_per_tile_edge": 33
+}

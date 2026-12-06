@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunar South Pole Water Viewer | Space Ocean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+	:root { --bg: #0a0a0b; --panel: #141418; --line: #2a2a31; --text: #e9e9ee; --dim: #a3a3ad; --silver: #c5c5c5; --water: #5fe8ff; }
+	* { box-sizing: border-box; }
+	html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.45 Montserrat, "Segoe UI", system-ui, sans-serif; }
+	#app { display: grid; grid-template-columns: 330px 1fr 330px; height: 100vh; }
+	aside { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding: 14px 16px 24px; }
+	aside.right { border-right: 0; border-left: 1px solid var(--line); }
+	h1 { font-size: 18px; margin: 0 0 2px; letter-spacing: .02em; }
+	.brand { font-size: 11px; letter-spacing: .25em; color: var(--dim); margin-bottom: 10px; }
+	h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--water); margin: 18px 0 8px; }
+	p { margin: 6px 0; color: var(--dim); }
+	p.lead { color: var(--text); }
+	ol.steps { margin: 6px 0 0 18px; padding: 0; color: var(--dim); }
+	ol.steps li { margin: 4px 0; }
+	select, button { font: inherit; }
+	select { width: 100%; background: #0f0f13; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px; }
+	.help { font-size: 13px; color: var(--dim); margin-top: 6px; min-height: 3em; }
+	#legend { margin-top: 8px; }
+	#legendBar { height: 12px; border-radius: 3px; border: 1px solid var(--line); }
+	.legendLabels { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); margin-top: 3px; }
+	#legendKind, #legendSpecial { font-size: 12px; color: var(--dim); }
+	label.row { display: grid; grid-template-columns: 1fr 120px 28px; align-items: center; gap: 6px; margin: 5px 0; color: var(--dim); }
+	input[type=range] { width: 100%; accent-color: var(--water); }
+	.btn { background: #1d1d24; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+	.btn:hover { border-color: var(--water); }
+	ul.sites { list-style: none; padding: 0; margin: 6px 0; }
+	button.site { width: 100%; text-align: left; background: #101015; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; margin: 4px 0; cursor: pointer; }
+	button.site:hover { border-color: var(--water); }
+	button.site small { color: var(--dim); }
+	.score { float: right; color: var(--water); font-weight: 700; }
+	#view { position: relative; overflow: hidden; }
+	#view canvas { display: block; }
+	#status { position: absolute; left: 12px; bottom: 12px; background: rgba(10,10,11,.78); border: 1px solid var(--line); padding: 6px 10px; border-radius: 6px; font-size: 13px; max-width: 70%; }
+	#status.bad { border-color: #c0392b; color: #ffb4a8; }
+	#viewTools { position: absolute; right: 12px; top: 12px; display: flex; gap: 8px; align-items: center; background: rgba(10,10,11,.78); border: 1px solid var(--line); padding: 6px 10px; border-radius: 6px; font-size: 13px; }
+	#zoomTools { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; background: rgba(10,10,11,.78); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+	#zoomTools button { width: 40px; height: 40px; background: transparent; color: var(--text); border: 0; font: 600 22px/1 Montserrat, "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+	#zoomTools button + button { border-top: 1px solid var(--line); }
+	#zoomTools button:hover { color: var(--water); background: #1d1d24; }
+	#zoomTools button:focus-visible { outline: 2px solid var(--water); outline-offset: -2px; }
+	#labels { position: absolute; inset: 0; pointer-events: none; }
+	.label { position: absolute; left: 0; top: 0; font-size: 11px; color: #e8e8f0; text-shadow: 0 0 3px #000, 0 0 2px #000; white-space: nowrap; margin: -8px 0 0 6px; pointer-events: none; }
+	#marker { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border: 2px solid var(--water); border-radius: 50%; box-shadow: 0 0 6px var(--water); pointer-events: none; display: none; }
+	table { width: 100%; border-collapse: collapse; font-size: 13px; }
+	th { text-align: left; color: var(--dim); font-weight: 400; padding: 4px 6px 4px 0; vertical-align: top; width: 46%; }
+	td { padding: 4px 0; }
+	tr + tr th, tr + tr td { border-top: 1px solid #202027; }
+	.tip { text-decoration: underline dotted #6b6b75; cursor: help; }
+	abbr { text-decoration: underline dotted #6b6b75; cursor: help; }
+	details { margin-top: 10px; color: var(--dim); }
+	summary { cursor: pointer; color: var(--text); }
+	ul.src { padding-left: 18px; font-size: 12px; word-break: break-word; }
+	a { color: var(--water); }
+	.note { font-size: 12px; color: var(--dim); border-left: 2px solid var(--line); padding-left: 8px; }
+	@media (max-width: 1100px) { #app { grid-template-columns: 1fr; grid-template-rows: 60vh auto auto; } #view { grid-row: 1; } aside { border: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<div id="app">
+	<aside class="left">
+		<div class="brand">SPACE OCEAN</div>
+		<h1>Lunar South Pole Water Viewer</h1>
+		<p class="lead">The Moon's south pole, from 80 degrees south to the pole, built from NASA <abbr title="Lunar Reconnaissance Orbiter, a NASA spacecraft mapping the Moon since 2009.">LRO</abbr> measurements. It shows where water ice can survive, where the Sun shines, and where the ground is gentle.</p>
+		<ol class="steps">
+			<li>Pick what to color the ground by.</li>
+			<li>Click anywhere on the ground to read that spot and its tile.</li>
+			<li>Use <b>Find sites</b> to rank places that have ice and sunlight close together.</li>
+		</ol>
+
+		<h2>Color the map by</h2>
+		<select id="mode" aria-label="Color the map by"></select>
+		<div class="help" id="modeHelp"></div>
+		<div id="legend">
+			<div id="legendBar"></div>
+			<div class="legendLabels"><span id="legendLo"></span><span id="legendHi"></span></div>
+			<div id="legendSpecial"></div>
+			<div id="legendKind"></div>
+		</div>
+
+		<h2>Find sites</h2>
+		<p>Each tile about 19 km wide gets a score from 0 to 100. Set how much each thing matters to you:</p>
+		<label class="row" title="Share of the tile where water ice can last within the top 1 m, compared with the iciest tile on the map."><span class="tip">Buried ice within 1 m</span><input id="w_ice" type="range" min="0" max="5" step="1"><span id="w_ice_val"></span></label>
+		<label class="row" title="Share of the tile colder than 110 K all year: cold traps that can hold ice at the surface, compared with the coldest tile on the map."><span class="tip">Cold traps</span><input id="w_cold" type="range" min="0" max="5" step="1"><span id="w_cold_val"></span></label>
+		<label class="row" title="The best-lit spot in the tile: share of time in sunlight, for solar power."><span class="tip">Sunlight for power</span><input id="w_sun" type="range" min="0" max="5" step="1"><span id="w_sun_val"></span></label>
+		<label class="row" title="The best spot in the tile for seeing the Earth, for direct radio contact."><span class="tip">Earth in view</span><input id="w_earth" type="range" min="0" max="5" step="1"><span id="w_earth_val"></span></label>
+		<label class="row" title="Share of the tile with slope under 10 degrees, for landing and driving."><span class="tip">Gentle ground</span><input id="w_gentle" type="range" min="0" max="5" step="1"><span id="w_gentle_val"></span></label>
+		<ul class="sites" id="sites"><li><p>Loading the tile summaries...</p></li></ul>
+		<p class="note">A high score means the tile holds icy ground and a well-lit spot near each other, the pairing a water-mining outpost needs. This ranks areas about 19 km wide, not landing spots.</p>
+
+		<h2>Light</h2>
+		<label class="row" title="Height of the light above the horizon. At the real pole the Sun never rises more than about 1.5 degrees."><span class="tip">Light height</span><input id="lightEl" type="range" min="2" max="80" value="35"><span id="lightElVal"></span></label>
+		<label class="row" title="Direction the light comes from, as a longitude on the Moon."><span class="tip">Light from</span><input id="lightAz" type="range" min="0" max="359" value="200"><span id="lightAzVal"></span></label>
+		<p class="note">This light is only for seeing the shape of the ground. Real sunlight and shadow are in the "Sunlight" and "Permanent shadow" colors.</p>
+	</aside>
+
+	<main id="view">
+		<div id="labels"></div>
+		<div id="marker"></div>
+		<div id="viewTools">
+			<label><input type="checkbox" id="showNames" checked> Place names</label>
+			<button class="btn" id="resetView" title="Go back to the view straight above the pole.">Reset view</button>
+		</div>
+		<div id="zoomTools">
+			<button id="zoomIn" type="button" title="Zoom in (closer to the middle of the view)" aria-label="Zoom in">+</button>
+			<button id="zoomOut" type="button" title="Zoom out" aria-label="Zoom out">&minus;</button>
+		</div>
+		<div id="status">Starting...</div>
+	</main>
+
+	<aside class="right">
+		<h2>Selected place</h2>
+		<p id="detailsHint">Click the ground, or a site in the list, to see its numbers here. Hover any underlined word for what it means.</p>
+		<div id="details" hidden>
+			<table id="pointTable"></table>
+			<h2>This tile's summary</h2>
+			<p class="note">These numbers travel inside the map file itself, as <abbr title="3D Tiles is an open standard (OGC) for streaming 3D map data. Version 1.1 lets each tile carry its own named, typed values.">3D Tiles 1.1</abbr> tile metadata. Zoom out and the tiles get bigger and the numbers cover more ground.</p>
+			<table id="tileTable"></table>
+		</div>
+
+		<h2>What this is, and is not</h2>
+		<p>A research view of public data, made to compare places. It is not a mission planning tool.</p>
+		<ul class="src">
+			<li><b>Ice</b> layers come from a temperature model (Diviner). They show where ice <i>can</i> last, not proof that ice is there.</li>
+			<li>Grid sizes differ: elevation 80 m, shadow and sunlight 120 m, temperature about 500 m. The map shows them averaged to about 600 m.</li>
+			<li>Heights are above a 1737.4 km sphere, the reference all these NASA products use.</li>
+		</ul>
+
+		<details>
+			<summary>Data sources and credits</summary>
+			<ul class="src" id="sources">
+				<li>LOLA elevation, permanent shadow, sun and Earth visibility (Mazarico et al. 2011, Icarus 211).</li>
+				<li>Diviner polar resource product (D. A. Paige, UCLA).</li>
+				<li>Place names: IAU, via the USGS Gazetteer of Planetary Nomenclature.</li>
+			</ul>
+			<p>Data from NASA's Planetary Data System and Goddard's PGDA. Built <span id="built">(loading)</span>. Space Ocean is not affiliated with or endorsed by NASA.</p>
+		</details>
+		<details>
+			<summary>About the map format</summary>
+			<p>The map is a standard 3D Tiles 1.1 tileset (<code>tileset.json</code> plus one glTF file per tile). Each tile carries its summary numbers as tile metadata, described by a schema in the same file, and the file sets the Moon's size with the <code>3DTILES_ellipsoid</code> extension. It passes the official 3D Tiles validator with no errors.</p>
+			<p>The open-source NASA-AMMOS 3DTilesRendererJS draws the ground. That library does not read tile metadata yet, so this page reads the numbers from <code>tileset.json</code> itself.</p>
+			<p>The page, the tileset and the tools that build it from the NASA files are open source (Apache 2.0): <a href="https://github.com/SpaceOceanCorp/lunar-water-viewer" target="_blank" rel="noopener">github.com/SpaceOceanCorp/lunar-water-viewer</a>.</p>
+		</details>
+	</aside>
+</div>
+<noscript><p style="padding:20px">This viewer needs JavaScript and WebGL.</p></noscript>
+<script src="names.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
