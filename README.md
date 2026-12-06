@@ -89,7 +89,7 @@ NASA-AMMOS 3DTilesRendererJS draws the meshes and reads `3DTILES_ellipsoid`. It 
 - **glTF validator** (Khronos `gltf-validator`) on 27 sampled tiles from levels 0 to 7: 0 errors, 0 warnings. Report: `checks/gltf-validator-report.json`.
 - **Unit tests:** `npm test` runs 84 tests of the map projection, the Sun and Earth positions, height reading, the spot report, the hydrogen lookup and PNG reading: all pass.
 - **True shadows:** `tools/check_light.mjs` compares the page's sunlight math with the LOLA permanent shadow map at 64,516 points: the same answer at 99.1% of them (`checks/light-check.json`). In headless Edge at 2026-12-06 06:00 UTC, the floor of Shackleton reads dark and the ridge toward de Gerlache reads lit.
-- **Opened from disk** (file://, after `tools/make_offline.py`) in headless Microsoft Edge: tiles load with none failed, the site list fills and the pins show.
+- **Opened from disk** (file://, after `tools/make_offline.py`) in headless Microsoft Edge with no special settings: all five scripts run, the names, pins, hydrogen and ice data load, the heights for true shadows load, and 418 tiles near Shackleton load with none failed.
 - **Map projection:** 200,000 Diviner points have their own altitude. Compared with the LOLA elevation at the same spot, they agree with a correlation of 0.9996 and a median difference of 28 m. The opposite axis direction gives -0.29, so the orientation is confirmed.
 - **Shackleton crater** (89.67 S, 129.78 E): floor at -2,781 m, fully in permanent shadow, hottest temperature 81.6 K; rim area up to +1,376 m.
 - **Diviner coverage:** all 2,880,000 Diviner triangles fall inside the map square; no finest cell is empty.
@@ -139,6 +139,8 @@ npm run build
 ```
 
 `fetch_lola.ps1` downloads about 470 MB of LOLA images and the IAU name list into `data-cache\` and checks each file against the SHA-256 this map was built from. `fetch_diviner.py` streams the 605 MB Diviner table and keeps only the columns used (about 70 MB). `fetch_wac.py` downloads about 450 MB of the 1.39 GB camera mosaic, only the rows the map needs. Python needs NumPy, SciPy and Pillow. The build takes a few minutes. Run `python -I tools/make_offline.py` afterwards if you want to open the page straight from disk.
+
+`npm run build` bundles `app.js` and then adds a fingerprint of each script to its link in `index.html` (`tools/stamp_html.mjs`), for example `app.js?v=8be1f1c7fe`. Browsers keep files from GitHub Pages for 10 minutes, and a normal reload can fetch a new page but reuse old saved scripts. The fingerprint changes whenever a script changes, so a new page always gets its matching scripts.
 
 ## License and citation
 

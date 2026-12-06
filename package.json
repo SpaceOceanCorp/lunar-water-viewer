@@ -6,7 +6,7 @@
   "description": "Space Ocean lunar south pole water viewer: 3D Tiles 1.1 tileset with tile metadata from public LRO data",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "build": "esbuild src/main.js --bundle --format=iife --minify --target=es2020 --outfile=app.js"
+    "build": "esbuild src/main.js --bundle --format=iife --minify --target=es2020 --outfile=app.js && node tools/stamp_html.mjs"
   },
   "dependencies": {
     "3d-tiles-renderer": "0.5.4",
