@@ -108,7 +108,7 @@ npm run build
 
 ## License and citation
 
-The code, the build tools and the generated tileset in this repository are released under the Apache License 2.0 (`LICENSE`). The NASA and USGS source data are public; cite them as listed in `SOURCES.md`. To cite this tileset or viewer, use `CITATION.cff` (GitHub shows it as "Cite this repository").
+The code, the build tools and the generated tileset in this repository are released under the Apache License 2.0 (`LICENSE`). The NASA and USGS source data are public; cite them as listed in `SOURCES.md`. To cite this tileset or viewer, use `CITATION.cff` (GitHub shows it as "Cite this repository") or the Zenodo DOI [10.5281/zenodo.24884616](https://doi.org/10.5281/zenodo.24884616), which always points to the newest version (version 1.0.0 alone is [10.5281/zenodo.24884617](https://doi.org/10.5281/zenodo.24884617)).
 
 ## Credits
 

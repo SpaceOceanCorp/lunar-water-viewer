@@ -8,6 +8,14 @@ authors:
 repository-code: "https://github.com/SpaceOceanCorp/lunar-water-viewer"
 url: "https://spaceoceancorp.github.io/lunar-water-viewer/"
 license: Apache-2.0
+doi: 10.5281/zenodo.24884616
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24884616
+    description: "All versions (resolves to the newest)"
+  - type: doi
+    value: 10.5281/zenodo.24884617
+    description: "Version 1.0.0"
 version: 1.0.0
 date-released: 2026-12-06
 keywords:
