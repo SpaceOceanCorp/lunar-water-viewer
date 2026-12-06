@@ -414,7 +414,7 @@ SCHEMA = {
     "id": "so_lunar_south_pole",
     "name": "Space Ocean lunar south pole water layers",
     "description": "Per-tile summaries of public NASA LRO data (LOLA, Diviner) for the lunar south pole.",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "classes": {
         "tileset": {
             "name": "Tileset",
@@ -528,7 +528,7 @@ def main():
 
     built = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     tileset = {
-        "asset": {"version": "1.1", "tilesetVersion": "0.1.0"},
+        "asset": {"version": "1.1", "tilesetVersion": "1.0.0"},
         "extensionsUsed": ["3DTILES_ellipsoid"],
         "extensions": {"3DTILES_ellipsoid": {"body": "MOON", "radii": [R, R, R]}},
         "schema": SCHEMA,

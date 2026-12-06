@@ -1,0 +1,623 @@
+{
+  "tool": "Khronos glTF-Validator (npm gltf-validator 2.0.0-dev.3.10)",
+  "generated": "2026-12-06T03:14:23.961Z",
+  "sample": "tiles/0/0/0.glb plus every 97th tile in sorted order",
+  "filesChecked": 16,
+  "filesTotal": 1365,
+  "totals": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "hints": 0
+  },
+  "results": [
+    {
+      "file": "tiles/0/0/0.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "so-lunar-water-viewer tools/build_tiles.py",
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 43056
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1218,
+        "totalTriangleCount": 2304,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    {
+      "file": "tiles/0/0/0.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "so-lunar-water-viewer tools/build_tiles.py",
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 43056
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1218,
+        "totalTriangleCount": 2304,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    {
+      "file": "tiles/4/0/6.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "so-lunar-water-viewer tools/build_tiles.py",
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 43056
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1218,
+        "totalTriangleCount": 2304,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    {
+      "file": "tiles/4/14/7.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "so-lunar-water-viewer tools/build_tiles.py",
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 43056
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1218,
+        "totalTriangleCount": 2304,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    {
+      "file": "tiles/4/6/8.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "so-lunar-water-viewer tools/build_tiles.py",
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 43056
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1218,
+        "totalTriangleCount": 2304,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    {
+      "file": "tiles/5/1/22.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "so-lunar-water-viewer tools/build_tiles.py",
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 43056
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1218,
+        "totalTriangleCount": 2304,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    {
+      "file": "tiles/5/12/23.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "so-lunar-water-viewer tools/build_tiles.py",
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 43056
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1218,
+        "totalTriangleCount": 2304,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    {
+      "file": "tiles/5/15/24.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "so-lunar-water-viewer tools/build_tiles.py",
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 43056
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1218,
+        "totalTriangleCount": 2304,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    {
+      "file": "tiles/5/18/25.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "so-lunar-water-viewer tools/build_tiles.py",
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 43056
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1218,
+        "totalTriangleCount": 2304,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    {
+      "file": "tiles/5/20/26.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "so-lunar-water-viewer tools/build_tiles.py",
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 43056
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1218,
+        "totalTriangleCount": 2304,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    {
+      "file": "tiles/5/23/27.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "so-lunar-water-viewer tools/build_tiles.py",
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 43056
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1218,
+        "totalTriangleCount": 2304,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    {
+      "file": "tiles/5/26/28.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "so-lunar-water-viewer tools/build_tiles.py",
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 43056
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1218,
+        "totalTriangleCount": 2304,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    {
+      "file": "tiles/5/29/29.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "so-lunar-water-viewer tools/build_tiles.py",
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 43056
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1218,
+        "totalTriangleCount": 2304,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    {
+      "file": "tiles/5/31/3.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "so-lunar-water-viewer tools/build_tiles.py",
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 43056
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1218,
+        "totalTriangleCount": 2304,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    {
+      "file": "tiles/5/6/30.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "so-lunar-water-viewer tools/build_tiles.py",
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 43056
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1218,
+        "totalTriangleCount": 2304,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    {
+      "file": "tiles/5/9/31.glb",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "info": {
+        "version": "2.0",
+        "generator": "so-lunar-water-viewer tools/build_tiles.py",
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 43056
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": false,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1218,
+        "totalTriangleCount": 2304,
+        "maxUVs": 0,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    }
+  ]
+}

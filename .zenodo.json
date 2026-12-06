@@ -6,7 +6,7 @@
     { "name": "Space Ocean Corp" }
   ],
   "license": "Apache-2.0",
-  "keywords": ["Moon", "lunar south pole", "water ice", "LRO", "LOLA", "Diviner", "3D Tiles", "glTF", "site selection"],
+  "keywords": ["Moon", "lunar south pole", "water ice", "LRO", "LOLA", "Diviner", "3D Tiles", "glTF", "site comparison"],
   "related_identifiers": [
     { "identifier": "https://github.com/SpaceOceanCorp/lunar-water-viewer", "relation": "isSupplementTo", "scheme": "url" },
     { "identifier": "10.1126/science.1187726", "relation": "references", "scheme": "doi" }

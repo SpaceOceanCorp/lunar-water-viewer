@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lunar South Pole Water Viewer | Space Ocean</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+	@font-face { font-family: Montserrat; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/montserrat-latin-400-normal.woff2) format('woff2'); }
+	@font-face { font-family: Montserrat; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/montserrat-latin-600-normal.woff2) format('woff2'); }
+	@font-face { font-family: Montserrat; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/montserrat-latin-700-normal.woff2) format('woff2'); }
 	:root { --bg: #0a0a0b; --panel: #141418; --line: #2a2a31; --text: #e9e9ee; --dim: #a3a3ad; --silver: #c5c5c5; --water: #5fe8ff; }
 	* { box-sizing: border-box; }
 	html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.45 Montserrat, "Segoe UI", system-ui, sans-serif; }
@@ -93,7 +94,7 @@
 		<label class="row" title="The best spot in the tile for seeing the Earth, for direct radio contact."><span class="tip">Earth in view</span><input id="w_earth" type="range" min="0" max="5" step="1"><span id="w_earth_val"></span></label>
 		<label class="row" title="Share of the tile with slope under 10 degrees, for landing and driving."><span class="tip">Gentle ground</span><input id="w_gentle" type="range" min="0" max="5" step="1"><span id="w_gentle_val"></span></label>
 		<ul class="sites" id="sites"><li><p>Loading the tile summaries...</p></li></ul>
-		<p class="note">A high score means the tile holds icy ground and a well-lit spot near each other, the pairing a water-mining outpost needs. This ranks areas about 19 km wide, not landing spots.</p>
+		<p class="note">A high score means the tile holds icy ground and a well-lit spot near each other. This ranks areas about 19 km wide, not landing spots, and it is not a mission planning tool.</p>
 
 		<h2>Light</h2>
 		<label class="row" title="Height of the light above the horizon. At the real pole the Sun never rises more than about 1.5 degrees."><span class="tip">Light height</span><input id="lightEl" type="range" min="2" max="80" value="35"><span id="lightElVal"></span></label>
@@ -126,7 +127,7 @@
 		</div>
 
 		<h2>What this is, and is not</h2>
-		<p>A research view of public data, made to compare places. It is not a mission planning tool.</p>
+		<p>A research view of public data, made to compare places. It is not a mission planning tool. Space Ocean is not affiliated with or endorsed by NASA, the USGS or the IAU.</p>
 		<ul class="src">
 			<li><b>Ice</b> layers come from a temperature model (Diviner). They show where ice <i>can</i> last, not proof that ice is there.</li>
 			<li>Grid sizes differ: elevation 80 m, shadow and sunlight 120 m, temperature about 500 m. The map shows them averaged to about 600 m.</li>
@@ -140,11 +141,11 @@
 				<li>Diviner polar resource product (D. A. Paige, UCLA).</li>
 				<li>Place names: IAU, via the USGS Gazetteer of Planetary Nomenclature.</li>
 			</ul>
-			<p>Data from NASA's Planetary Data System and Goddard's PGDA. Built <span id="built">(loading)</span>. Space Ocean is not affiliated with or endorsed by NASA.</p>
+			<p>Data from NASA's Planetary Data System and Goddard's PGDA. Built <span id="built">(loading)</span>.</p>
 		</details>
 		<details>
 			<summary>About the map format</summary>
-			<p>The map is a standard 3D Tiles 1.1 tileset (<code>tileset.json</code> plus one glTF file per tile). Each tile carries its summary numbers as tile metadata, described by a schema in the same file, and the file sets the Moon's size with the <code>3DTILES_ellipsoid</code> extension. It passes the official 3D Tiles validator with no errors.</p>
+			<p>The map is a standard 3D Tiles 1.1 tileset (<code>tileset.json</code> plus one glTF file per tile). Each tile carries its summary numbers as tile metadata, described by a schema in the same file, and the file sets the Moon's size with the <code>3DTILES_ellipsoid</code> extension. It passes the CesiumGS 3D Tiles validator (3d-tiles-validator) with no errors; the reports are in the <code>checks</code> folder of the repository.</p>
 			<p>The open-source NASA-AMMOS 3DTilesRendererJS draws the ground. That library does not read tile metadata yet, so this page reads the numbers from <code>tileset.json</code> itself.</p>
 			<p>The page, the tileset and the tools that build it from the NASA files are open source (Apache 2.0): <a href="https://github.com/SpaceOceanCorp/lunar-water-viewer" target="_blank" rel="noopener">github.com/SpaceOceanCorp/lunar-water-viewer</a>.</p>
 		</details>

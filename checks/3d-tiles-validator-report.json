@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-06T03:14:11.697Z",
+  "numErrors": 0,
+  "numWarnings": 1,
+  "numInfos": 0,
+  "issues": [
+    {
+      "type": "EXTENSION_NOT_SUPPORTED",
+      "path": "",
+      "message": "The extension '3DTILES_ellipsoid' was used, but is not supported",
+      "severity": "WARNING"
+    }
+  ]
+}

@@ -20,7 +20,7 @@ then open http://127.0.0.1:8797/ in a browser.
 python -I tools/make_offline.py
 ```
 
-The page needs a browser with WebGL (any current Edge, Chrome, Firefox or Safari). It uses the Montserrat web font when online and a system font when offline.
+The page needs a browser with WebGL (any current Edge, Chrome, Firefox or Safari). The Montserrat font is included in `fonts/` (SIL Open Font License 1.1), so the page loads nothing from other sites.
 
 ## Use it
 
@@ -45,8 +45,10 @@ A high score means icy ground and a well-lit spot sit near each other in the sam
 | `tools/` | Scripts that download the data and build the tileset. |
 | `src/main.js` | Viewer source. |
 | `SOURCES.md` | Data sources, file checksums and citations. |
-| `licenses/` | License texts for three.js (MIT) and 3DTilesRendererJS (Apache 2.0), the two libraries inside `app.js`. |
-| `LICENSE`, `CITATION.cff`, `.zenodo.json` | This repository's license and how to cite it. |
+| `fonts/` | Montserrat 400, 600 and 700 (Latin), the page font. |
+| `checks/` | Full reports from the 3D Tiles and glTF validators. |
+| `licenses/` | License texts for three.js (MIT), 3DTilesRendererJS (Apache 2.0) and the Montserrat font (OFL 1.1). |
+| `LICENSE`, `NOTICE`, `CITATION.cff`, `.zenodo.json` | This repository's license, notice and how to cite it. |
 
 ## The tileset
 
@@ -64,8 +66,8 @@ NASA-AMMOS 3DTilesRendererJS draws the meshes and reads `3DTILES_ellipsoid`. It 
 
 ## Checks
 
-- **3D Tiles validator** (CesiumGS `3d-tiles-validator`) on `tileset.json` and its tile contents: 0 errors, 1 warning (`3DTILES_ellipsoid` is an extension the validator does not know).
-- **glTF validator** (Khronos `gltf-validator`) on 16 sampled tiles: 0 errors, 0 warnings.
+- **3D Tiles validator** (CesiumGS `3d-tiles-validator`) on `tileset.json` and its tile contents: 0 errors, 1 warning (`3DTILES_ellipsoid` is an extension the validator does not know). Report: `checks/3d-tiles-validator-report.json`.
+- **glTF validator** (Khronos `gltf-validator`) on 16 sampled tiles: 0 errors, 0 warnings. Report: `checks/gltf-validator-report.json`.
 - **Opened from disk** (file://, after `tools/make_offline.py`) in headless Microsoft Edge: tiles load with none failed, and the site list fills.
 - **Map projection:** 200,000 Diviner points have their own altitude. Compared with the LOLA elevation at the same spot, they agree with a correlation of 0.9996 and a median difference of 28 m. The opposite axis direction gives -0.29, so the orientation is confirmed.
 - **Shackleton crater** (89.67 S, 129.78 E): floor at -2,781 m, fully in permanent shadow, hottest temperature 81.6 K; rim area up to +1,376 m.
@@ -74,7 +76,7 @@ NASA-AMMOS 3DTilesRendererJS draws the meshes and reads `3DTILES_ellipsoid`. It 
 ## Data notes
 
 - The ice layers come from a **temperature model** (Diviner polar resource product). They show where water ice **can** last, by how deep you would dig before buried ice loses less than 1 kg per square metre per billion years. They are not proof that ice is there.
-- The Diviner product marks ice depth as **-1** on 100,319 triangles, a code its label, format file and data guide do not explain (they describe only 0 and -999). The -1 follows a sharp temperature cut: every triangle with a yearly maximum of 101.299 K or less is -1, and every 0 starts at 101.301 K, with no overlap. So -1 marks the coldest ground on the Moon, colder than ground the product already calls stable at the surface. Colder ground cannot be less stable, so this build reads -1 under 110 K as 0 (stable at the surface). The count is in `build-report.json` and the note is in the tileset schema.
+- The Diviner product marks ice depth as **-1** on 100,319 triangles, a code its label, format file and data guide do not explain (they describe only 0 and a code for depths beyond 2.87 m). The -1 follows a sharp temperature cut: every triangle with a yearly maximum of 101.299 K or less is -1, and every 0 starts at 101.301 K, with no overlap. So -1 marks the coldest ground in the product, colder than ground the product already calls stable at the surface. Colder ground cannot be less stable, so this build reads -1 under 110 K as 0 (stable at the surface). The count is in `build-report.json` and the note is in the tileset schema.
 - Grid sizes differ: elevation 80 m, shadow and sunlight 120 m, Diviner temperature about 500 m. All are averaged to the 593.75 m map cells.
 - The light sliders only help show the shape of the ground. Real sunlight and shadow are in the sunlight and permanent shadow layers.
 
@@ -112,4 +114,4 @@ The code, the build tools and the generated tileset in this repository are relea
 
 Data from NASA's Planetary Data System and NASA Goddard's Planetary Geodesy Data Archive. Feature names from the IAU, via the USGS Gazetteer of Planetary Nomenclature. See `SOURCES.md` for files and citations.
 
-Space Ocean is not affiliated with or endorsed by NASA.
+Space Ocean is not affiliated with or endorsed by NASA, the USGS or the IAU.
