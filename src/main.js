@@ -24,6 +24,7 @@ import { SWEEP_HALF, profileBetween } from './heights.js';
 import { LightEngine, loadHeights } from './light.js';
 import { EYE_M, makeSpot, spotAt, spotYear, skylineChart, yearStrips, profileChart } from './spot.js';
 import { TOUR } from './tour.js';
+import { sharperPictures } from './sources.js';
 
 const $ = id => document.getElementById( id );
 const BUNDLED = location.protocol === 'file:' || new URLSearchParams( location.search ).has( 'bundled' );
@@ -158,7 +159,7 @@ const ICE_CYAN = hex( '#5fe8ff' );
 //   _LAYERS_B = max temperature (K / 2), ice depth code, cold-trap share, ice-at-surface share
 const POINT_MODES = {
 	terrain: { label: 'Terrain only', help: 'Plain ground, lit by the light you set below.' },
-	photo: { label: 'Photo (LRO camera)', help: 'The ground as the Lunar Reconnaissance Orbiter\'s cameras saw it (LROC, NASA/GSFC/Arizona State University). South of 84 S: the Narrow Angle Camera, an average of 18,323 pictures, sharp to about 9 m (about 4.6 m south of 88.5 S), so only ground in permanent shadow is black. Farther north: the Wide Angle Camera mosaic, 100 m, one low Sun angle with long shadows. The light sliders do not change this view.' },
+	photo: { label: 'Photo (LRO camera)', help: 'The ground as the Lunar Reconnaissance Orbiter\'s cameras saw it (LROC, NASA/GSFC/Arizona State University). South of 84 S: the Narrow Angle Camera, an average of 18,323 pictures, sharp to about 9 m (about 4.6 m south of 88.5 S). Farther north: the Wide Angle Camera mosaic, 100 m, one low Sun angle with long shadows. The floors of permanently shadowed craters come from the Narrow Angle Camera\'s long-exposure pictures, 10 m: they are lit only by light reflected from nearby sunlit slopes and are brightened here, each crater on its own, so their gray cannot be compared with sunlit ground or with another crater. The light sliders do not change this view. Click the ground for links to the sharpest pictures of that spot.' },
 	psr: { label: 'Permanent shadow', ramp: null, legend: [ '#c5c5c5', '#2a5cff' ], lo: 'sunlit', hi: 'never sunlit',
 		help: 'Blue ground never sees the Sun (LOLA, Mazarico et al. 2011). These craters are where water ice can survive.' },
 	sun: { label: 'Sunlight (% of time)', ramp: 'sun', lo: '0%', hi: '100%',
@@ -940,6 +941,9 @@ function iceText( code ) {
 
 }
 
+const SHARPER_TIP = 'The full-resolution pictures of this spot, where NASA and the camera teams keep them. ' +
+	'QuickMap shows them online. The files are large (hundreds of MB to several GB) and open in map software such as QGIS.';
+
 function showPoint( p, tile ) {
 
 	const rows = [
@@ -955,8 +959,12 @@ function showPoint( p, tile ) {
 	const hy = hydrogenAt( p.lat, p.lon );
 	if ( hy != null ) rows.splice( 7, 0, [ 'Hydrogen', hy < 0.5 ? 'About 0 ppm' : `${ fmt( hy, 0 ) } ppm by weight`,
 		`Hydrogen in the top metre or so of soil, from Lunar Prospector's neutron spectrometer (Feldman et al. 2001). Each reading blends ground tens of kilometres across. If all of it were in water, this would be about ${ fmt( Math.max( hy, 0 ) * 9 / 10000, 2 ) }% water by weight (water weighs 9 times its hydrogen).` ] );
+	const a = ( text, url ) => `<a href="${ escapeHtml( url ) }" target="_blank" rel="noopener">${ escapeHtml( text ) }</a>`;
+	const links = sharperPictures( p.lat, p.lon, p.psr, window.SO_SHADOWCAM ).map( l =>
+		`<li>${ a( l.text, l.url ) }${ l.alt ? ` (${ a( l.alt.text, l.alt.url ) })` : '' }<br><small>${ escapeHtml( l.note ) }</small></li>` ).join( '' );
 	$( 'pointTable' ).innerHTML = rows.map( ( [ k, v, t ] ) =>
-		`<tr><th${ t ? ` title="${ escapeHtml( t ) }" class="tip"` : '' }>${ k }</th><td>${ escapeHtml( v ) }</td></tr>` ).join( '' );
+		`<tr><th${ t ? ` title="${ escapeHtml( t ) }" class="tip"` : '' }>${ k }</th><td>${ escapeHtml( v ) }</td></tr>` ).join( '' ) +
+		`<tr id="sharper"><td colspan="2"><span title="${ escapeHtml( SHARPER_TIP ) }" class="tip">Sharper pictures</span><ul class="links">${ links }</ul></td></tr>`;
 	showTile( tile );
 	$( 'details' ).hidden = false;
 	$( 'detailsHint' ).hidden = true;

@@ -9,6 +9,8 @@ Inputs (public NASA LRO data, see SOURCES.md), all in data-cache/:
   wac_south_100m_crop.npy              LROC WAC south polar mosaic, 100 m/px (tools/fetch_wac.py)
   nac_avg_8m.npy, nac_avg_4m.npy       LROC NAC south pole average mosaic, 8 m/px to 84 S and 4 m/px to
                                        88.5 S (tools/fetch_nac.py); optional, the WAC picture alone without them
+  nac_psr_10m.npy                      LROC NAC long-exposure mosaic of the permanently shadowed regions, 10 m/px
+                                       (tools/fetch_psr.py); optional, shadowed floors stay black without it
   names/MOON_nomenclature_center_pts.zip  IAU lunar feature names (USGS Gazetteer)
 
 Output (project root):
@@ -20,7 +22,8 @@ Output (project root):
                    84 S, 1024 x 1024 on tiles with no children (9.3 m per pixel on level 6, 4.6 m on
                    level 7) and 256 x 256 on level-6 tiles with children; elsewhere on level 6,
                    128 x 128. The picture is the LROC NAC mosaic south of 84 S, tone-matched to and
-                   faded into the LROC WAC 100 m mosaic, which covers the rest)
+                   faded into the LROC WAC 100 m mosaic, which covers the rest; on ground both show as
+                   dark, the LROC long-exposure mosaic of the permanently shadowed floors, brightened)
   names.json/.js   IAU feature names inside the map square
   build-report.json  checks run during the build (keys written by other tools are kept)
 
@@ -81,6 +84,11 @@ NAC_FADE_M = 6000.0      # NAC fades in over this width inside its edge, so the 
 NAC_EDGE_RHO = 2 * R * math.tan(math.radians(NAC_EDGE_LAT + 90.0) / 2)
 FINE_PAD = 2             # cells kept around a fine window so edge vertices and normals see real neighbours
 PHOTO_GAMMA = 0.6        # brightens the dark polar ground; 1.0 would be linear in reflectance
+# Permanently shadowed floors: the LROC long-exposure pictures (PsrPhoto) are shown from PSR_LO to PSR_HI
+# of 255, darker than sunlit ground, and only on ground the other pictures show darker than PSR_DARK0,
+# fading out by PSR_DARK1, so they fill the black floors and leave everything else as it was.
+PSR_LO, PSR_HI = 14.0, 120.0
+PSR_DARK0, PSR_DARK1 = 18.0, 40.0
 
 
 # ---------------------------------------------------------------- projection
@@ -311,6 +319,7 @@ class Photo:
             self.levels.append(b[:h, :w].reshape(h // 2, 2, w // 2, 2).mean((1, 3)))
         self.sx, self.sy = 1.0, 1.0   # axis signs, set by check_photo()
         self.nac = None               # NacPhoto, set in main() when its files are in data-cache
+        self.psr = None               # PsrPhoto, likewise
 
     def pix(self, x, y):
         """Fractional (row, col) in the level-0 crop for stereographic x, y (m)."""
@@ -325,14 +334,20 @@ class Photo:
         f = 2 ** k
         return map_coordinates(self.levels[k], [(r + 0.5) / f - 0.5, (c + 0.5) / f - 0.5], order=1, mode="nearest")
 
-    def shade(self, X, Y, size_m):
-        """Shade 0..255 (float) at points X, Y for texels of size_m: the WAC picture, and over it the
-        NAC picture wherever NAC has one, fading in over NAC_FADE_M inside the NAC edge."""
+    def shade(self, X, Y, size_m, psr=True):
+        """Shade 0..255 (float) at points X, Y for texels of size_m: the WAC picture, over it the NAC
+        picture wherever NAC has one (fading in over NAC_FADE_M inside the NAC edge), and over both the
+        long-exposure shadow picture on ground they show as dark (PSR_DARK0, PSR_DARK1)."""
         out = 255 * np.clip(self.sample(X.ravel(), Y.ravel(), size_m).reshape(X.shape) / self.white, 0, 1) ** PHOTO_GAMMA
         if self.nac is not None and self.nac.lut_y is not None:
             v, m = self.nac.sample(X, Y, size_m)
             w = m * np.clip((NAC_EDGE_RHO - np.hypot(X, Y)) / NAC_FADE_M, 0, 1)
             out = out * (1 - w) + self.nac.tone_map(v) * w
+        if psr and self.psr is not None:
+            v, m = self.psr.sample(X, Y, size_m)
+            if m.any():
+                w = m * np.clip((PSR_DARK1 - out) / (PSR_DARK1 - PSR_DARK0), 0, 1)
+                out = out * (1 - w) + self.psr.tone_map(v) * w
         return out
 
     def tile_jpeg(self, L, tx, ty, tex=TEX):
@@ -345,16 +360,19 @@ class Photo:
         return buf.getvalue()
 
 
-def nac_halve(a, path):
-    """2 x 2 means of the picture pixels (0 = no picture) of a square uint8 raster, saved as .npy and reused."""
+def nac_halve(a, path, lut=None):
+    """2 x 2 means of the picture pixels (0 = no picture) of a square uint8 raster, saved as .npy and reused.
+    lut, if given, maps the raster's codes to values before the means are taken."""
     n = a.shape[0] // 2
     if path.exists():
         b = np.load(path, mmap_mode="r")
         if b.shape == (n, n):
             return b
     b = np.lib.format.open_memmap(path, "w+", np.uint8, (n, n))
-    for r in range(0, n, 1024):
-        q = np.asarray(a[2 * r: 2 * min(r + 1024, n), : 2 * n], np.float32).reshape(-1, 2, n, 2)
+    rows = max(16, 2 ** 24 // n)
+    for r in range(0, n, rows):
+        q = np.asarray(a[2 * r: 2 * min(r + rows, n), : 2 * n])
+        q = (q if lut is None else lut[q]).astype(np.float32).reshape(-1, 2, n, 2)
         cnt = (q > 0).sum((1, 3))
         b[r: r + q.shape[0]] = np.where(cnt > 0, np.rint(q.sum((1, 3)) / np.maximum(cnt, 1)), 0).astype(np.uint8)
     b.flush()
@@ -382,7 +400,8 @@ class NacPhoto:
 
     @staticmethod
     def _one(level, X, Y):
-        scale, half, arr = level
+        """level = (pixel size m, half width m, square uint8 array[, lut applied to its codes])."""
+        scale, half, arr = level[:3]
         n = arr.shape[0]
         r = (half - Y) / scale - 0.5
         c = (X + half) / scale - 0.5
@@ -391,7 +410,8 @@ class NacPhoto:
             return np.zeros(X.shape, np.float32), np.zeros(X.shape, np.float32)
         r0, r1 = max(int(np.floor(r[inside].min())), 0), min(int(np.ceil(r[inside].max())) + 2, n)
         c0, c1 = max(int(np.floor(c[inside].min())), 0), min(int(np.ceil(c[inside].max())) + 2, n)
-        win = np.asarray(arr[r0:r1, c0:c1], np.float32)
+        win = np.asarray(arr[r0:r1, c0:c1])
+        win = (win if len(level) < 4 else level[3][win]).astype(np.float32)
         at = [r - r0, c - c0]
         v = map_coordinates(win, at, order=1, mode="constant", cval=0.0)
         m = map_coordinates((win > 0).astype(np.float32), at, order=1, mode="constant", cval=0.0)
@@ -411,6 +431,46 @@ class NacPhoto:
 
     def tone_map(self, v):
         return np.interp(v, self.lut_x, self.lut_y).astype(np.float32)
+
+
+class PsrPhoto:
+    """The LROC NAC long-exposure mosaic of the south pole's permanently shadowed regions
+    (NAC_POLE_PSR_SOUTH_STRETCH, tools/fetch_psr.py): 10 m per pixel from 80 S to the pole, kept only
+    inside the shadowed regions and 10 km around them, and only where the ground was in shadow in those
+    pictures (lit ground was removed). The floors there are lit only by light from nearby sunlit slopes,
+    so each region was stretched on its own: the values are brightness within one region, not reflectance.
+    Codes: 0 no picture, 1 too dark to measure, 2 too few pictures, 3 black ... 254 the region's brightest
+    1%, 255 saturated. Here 1 and 2 count as black and 255 as 254. 2 x 2 means up to 640 m for coarser texels."""
+
+    def __init__(self):
+        meta = json.loads((CACHE / "nac_psr.source.json").read_text())
+        g = meta["grid"]
+        if g["metres_per_pixel"] != 10 or g["top_left_corner_m"][0] != -g["top_left_corner_m"][1]:
+            raise SystemExit("nac_psr.source.json: unexpected grid " + json.dumps(g))
+        self.meta = meta
+        half = float(g["top_left_corner_m"][1])
+        a = np.load(CACHE / "nac_psr_10m.npy", mmap_mode="r")
+        if a.shape != (g["pixels"], g["pixels"]):
+            raise SystemExit(f"nac_psr_10m.npy is {a.shape}, the record says {g['pixels']}")
+        lut = np.arange(256, dtype=np.uint8)
+        lut[1] = lut[2] = 3
+        lut[255] = 254
+        self.levels = [(10.0, half, a, lut)]
+        b = nac_halve(a, CACHE / "nac_psr_20m.npy", lut)
+        self.levels.append((20.0, half, b))
+        while self.levels[-1][0] < 640:
+            s = self.levels[-1][0] * 2
+            b = nac_halve(b, CACHE / f"nac_psr_{s:.0f}m.npy")
+            self.levels.append((s, half, b))
+
+    def sample(self, X, Y, size_m):
+        """(value 3..254, weight 0..1) at points X, Y, from the level whose pixels are just finer than size_m."""
+        lv = [l for l in self.levels if l[0] <= size_m]
+        return NacPhoto._one(lv[-1] if lv else self.levels[0], X, Y)
+
+    @staticmethod
+    def tone_map(v):
+        return (PSR_LO + (np.asarray(v, np.float32) - 3) / 251 * (PSR_HI - PSR_LO)).astype(np.float32)
 
 
 def check_photo(photo: Photo, g):
@@ -475,6 +535,53 @@ def check_nac(photo: Photo, nac: NacPhoto):
                        "fetched_utc": nac.meta["fetched_utc"],
                        "blocks_read": [{"file": blk["file"], "level_m": round(blk["level_m"][0], 5), "byte_range": blk["byte_range"],
                                         "sha256": blk["sha256"]} for g in nac.meta["grids"].values() for blk in g["blocks"]]}}
+
+
+# When first built: 0.45 against 0.04 to 0.10 for mirrored or turned copies, and 0.82 of the pictured
+# ground dark against 0.40 to 0.51 (0.42 for any ground inside 84 S); see build-report.json photo_psr.
+PSR_MIN_CORR, PSR_MIN_DARK, PSR_MIN_LEAD = 0.35, 0.7, 0.2
+
+
+def check_psr(photo: Photo, psr: PsrPhoto, g):
+    """Check where the shadow pictures land, and how much of the permanent shadow they fill.
+    1. Over the whole map, the share of each 593.75 m cell the shadow pictures cover must follow the
+       LOLA permanent shadow map, and follow it as placed better than any mirrored or turned copy.
+    2. Inside 84 S, every 160 m: of the ground the shadow pictures cover, the share the other pictures
+       (WAC and NAC) show as dark must be high as placed and clearly lower for any other way round.
+    Placement finer than that rests on the product itself (map-projected onto LOLA heights by the LROC
+    team); the build's sample pictures of shadowed craters were looked at by eye."""
+    k = np.arange(M) + 0.5
+    X, Y = np.meshgrid(-B + k * CS, B - k * CS)
+    lola = g["psr_mean"]
+    variants = lambda X, Y: {"as placed": (X, Y), "x mirrored": (-X, Y), "y mirrored": (X, -Y),
+                             "turned 180": (-X, -Y), "x and y swapped": (Y, X)}
+    corr = {}
+    for name, (xx, yy) in variants(X, Y).items():
+        _, m = psr.sample(xx, yy, CS)
+        corr[name] = round(float(np.corrcoef(m.ravel(), lola.ravel())[0, 1]), 4)
+        if name == "as placed":
+            m0 = m
+    rho = np.hypot(X, Y)
+    shadow = lola > 0.9
+    cover = {"inside_84S": round(float((m0[shadow & (rho < NAC_EDGE_RHO)] > 0.5).mean()), 4),
+             "84S_to_80S": round(float((m0[shadow & (rho >= NAC_EDGE_RHO)] > 0.5).mean()), 4)}
+    S = 160.0
+    k = np.arange(-NAC_EDGE_RHO, NAC_EDGE_RHO, S) + S / 2
+    X, Y = np.meshgrid(k, -k)
+    inside = np.hypot(X, Y) < NAC_EDGE_RHO - 2000
+    dark = photo.shade(X, Y, S, psr=False) < PSR_DARK1
+    share = {}
+    for name, (xx, yy) in variants(X, Y).items():
+        _, m = psr.sample(xx, yy, S)
+        on = inside & (m > 0.5)
+        share[name] = round(float(dark[on].mean()), 4)
+    share["any ground inside 84S"] = round(float(dark[inside].mean()), 4)
+    meta = psr.meta
+    return {"corr_with_lola_permanent_shadow_593m": corr,
+            "share_of_permanent_shadow_filled": cover,
+            "share_of_pictured_ground_dark_in_other_pictures_160m": share,
+            "shown_as": {"shade_range": [PSR_LO, PSR_HI], "only_where_other_pictures_darker_than": [PSR_DARK0, PSR_DARK1]},
+            "source": {k2: meta[k2] for k2 in meta if k2 not in ("pieces",)}}
 
 
 # ---------------------------------------------------------------- levels
@@ -867,6 +974,21 @@ def main():
     else:
         report["photo_nac"] = "not used: data-cache/nac_avg.source.json is missing (run tools/fetch_nac.py)"
         print("NAC mosaic not in data-cache; tiles get the WAC picture only", flush=True)
+    if (CACHE / "nac_psr.source.json").exists():
+        psr = PsrPhoto()
+        report["photo_psr"] = c = check_psr(photo, psr, g)
+        print("shadow picture check:", c["corr_with_lola_permanent_shadow_593m"], c["share_of_permanent_shadow_filled"],
+              c["share_of_pictured_ground_dark_in_other_pictures_160m"], flush=True)
+        cc, sh = c["corr_with_lola_permanent_shadow_593m"], c["share_of_pictured_ground_dark_in_other_pictures_160m"]
+        others = lambda d: max(v for kk, v in d.items() if kk not in ("as placed", "any ground inside 84S"))
+        if cc["as placed"] < PSR_MIN_CORR or cc["as placed"] < others(cc) + PSR_MIN_LEAD:
+            raise SystemExit("The LROC shadow mosaic does not follow the LOLA permanent shadow map; stop and check its placement.")
+        if sh["as placed"] < PSR_MIN_DARK or sh["as placed"] < others(sh) + PSR_MIN_LEAD:
+            raise SystemExit("The LROC shadow mosaic does not land on the dark ground of the other pictures; stop and check its placement.")
+        photo.psr = psr
+    else:
+        report["photo_psr"] = "not used: data-cache/nac_psr.source.json is missing (run tools/fetch_psr.py)"
+        print("shadow mosaic not in data-cache; permanently shadowed floors stay black", flush=True)
 
     # sanity: Shackleton's centre should be low and almost all in permanent shadow
     sh = next((f for f in NAMES if f["name"] == "Shackleton"), None)

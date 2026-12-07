@@ -1,6 +1,6 @@
 {
   "tool": "Khronos glTF-Validator (npm gltf-validator 2.0.0-dev.3.10)",
-  "generated": "2026-12-07T03:57:46.657Z",
+  "generated": "2026-12-07T14:58:10.709Z",
   "sample": "tiles/0/0/0.glb plus every 97th tile in sorted order",
   "filesChecked": 31,
   "filesTotal": 2997,
@@ -39,7 +39,7 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 75180
+            "byteLength": 75512
           },
           {
             "pointer": "/images/0",
@@ -186,7 +186,7 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 58432
+            "byteLength": 60964
           },
           {
             "pointer": "/images/0",
@@ -284,7 +284,7 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 60816
+            "byteLength": 61892
           },
           {
             "pointer": "/images/0",
@@ -333,7 +333,7 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 57248
+            "byteLength": 61184
           },
           {
             "pointer": "/images/0",
@@ -382,7 +382,7 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 56740
+            "byteLength": 59496
           },
           {
             "pointer": "/images/0",
@@ -872,7 +872,7 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 276484
+            "byteLength": 276544
           },
           {
             "pointer": "/images/0",
@@ -970,7 +970,7 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 182836
+            "byteLength": 214196
           },
           {
             "pointer": "/images/0",
@@ -1117,7 +1117,7 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 158240
+            "byteLength": 153636
           },
           {
             "pointer": "/images/0",
@@ -1215,7 +1215,7 @@
             "pointer": "/buffers/0",
             "mimeType": "application/gltf-buffer",
             "storage": "glb",
-            "byteLength": 165588
+            "byteLength": 184768
           },
           {
             "pointer": "/images/0",

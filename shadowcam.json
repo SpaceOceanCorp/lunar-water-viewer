@@ -1,0 +1,7376 @@
+{
+ "built": "2026-12-07T08:04:41Z",
+ "what": "ShadowCam mosaics of the south polar region that fall on the map: kind (c controlled, u uncontrolled), folder and tail (the product is shadowcam_<kind>mosaic_<folder>_<tail>), title, name (the title's place), extent_m [xmin, ymin, xmax, ymax] in south polar stereographic metres, m_per_px, pictures (first and last day), bytes_full and bytes_5m (sizes of the two Cloud Optimized GeoTIFFs, as the folder listing rounds them)",
+ "source": {
+  "archive": "https://pds.shadowcam.im-ldi.com/",
+  "credit": "NASA/KARI/Arizona State University",
+  "citations": {
+   "cmosaic": "Collins, W. M., Grieser, S. A., Henriksen, M. R., Clark, J. D., Carr, N. F., Wagner, R. V., Roseborough, T. A., Nystrom, S. E., Robinson, M. S. (2026). Photogrammetric Processing of Regional ShadowCam and LROC NAC Controlled Mosaics, Evaluation of Positional Accuracies, and Scientific Applications. Remote Sensing, 18(3), 525. https://doi.org/10.3390/rs18030525",
+   "umosaic": "Grieser, S. A., Henriksen, M. R., Wagner, R. V., Mahanti, P., Manheim, M. R., & Robinson, M. S. (2024), Investigation of Lunar Polar Regions Using ShadowCam Mosaics. In 45th Committee on Space Research Scientific Assembly, Busan, South Korea, 13-21 July 2024 (Abstract B3.1-0010-24). https://app.cospar-assembly.org/2024/browser/presentation/35177"
+  },
+  "files": {
+   "c": "https://pds.shadowcam.im-ldi.com/derived/cmosaic/<folder>/shadowcam_cmosaic_<folder>_<tail>_cog.tif",
+   "u": "https://pds.shadowcam.im-ldi.com/derived/umosaic/<folder>/shadowcam_umosaic_<folder>_<tail>_cog.tif"
+  }
+ },
+ "counts": {
+  "cmosaic": 20,
+  "umosaic": 344
+ },
+ "skipped": [
+  {
+   "product": "shadowcam_umosaic_deforest01_p763s1976_fall_08am",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_deforestp02_p791s1831_fall_07am",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_demonax01_p766s0598_fall_08am",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_drygalskiv02_p781s2669_summer_12pm",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_ganswindt01_p777s1117_summer_12pm",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_haleq01_p761s0840_spring_07am",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_haleq02_p764s0837_summer_05pm",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_malapertk01_p769s0058_fall_08am",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_malapertk02_p773s0056_fall_05pm",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_newtond01_p762s3442_fall_08am",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_newtond02_p756s3447_spring_06pm",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_newtond03_p757s3442_summer_04pm",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_schomberger01_p758s0239_summer_04pm",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_schrodingerg01_p743s1394_winter_11am",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_schrodingerj02_p781s1554_fall_07am",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_zeemanu01_p736s2113_fall_08am",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_zeemany01_p720s2224_spring_06am",
+   "why": "outside the map square"
+  },
+  {
+   "product": "shadowcam_umosaic_zeemany02_p722s2223_spring_05pm",
+   "why": "outside the map square"
+  }
+ ],
+ "mosaics": [
+  {
+   "kind": "c",
+   "folder": "amundsen01",
+   "tail": "p840s0789_fall_09am",
+   "title": "Amundsen Crater controlled mosaic",
+   "name": "Amundsen",
+   "extent_m": [
+    132471,
+    -32907,
+    227750,
+    103396
+   ],
+   "m_per_px": 1.0,
+   "pictures": [
+    "2024-03-13",
+    "2024-03-16"
+   ],
+   "bytes_full": 24696061952,
+   "bytes_5m": 1073741824
+  },
+  {
+   "kind": "c",
+   "folder": "cabeusb01",
+   "tail": "p820s3048_winter_10am",
+   "title": "Cabeus B Crater controlled mosaic",
+   "name": "Cabeus B",
+   "extent_m": [
+    -229371,
+    106115,
+    -168029,
+    170381
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-09-02",
+    "2023-09-03"
+   ],
+   "bytes_full": 1932735283,
+   "bytes_5m": 320864256
+  },
+  {
+   "kind": "c",
+   "folder": "faustini01",
+   "tail": "p871s0904_summer_10am",
+   "title": "Faustini Crater controlled mosaic",
+   "name": "Faustini",
+   "extent_m": [
+    62251,
+    -25252,
+    112207,
+    23930
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-02-24",
+    "2023-02-25"
+   ],
+   "bytes_full": 1288490189,
+   "bytes_5m": 221249536
+  },
+  {
+   "kind": "c",
+   "folder": "faustini02",
+   "tail": "p871s0879_summer_12pm",
+   "title": "Faustini Crater controlled mosaic",
+   "name": "Faustini",
+   "extent_m": [
+    60951,
+    -22364,
+    112235,
+    28724
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-01-28",
+    "2023-01-29"
+   ],
+   "bytes_full": 1181116006,
+   "bytes_5m": 201326592
+  },
+  {
+   "kind": "c",
+   "folder": "faustini03",
+   "tail": "p871s0820_spring_09am",
+   "title": "Faustini Crater controlled mosaic",
+   "name": "Faustini",
+   "extent_m": [
+    60952,
+    -21219,
+    112236,
+    45649
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-09-18",
+    "2023-09-20"
+   ],
+   "bytes_full": 2469606195,
+   "bytes_5m": 398458880
+  },
+  {
+   "kind": "c",
+   "folder": "faustini04",
+   "tail": "p871s0833_summer_04pm",
+   "title": "Faustini Crater controlled mosaic",
+   "name": "Faustini",
+   "extent_m": [
+    60951,
+    -25248,
+    112235,
+    45650
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-11-25",
+    "2023-11-26"
+   ],
+   "bytes_full": 2040109466,
+   "bytes_5m": 330301440
+  },
+  {
+   "kind": "c",
+   "folder": "faustini05",
+   "tail": "p871s0795_summer_02pm",
+   "title": "Faustini Crater controlled mosaic",
+   "name": "Faustini",
+   "extent_m": [
+    60930,
+    -13661,
+    112214,
+    45649
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-12-22",
+    "2023-12-24"
+   ],
+   "bytes_full": 1717986918,
+   "bytes_5m": 281018368
+  },
+  {
+   "kind": "c",
+   "folder": "faustini06",
+   "tail": "p871s0836_summer_02pm",
+   "title": "Faustini Crater controlled mosaic",
+   "name": "Faustini",
+   "extent_m": [
+    60952,
+    -20087,
+    112236,
+    39489
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-12-22",
+    "2023-12-24"
+   ],
+   "bytes_full": 1395864371,
+   "bytes_5m": 239075328
+  },
+  {
+   "kind": "c",
+   "folder": "faustini07",
+   "tail": "p871s0849_summer_01pm",
+   "title": "Faustini Crater controlled mosaic",
+   "name": "Faustini",
+   "extent_m": [
+    60952,
+    -25248,
+    112236,
+    40816
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2024-01-18",
+    "2024-01-20"
+   ],
+   "bytes_full": 1825361101,
+   "bytes_5m": 299892736
+  },
+  {
+   "kind": "c",
+   "folder": "faustini08",
+   "tail": "p871s0845_summer_10am",
+   "title": "Faustini Crater controlled mosaic",
+   "name": "Faustini",
+   "extent_m": [
+    60951,
+    -25248,
+    112235,
+    42006
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2024-02-14",
+    "2024-02-16"
+   ],
+   "bytes_full": 1932735283,
+   "bytes_5m": 312475648
+  },
+  {
+   "kind": "c",
+   "folder": "faustini09",
+   "tail": "p871s0829_winter_12pm",
+   "title": "Faustini Crater controlled mosaic",
+   "name": "Faustini",
+   "extent_m": [
+    60951,
+    -24205,
+    112235,
+    45651
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2024-08-11",
+    "2024-08-13"
+   ],
+   "bytes_full": 2362232013,
+   "bytes_5m": 385875968
+  },
+  {
+   "kind": "c",
+   "folder": "faustini10",
+   "tail": "p871s0833_spring_10am",
+   "title": "Faustini Crater controlled mosaic",
+   "name": "Faustini",
+   "extent_m": [
+    60889,
+    -25260,
+    112173,
+    45638
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2024-09-08",
+    "2024-09-09"
+   ],
+   "bytes_full": 2254857830,
+   "bytes_5m": 373293056
+  },
+  {
+   "kind": "c",
+   "folder": "faustini11",
+   "tail": "p871s0841_summer_05pm",
+   "title": "Faustini Crater controlled mosaic",
+   "name": "Faustini",
+   "extent_m": [
+    60892,
+    -25258,
+    112176,
+    43038
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2024-11-14",
+    "2024-11-15"
+   ],
+   "bytes_full": 1932735283,
+   "bytes_5m": 325058560
+  },
+  {
+   "kind": "c",
+   "folder": "idelsonl01",
+   "tail": "p841s1187_summer_10am",
+   "title": "Idel'son L Crater controlled mosaic",
+   "name": "Idel'son L",
+   "extent_m": [
+    135852,
+    -106933,
+    176028,
+    -64029
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-02-23",
+    "2023-02-23"
+   ],
+   "bytes_full": 675282944,
+   "bytes_5m": 112197632
+  },
+  {
+   "kind": "c",
+   "folder": "kocher01",
+   "tail": "p844s2265_fall_09am",
+   "title": "Kocher Crater controlled mosaic",
+   "name": "Kocher",
+   "extent_m": [
+    -139500,
+    -133184,
+    -107614,
+    -101426
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2026-03-11",
+    "2026-03-12"
+   ],
+   "bytes_full": 635437056,
+   "bytes_5m": 103809024
+  },
+  {
+   "kind": "c",
+   "folder": "kuhn01",
+   "tail": "p844s2085_fall_10am",
+   "title": "Kuhn Crater controlled mosaic",
+   "name": "Kuhn",
+   "extent_m": [
+    -89876,
+    -156844,
+    -71170,
+    -139160
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2026-03-13",
+    "2026-03-13"
+   ],
+   "bytes_full": 199229440,
+   "bytes_5m": 32505856
+  },
+  {
+   "kind": "c",
+   "folder": "shackleton01",
+   "tail": "p896s1350_summer_11am",
+   "title": "Shackleton Crater controlled mosaic",
+   "name": "Shackleton",
+   "extent_m": [
+    -3686,
+    -21227,
+    21226,
+    3685
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-02-22",
+    "2023-02-23"
+   ],
+   "bytes_full": 423624704,
+   "bytes_5m": 70254592
+  },
+  {
+   "kind": "c",
+   "folder": "shackleton02",
+   "tail": "p896s1350_fall_03pm",
+   "title": "Shackleton Crater controlled mosaic",
+   "name": "Shackleton",
+   "extent_m": [
+    -3686,
+    -21227,
+    21227,
+    3686
+   ],
+   "m_per_px": 1.1,
+   "pictures": [
+    "2025-04-05",
+    "2025-04-06"
+   ],
+   "bytes_full": 1288490189,
+   "bytes_5m": 61865984
+  },
+  {
+   "kind": "c",
+   "folder": "shoemaker01",
+   "tail": "p879s0464_summer_12pm",
+   "title": "Shoemaker Crater controlled mosaic",
+   "name": "Shoemaker",
+   "extent_m": [
+    21736,
+    18742,
+    69224,
+    67952
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-01-29",
+    "2023-02-04"
+   ],
+   "bytes_full": 2040109466,
+   "bytes_5m": 338690048
+  },
+  {
+   "kind": "c",
+   "folder": "wiechertj01",
+   "tail": "p851s1833_winter_11am",
+   "title": "Wiechert J Crater controlled mosaic",
+   "name": "Wiechert J",
+   "extent_m": [
+    -28455,
+    -163867,
+    11431,
+    -131461
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-08-14",
+    "2023-08-15"
+   ],
+   "bytes_full": 1004535808,
+   "bytes_5m": 164626432
+  },
+  {
+   "kind": "u",
+   "folder": "amundsen01",
+   "tail": "p833s0900_summer_12pm",
+   "title": "Amundsen uncontrolled mosaic",
+   "name": "Amundsen",
+   "extent_m": [
+    171110,
+    -37786,
+    235569,
+    38048
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-01-28",
+    "2023-01-29"
+   ],
+   "bytes_full": 2147483648,
+   "bytes_5m": 258998272
+  },
+  {
+   "kind": "u",
+   "folder": "amundsen02",
+   "tail": "p822s0879_summer_10am",
+   "title": "Amundsen uncontrolled mosaic",
+   "name": "Amundsen",
+   "extent_m": [
+    150091,
+    -22539,
+    322147,
+    39919
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-02-25",
+    "2023-02-26"
+   ],
+   "bytes_full": 3221225472,
+   "bytes_5m": 390070272
+  },
+  {
+   "kind": "u",
+   "folder": "amundsen03",
+   "tail": "p829s0914_fall_08am",
+   "title": "Amundsen uncontrolled mosaic",
+   "name": "Amundsen",
+   "extent_m": [
+    110752,
+    -49642,
+    317507,
+    39518
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-03-24",
+    "2023-03-25"
+   ],
+   "bytes_full": 7623566950,
+   "bytes_5m": 924844032
+  },
+  {
+   "kind": "u",
+   "folder": "amundsen04",
+   "tail": "p830s0894_fall_07am",
+   "title": "Amundsen uncontrolled mosaic",
+   "name": "Amundsen",
+   "extent_m": [
+    131719,
+    -36173,
+    295938,
+    40351
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-04-20",
+    "2023-04-21"
+   ],
+   "bytes_full": 4831838208,
+   "bytes_5m": 571473920
+  },
+  {
+   "kind": "u",
+   "folder": "amundsen05",
+   "tail": "p836s0805_spring_09am",
+   "title": "Amundsen uncontrolled mosaic",
+   "name": "Amundsen",
+   "extent_m": [
+    97506,
+    -59972,
+    284143,
+    124100
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-09-18",
+    "2023-09-20"
+   ],
+   "bytes_full": 10737418240,
+   "bytes_5m": 1610612736
+  },
+  {
+   "kind": "u",
+   "folder": "amundsen06",
+   "tail": "p851s0807_summer_04pm",
+   "title": "Amundsen uncontrolled mosaic",
+   "name": "Amundsen",
+   "extent_m": [
+    73914,
+    -45733,
+    221983,
+    94226
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-11-25",
+    "2023-11-27"
+   ],
+   "bytes_full": 12884901888,
+   "bytes_5m": 1503238554
+  },
+  {
+   "kind": "u",
+   "folder": "amundsen07",
+   "tail": "p842s0820_summer_01pm",
+   "title": "Amundsen uncontrolled mosaic",
+   "name": "Amundsen",
+   "extent_m": [
+    89041,
+    -26321,
+    256953,
+    74698
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-01-19",
+    "2024-01-20"
+   ],
+   "bytes_full": 5261334938,
+   "bytes_5m": 642777088
+  },
+  {
+   "kind": "u",
+   "folder": "amundsen08",
+   "tail": "p835s0895_fall_09am",
+   "title": "Amundsen uncontrolled mosaic",
+   "name": "Amundsen",
+   "extent_m": [
+    119964,
+    -84539,
+    272473,
+    88206
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-03-12",
+    "2024-03-15"
+   ],
+   "bytes_full": 11811160064,
+   "bytes_5m": 1503238554
+  },
+  {
+   "kind": "u",
+   "folder": "amundsen09",
+   "tail": "p840s0905_fall_07am",
+   "title": "Amundsen uncontrolled mosaic",
+   "name": "Amundsen",
+   "extent_m": [
+    93769,
+    -72150,
+    273331,
+    68762
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-04-09",
+    "2024-04-11"
+   ],
+   "bytes_full": 9663676416,
+   "bytes_5m": 1181116006
+  },
+  {
+   "kind": "u",
+   "folder": "amundsen10",
+   "tail": "p838s0821_winter_03pm",
+   "title": "Amundsen uncontrolled mosaic",
+   "name": "Amundsen",
+   "extent_m": [
+    102359,
+    -74351,
+    272775,
+    126302
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-06-17",
+    "2024-06-20"
+   ],
+   "bytes_full": 20401094656,
+   "bytes_5m": 3006477107
+  },
+  {
+   "kind": "u",
+   "folder": "amundsenc01",
+   "tail": "p806s0847_summer_12pm",
+   "title": "Amundsen C uncontrolled mosaic",
+   "name": "Amundsen C",
+   "extent_m": [
+    268755,
+    10785,
+    302199,
+    42191
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-01-29",
+    "2023-01-29"
+   ],
+   "bytes_full": 728760320,
+   "bytes_5m": 87031808
+  },
+  {
+   "kind": "u",
+   "folder": "amundsenc02",
+   "tail": "p822s0859_summer_10am",
+   "title": "Amundsen C uncontrolled mosaic",
+   "name": "Amundsen C",
+   "extent_m": [
+    150091,
+    787,
+    322147,
+    33186
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-02-25",
+    "2023-02-26"
+   ],
+   "bytes_full": 1932735283,
+   "bytes_5m": 236978176
+  },
+  {
+   "kind": "u",
+   "folder": "amundsenc03",
+   "tail": "p812s0838_fall_08am",
+   "title": "Amundsen C uncontrolled mosaic",
+   "name": "Amundsen C",
+   "extent_m": [
+    176892,
+    11145,
+    356733,
+    47022
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-03-25",
+    "2023-03-25"
+   ],
+   "bytes_full": 2254857830,
+   "bytes_5m": 277872640
+  },
+  {
+   "kind": "u",
+   "folder": "amundsenc04",
+   "tail": "p799s0851_fall_07am",
+   "title": "Amundsen C uncontrolled mosaic",
+   "name": "Amundsen C",
+   "extent_m": [
+    264504,
+    12160,
+    345773,
+    39960
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-04-21",
+    "2023-04-21"
+   ],
+   "bytes_full": 1825361101,
+   "bytes_5m": 185597952
+  },
+  {
+   "kind": "u",
+   "folder": "ashbrook01",
+   "tail": "p834s2475_summer_11am",
+   "title": "Ashbrook uncontrolled mosaic",
+   "name": "Ashbrook",
+   "extent_m": [
+    -278086,
+    -120602,
+    -91553,
+    -32216
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-02-12",
+    "2023-02-13"
+   ],
+   "bytes_full": 2040109466,
+   "bytes_5m": 303038464
+  },
+  {
+   "kind": "u",
+   "folder": "ashbrook02",
+   "tail": "p805s2463_fall_07am",
+   "title": "Ashbrook uncontrolled mosaic",
+   "name": "Ashbrook",
+   "extent_m": [
+    -383372,
+    -174903,
+    -144524,
+    -56476
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-04-08",
+    "2023-04-09"
+   ],
+   "bytes_full": 9234179686,
+   "bytes_5m": 1395864371
+  },
+  {
+   "kind": "u",
+   "folder": "ashbrook03",
+   "tail": "p835s2453_winter_10am",
+   "title": "Ashbrook uncontrolled mosaic",
+   "name": "Ashbrook",
+   "extent_m": [
+    -262191,
+    -156944,
+    -97359,
+    -8061
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-09-06",
+    "2023-09-07"
+   ],
+   "bytes_full": 9771050598,
+   "bytes_5m": 1181116006
+  },
+  {
+   "kind": "u",
+   "folder": "ashbrook04",
+   "tail": "p838s2411_fall_08am",
+   "title": "Ashbrook uncontrolled mosaic",
+   "name": "Ashbrook",
+   "extent_m": [
+    -267645,
+    -160041,
+    -62499,
+    -22582
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-03-28",
+    "2024-03-30"
+   ],
+   "bytes_full": 11811160064,
+   "bytes_5m": 1825361101
+  },
+  {
+   "kind": "u",
+   "folder": "braude01",
+   "tail": "p811s1583_summer_11am",
+   "title": "Braude uncontrolled mosaic",
+   "name": "Braude",
+   "extent_m": [
+    86615,
+    -271266,
+    112598,
+    -230228
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-02-20",
+    "2023-02-20"
+   ],
+   "bytes_full": 260046848,
+   "bytes_5m": 32505856
+  },
+  {
+   "kind": "u",
+   "folder": "braude02",
+   "tail": "p811s1576_fall_09am",
+   "title": "Braude uncontrolled mosaic",
+   "name": "Braude",
+   "extent_m": [
+    49103,
+    -346890,
+    156499,
+    -152051
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-03-20",
+    "2023-03-20"
+   ],
+   "bytes_full": 2362232013,
+   "bytes_5m": 286261248
+  },
+  {
+   "kind": "u",
+   "folder": "braude03",
+   "tail": "p841s1555_fall_04pm",
+   "title": "Braude uncontrolled mosaic",
+   "name": "Braude",
+   "extent_m": [
+    38923,
+    -241735,
+    109225,
+    -83362
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-05-27",
+    "2023-05-27"
+   ],
+   "bytes_full": 1825361101,
+   "bytes_5m": 272629760
+  },
+  {
+   "kind": "u",
+   "folder": "braude04",
+   "tail": "p828s1573_winter_11am",
+   "title": "Braude uncontrolled mosaic",
+   "name": "Braude",
+   "extent_m": [
+    48161,
+    -282633,
+    121030,
+    -122031
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-08-16",
+    "2023-08-17"
+   ],
+   "bytes_full": 2254857830,
+   "bytes_5m": 348127232
+  },
+  {
+   "kind": "u",
+   "folder": "braude05",
+   "tail": "p836s1584_fall_10am",
+   "title": "Braude uncontrolled mosaic",
+   "name": "Braude",
+   "extent_m": [
+    35960,
+    -249965,
+    108480,
+    -113973
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2024-03-09",
+    "2024-03-09"
+   ],
+   "bytes_full": 2254857830,
+   "bytes_5m": 244318208
+  },
+  {
+   "kind": "u",
+   "folder": "braude06",
+   "tail": "p841s1562_winter_03pm",
+   "title": "Braude uncontrolled mosaic",
+   "name": "Braude",
+   "extent_m": [
+    39281,
+    -244950,
+    105612,
+    -84212
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-06-12",
+    "2024-06-12"
+   ],
+   "bytes_full": 1181116006,
+   "bytes_5m": 177209344
+  },
+  {
+   "kind": "u",
+   "folder": "burbidge01",
+   "tail": "p870s0464_fall_07am",
+   "title": "Burbidge uncontrolled mosaic",
+   "name": "Burbidge",
+   "extent_m": [
+    3960,
+    13722,
+    129560,
+    113515
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2024-04-12",
+    "2024-04-13"
+   ],
+   "bytes_full": 4080218931,
+   "bytes_5m": 427819008
+  },
+  {
+   "kind": "u",
+   "folder": "cabeus01",
+   "tail": "p848s3087_summer_01pm",
+   "title": "Cabeus uncontrolled mosaic",
+   "name": "Cabeus",
+   "extent_m": [
+    -187844,
+    38710,
+    -59956,
+    159998
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-01-11",
+    "2023-01-14"
+   ],
+   "bytes_full": 5046586573,
+   "bytes_5m": 836763648
+  },
+  {
+   "kind": "u",
+   "folder": "cabeus02",
+   "tail": "p849s3092_summer_11am",
+   "title": "Cabeus uncontrolled mosaic",
+   "name": "Cabeus",
+   "extent_m": [
+    -187078,
+    18559,
+    -52077,
+    176748
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-02-08",
+    "2023-02-10"
+   ],
+   "bytes_full": 5153960755,
+   "bytes_5m": 769654784
+  },
+  {
+   "kind": "u",
+   "folder": "cabeus03",
+   "tail": "p857s3193_summer_10am",
+   "title": "Cabeus uncontrolled mosaic",
+   "name": "Cabeus",
+   "extent_m": [
+    -170230,
+    17896,
+    -735,
+    180918
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-03-07",
+    "2023-03-08"
+   ],
+   "bytes_full": 7086696038,
+   "bytes_5m": 1073741824
+  },
+  {
+   "kind": "u",
+   "folder": "cabeus04",
+   "tail": "p840s3369_fall_07am",
+   "title": "Cabeus uncontrolled mosaic",
+   "name": "Cabeus",
+   "extent_m": [
+    -102193,
+    110897,
+    -40784,
+    225019
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-04-30",
+    "2023-04-30"
+   ],
+   "bytes_full": 1610612736,
+   "bytes_5m": 234881024
+  },
+  {
+   "kind": "u",
+   "folder": "cabeus05",
+   "tail": "p872s3162_winter_02pm",
+   "title": "Cabeus uncontrolled mosaic",
+   "name": "Cabeus",
+   "extent_m": [
+    -131362,
+    -5178,
+    14300,
+    127061
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-07-07",
+    "2023-07-10"
+   ],
+   "bytes_full": 7408818586,
+   "bytes_5m": 871366656
+  },
+  {
+   "kind": "u",
+   "folder": "cabeus06",
+   "tail": "p859s3109_winter_12pm",
+   "title": "Cabeus uncontrolled mosaic",
+   "name": "Cabeus",
+   "extent_m": [
+    -169189,
+    9892,
+    -17605,
+    151647
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-08-03",
+    "2023-08-07"
+   ],
+   "bytes_full": 12884901888,
+   "bytes_5m": 1503238554
+  },
+  {
+   "kind": "u",
+   "folder": "cabeus07",
+   "tail": "p837s3221_spring_09am",
+   "title": "Cabeus uncontrolled mosaic",
+   "name": "Cabeus",
+   "extent_m": [
+    -211869,
+    49655,
+    -24711,
+    254002
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-09-26",
+    "2023-09-30"
+   ],
+   "bytes_full": 19327352832,
+   "bytes_5m": 2362232013
+  },
+  {
+   "kind": "u",
+   "folder": "cabeus08",
+   "tail": "p844s3058_spring_06pm",
+   "title": "Cabeus uncontrolled mosaic",
+   "name": "Cabeus",
+   "extent_m": [
+    -233962,
+    23009,
+    -40943,
+    175387
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-11-09",
+    "2023-11-10"
+   ],
+   "bytes_full": 8697308774,
+   "bytes_5m": 1288490189
+  },
+  {
+   "kind": "u",
+   "folder": "cabeus09",
+   "tail": "p846s3224_summer_04pm",
+   "title": "Cabeus uncontrolled mosaic",
+   "name": "Cabeus",
+   "extent_m": [
+    -199483,
+    15192,
+    -2432,
+    246597
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-12-04",
+    "2023-12-07"
+   ],
+   "bytes_full": 12884901888,
+   "bytes_5m": 1932735283
+  },
+  {
+   "kind": "u",
+   "folder": "cabeus10",
+   "tail": "p846s3210_summer_01pm",
+   "title": "Cabeus uncontrolled mosaic",
+   "name": "Cabeus",
+   "extent_m": [
+    -177196,
+    39334,
+    -28943,
+    215006
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-01-29",
+    "2024-01-30"
+   ],
+   "bytes_full": 4617089843,
+   "bytes_5m": 698351616
+  },
+  {
+   "kind": "u",
+   "folder": "cabeus11",
+   "tail": "p842s3155_fall_09am",
+   "title": "Cabeus uncontrolled mosaic",
+   "name": "Cabeus",
+   "extent_m": [
+    -199185,
+    25500,
+    -48536,
+    226176
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-03-23",
+    "2024-03-25"
+   ],
+   "bytes_full": 12884901888,
+   "bytes_5m": 1825361101
+  },
+  {
+   "kind": "u",
+   "folder": "cabeus12",
+   "tail": "p838s3109_winter_04pm",
+   "title": "Cabeus uncontrolled mosaic",
+   "name": "Cabeus",
+   "extent_m": [
+    -226464,
+    28597,
+    -56258,
+    216070
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-05-30",
+    "2024-06-03"
+   ],
+   "bytes_full": 19327352832,
+   "bytes_5m": 2254857830
+  },
+  {
+   "kind": "u",
+   "folder": "cabeusa01",
+   "tail": "p798s3174_fall_08am",
+   "title": "Cabeus A uncontrolled mosaic",
+   "name": "Cabeus A",
+   "extent_m": [
+    -298585,
+    157396,
+    -122276,
+    300483
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-04-04",
+    "2023-04-04"
+   ],
+   "bytes_full": 3758096384,
+   "bytes_5m": 569376768
+  },
+  {
+   "kind": "u",
+   "folder": "cabeusa02",
+   "tail": "p832s3185_fall_05pm",
+   "title": "Cabeus A uncontrolled mosaic",
+   "name": "Cabeus A",
+   "extent_m": [
+    -199082,
+    90981,
+    -76138,
+    219741
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-05-14",
+    "2023-05-15"
+   ],
+   "bytes_full": 8482560410,
+   "bytes_5m": 893386752
+  },
+  {
+   "kind": "u",
+   "folder": "cabeusa03",
+   "tail": "p838s3173_winter_03pm",
+   "title": "Cabeus A uncontrolled mosaic",
+   "name": "Cabeus A",
+   "extent_m": [
+    -183144,
+    75891,
+    -73540,
+    202235
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-06-11",
+    "2023-06-11"
+   ],
+   "bytes_full": 4724464026,
+   "bytes_5m": 562036736
+  },
+  {
+   "kind": "u",
+   "folder": "cabeusa04",
+   "tail": "p829s3185_winter_10am",
+   "title": "Cabeus A uncontrolled mosaic",
+   "name": "Cabeus A",
+   "extent_m": [
+    -201139,
+    90344,
+    -83403,
+    231637
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-08-31",
+    "2023-09-01"
+   ],
+   "bytes_full": 6012954214,
+   "bytes_5m": 637534208
+  },
+  {
+   "kind": "u",
+   "folder": "cabeusa05",
+   "tail": "p836s3171_spring_08am",
+   "title": "Cabeus A uncontrolled mosaic",
+   "name": "Cabeus A",
+   "extent_m": [
+    -186878,
+    75021,
+    -77272,
+    209664
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-09-28",
+    "2023-09-28"
+   ],
+   "bytes_full": 4831838208,
+   "bytes_5m": 568328192
+  },
+  {
+   "kind": "u",
+   "folder": "cabeusa06",
+   "tail": "p834s3184_spring_06am",
+   "title": "Cabeus A uncontrolled mosaic",
+   "name": "Cabeus A",
+   "extent_m": [
+    -189000,
+    80922,
+    -76339,
+    217930
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-10-25",
+    "2023-10-26"
+   ],
+   "bytes_full": 9234179686,
+   "bytes_5m": 958398464
+  },
+  {
+   "kind": "u",
+   "folder": "cabeusa07",
+   "tail": "p836s3215_fall_07am",
+   "title": "Cabeus A uncontrolled mosaic",
+   "name": "Cabeus A",
+   "extent_m": [
+    -181437,
+    75846,
+    -59377,
+    226938
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-04-20",
+    "2024-04-20"
+   ],
+   "bytes_full": 4187593114,
+   "bytes_5m": 618659840
+  },
+  {
+   "kind": "u",
+   "folder": "cabeusa08",
+   "tail": "p837s3185_winter_04pm",
+   "title": "Cabeus A uncontrolled mosaic",
+   "name": "Cabeus A",
+   "extent_m": [
+    -179618,
+    81256,
+    -75358,
+    207382
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2024-05-31",
+    "2024-05-31"
+   ],
+   "bytes_full": 4187593114,
+   "bytes_5m": 436207616
+  },
+  {
+   "kind": "u",
+   "folder": "cabeusb01",
+   "tail": "p836s3056_winter_04pm",
+   "title": "Cabeus B uncontrolled mosaic",
+   "name": "Cabeus B",
+   "extent_m": [
+    -232241,
+    49667,
+    -83828,
+    176351
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-06-11",
+    "2023-06-13"
+   ],
+   "bytes_full": 9019431322,
+   "bytes_5m": 1181116006
+  },
+  {
+   "kind": "u",
+   "folder": "cabeusb02",
+   "tail": "p833s3064_winter_10am",
+   "title": "Cabeus B uncontrolled mosaic",
+   "name": "Cabeus B",
+   "extent_m": [
+    -237300,
+    50958,
+    -91108,
+    191403
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-09-01",
+    "2023-09-03"
+   ],
+   "bytes_full": 8375186227,
+   "bytes_5m": 1003487232
+  },
+  {
+   "kind": "u",
+   "folder": "cabeusb03",
+   "tail": "p837s3086_spring_08am",
+   "title": "Cabeus B uncontrolled mosaic",
+   "name": "Cabeus B",
+   "extent_m": [
+    -211869,
+    61418,
+    -87315,
+    177461
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-09-29",
+    "2023-09-29"
+   ],
+   "bytes_full": 4509715661,
+   "bytes_5m": 538968064
+  },
+  {
+   "kind": "u",
+   "folder": "casatusd01",
+   "tail": "p781s3149_fall_06pm",
+   "title": "Casatus D uncontrolled mosaic",
+   "name": "Casatus D",
+   "extent_m": [
+    -325385,
+    189735,
+    -185540,
+    319821
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-05-04",
+    "2024-05-04"
+   ],
+   "bytes_full": 3758096384,
+   "bytes_5m": 447741952
+  },
+  {
+   "kind": "u",
+   "folder": "deforestn01",
+   "tail": "p795s1947_fall_08am",
+   "title": "De Forest N uncontrolled mosaic",
+   "name": "De Forest N",
+   "extent_m": [
+    -96242,
+    -368370,
+    -64926,
+    -247405
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-04-13",
+    "2023-04-13"
+   ],
+   "bytes_full": 792723456,
+   "bytes_5m": 108003328
+  },
+  {
+   "kind": "u",
+   "folder": "deforestp01",
+   "tail": "p791s1839_fall_09am",
+   "title": "De Forest P uncontrolled mosaic",
+   "name": "De Forest P",
+   "extent_m": [
+    -36619,
+    -371864,
+    -8266,
+    -292196
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-03-18",
+    "2023-03-18"
+   ],
+   "bytes_full": 509607936,
+   "bytes_5m": 71303168
+  },
+  {
+   "kind": "u",
+   "folder": "degerlache01",
+   "tail": "p887s2655_summer_12pm",
+   "title": "de Gerlache uncontrolled mosaic",
+   "name": "de Gerlache",
+   "extent_m": [
+    -88204,
+    -28508,
+    9572,
+    22382
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-01-13",
+    "2023-01-15"
+   ],
+   "bytes_full": 1503238554,
+   "bytes_5m": 254803968
+  },
+  {
+   "kind": "u",
+   "folder": "degerlache02",
+   "tail": "p871s2871_summer_11am",
+   "title": "de Gerlache uncontrolled mosaic",
+   "name": "de Gerlache",
+   "extent_m": [
+    -171044,
+    -26019,
+    2462,
+    77927
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-02-10",
+    "2023-02-11"
+   ],
+   "bytes_full": 3435973837,
+   "bytes_5m": 520093696
+  },
+  {
+   "kind": "u",
+   "folder": "degerlache03",
+   "tail": "p884s0447_summer_09am",
+   "title": "de Gerlache uncontrolled mosaic",
+   "name": "de Gerlache",
+   "extent_m": [
+    -37691,
+    -19696,
+    104037,
+    86841
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-02-27",
+    "2023-03-01"
+   ],
+   "bytes_full": 3435973837,
+   "bytes_5m": 402653184
+  },
+  {
+   "kind": "u",
+   "folder": "degerlache04",
+   "tail": "p879s2812_summer_09am",
+   "title": "de Gerlache uncontrolled mosaic",
+   "name": "de Gerlache",
+   "extent_m": [
+    -192047,
+    -45958,
+    66762,
+    70693
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-03-09",
+    "2023-03-10"
+   ],
+   "bytes_full": 5798205850,
+   "bytes_5m": 773849088
+  },
+  {
+   "kind": "u",
+   "folder": "degerlache05",
+   "tail": "p896s2273_fall_06am",
+   "title": "de Gerlache uncontrolled mosaic",
+   "name": "de Gerlache",
+   "extent_m": [
+    -61693,
+    -78886,
+    42148,
+    60848
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-05-08",
+    "2023-05-09"
+   ],
+   "bytes_full": 1503238554,
+   "bytes_5m": 225443840
+  },
+  {
+   "kind": "u",
+   "folder": "degerlache06",
+   "tail": "p878s2638_winter_12pm",
+   "title": "de Gerlache uncontrolled mosaic",
+   "name": "de Gerlache",
+   "extent_m": [
+    -138297,
+    -55009,
+    4408,
+    40453
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-08-08",
+    "2023-08-10"
+   ],
+   "bytes_full": 7194070221,
+   "bytes_5m": 862978048
+  },
+  {
+   "kind": "u",
+   "folder": "degerlache07",
+   "tail": "p878s2615_spring_08am",
+   "title": "de Gerlache uncontrolled mosaic",
+   "name": "de Gerlache",
+   "extent_m": [
+    -141455,
+    -73307,
+    10594,
+    53805
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-10-01",
+    "2023-10-04"
+   ],
+   "bytes_full": 10737418240,
+   "bytes_5m": 1288490189
+  },
+  {
+   "kind": "u",
+   "folder": "degerlache08",
+   "tail": "p883s2874_spring_06pm",
+   "title": "de Gerlache uncontrolled mosaic",
+   "name": "de Gerlache",
+   "extent_m": [
+    -129420,
+    -29602,
+    31291,
+    60334
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-11-10",
+    "2023-11-12"
+   ],
+   "bytes_full": 6979321856,
+   "bytes_5m": 1073741824
+  },
+  {
+   "kind": "u",
+   "folder": "degerlache09",
+   "tail": "p894s2889_summer_04pm",
+   "title": "de Gerlache uncontrolled mosaic",
+   "name": "de Gerlache",
+   "extent_m": [
+    -115474,
+    -38876,
+    79664,
+    51145
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-12-07",
+    "2023-12-09"
+   ],
+   "bytes_full": 5261334938,
+   "bytes_5m": 703594496
+  },
+  {
+   "kind": "u",
+   "folder": "degerlache10",
+   "tail": "p862s2725_summer_04pm",
+   "title": "de Gerlache uncontrolled mosaic",
+   "name": "de Gerlache",
+   "extent_m": [
+    -200803,
+    -61991,
+    -32498,
+    72318
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-12-08",
+    "2023-12-10"
+   ],
+   "bytes_full": 8912057139,
+   "bytes_5m": 1395864371
+  },
+  {
+   "kind": "u",
+   "folder": "degerlache11",
+   "tail": "p885s2738_summer_11am",
+   "title": "de Gerlache uncontrolled mosaic",
+   "name": "de Gerlache",
+   "extent_m": [
+    -123286,
+    -35883,
+    30908,
+    42007
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-01-31",
+    "2024-02-01"
+   ],
+   "bytes_full": 2684354560,
+   "bytes_5m": 365953024
+  },
+  {
+   "kind": "u",
+   "folder": "degerlache12",
+   "tail": "p884s2422_winter_03pm",
+   "title": "de Gerlache uncontrolled mosaic",
+   "name": "de Gerlache",
+   "extent_m": [
+    -116028,
+    -84754,
+    28888,
+    38723
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-06-03",
+    "2024-06-07"
+   ],
+   "bytes_full": 12884901888,
+   "bytes_5m": 1503238554
+  },
+  {
+   "kind": "u",
+   "folder": "demonax02",
+   "tail": "p770s0587_fall_06am",
+   "title": "Demonax uncontrolled mosaic",
+   "name": "Demonax",
+   "extent_m": [
+    267301,
+    112080,
+    410482,
+    299362
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-04-23",
+    "2023-04-24"
+   ],
+   "bytes_full": 3758096384,
+   "bytes_5m": 394264576
+  },
+  {
+   "kind": "u",
+   "folder": "demonaxa01",
+   "tail": "p799s0662_fall_08am",
+   "title": "Demonax A uncontrolled mosaic",
+   "name": "Demonax A",
+   "extent_m": [
+    194218,
+    94573,
+    369463,
+    154222
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-03-26",
+    "2023-03-27"
+   ],
+   "bytes_full": 2254857830,
+   "bytes_5m": 267386880
+  },
+  {
+   "kind": "u",
+   "folder": "demonaxb01",
+   "tail": "p813s0716_summer_12pm",
+   "title": "Demonax B uncontrolled mosaic",
+   "name": "Demonax B",
+   "extent_m": [
+    242616,
+    77003,
+    260338,
+    90032
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-01-30",
+    "2023-01-30"
+   ],
+   "bytes_full": 154140672,
+   "bytes_5m": 17825792
+  },
+  {
+   "kind": "u",
+   "folder": "demonaxb02",
+   "tail": "p821s0711_fall_08am",
+   "title": "Demonax B uncontrolled mosaic",
+   "name": "Demonax B",
+   "extent_m": [
+    147443,
+    45762,
+    308071,
+    109764
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-03-26",
+    "2023-03-26"
+   ],
+   "bytes_full": 2147483648,
+   "bytes_5m": 261095424
+  },
+  {
+   "kind": "u",
+   "folder": "demonaxb03",
+   "tail": "p834s0708_winter_11am",
+   "title": "Demonax B uncontrolled mosaic",
+   "name": "Demonax B",
+   "extent_m": [
+    113979,
+    23457,
+    262436,
+    107878
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-08-23",
+    "2023-08-24"
+   ],
+   "bytes_full": 2899102925,
+   "bytes_5m": 432013312
+  },
+  {
+   "kind": "u",
+   "folder": "demonaxb04",
+   "tail": "p835s0713_spring_07am",
+   "title": "Demonax B uncontrolled mosaic",
+   "name": "Demonax B",
+   "extent_m": [
+    109964,
+    22554,
+    263151,
+    103397
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-10-17",
+    "2023-10-17"
+   ],
+   "bytes_full": 4187593114,
+   "bytes_5m": 564133888
+  },
+  {
+   "kind": "u",
+   "folder": "demonaxb05",
+   "tail": "p833s0687_fall_09am",
+   "title": "Demonax B uncontrolled mosaic",
+   "name": "Demonax B",
+   "extent_m": [
+    117188,
+    41504,
+    258952,
+    105363
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-03-15",
+    "2024-03-15"
+   ],
+   "bytes_full": 4080218931,
+   "bytes_5m": 485490688
+  },
+  {
+   "kind": "u",
+   "folder": "demonaxb06",
+   "tail": "p831s0697_fall_07am",
+   "title": "Demonax B uncontrolled mosaic",
+   "name": "Demonax B",
+   "extent_m": [
+    127092,
+    46271,
+    267522,
+    99396
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-04-11",
+    "2024-04-11"
+   ],
+   "bytes_full": 2576980378,
+   "bytes_5m": 300941312
+  },
+  {
+   "kind": "u",
+   "folder": "demonaxb07",
+   "tail": "p830s0720_winter_05pm",
+   "title": "Demonax B uncontrolled mosaic",
+   "name": "Demonax B",
+   "extent_m": [
+    124380,
+    22110,
+    279442,
+    109354
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-05-23",
+    "2024-05-23"
+   ],
+   "bytes_full": 3221225472,
+   "bytes_5m": 472907776
+  },
+  {
+   "kind": "u",
+   "folder": "demonaxb08",
+   "tail": "p836s0721_winter_03pm",
+   "title": "Demonax B uncontrolled mosaic",
+   "name": "Demonax B",
+   "extent_m": [
+    105950,
+    14658,
+    265056,
+    104886
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-06-19",
+    "2024-06-19"
+   ],
+   "bytes_full": 4294967296,
+   "bytes_5m": 636485632
+  },
+  {
+   "kind": "u",
+   "folder": "demonaxc01",
+   "tail": "p815s0554_fall_08am",
+   "title": "Demonax C uncontrolled mosaic",
+   "name": "Demonax C",
+   "extent_m": [
+    150632,
+    107546,
+    272912,
+    184430
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-03-27",
+    "2023-03-27"
+   ],
+   "bytes_full": 1610612736,
+   "bytes_5m": 174063616
+  },
+  {
+   "kind": "u",
+   "folder": "drygalski01",
+   "tail": "p815s2839_summer_01pm",
+   "title": "Drygalski uncontrolled mosaic",
+   "name": "Drygalski",
+   "extent_m": [
+    -282446,
+    49016,
+    -220924,
+    75486
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-01-14",
+    "2023-01-14"
+   ],
+   "bytes_full": 149946368,
+   "bytes_5m": 25165824
+  },
+  {
+   "kind": "u",
+   "folder": "drygalski02",
+   "tail": "p831s2744_summer_11am",
+   "title": "Drygalski uncontrolled mosaic",
+   "name": "Drygalski",
+   "extent_m": [
+    -298849,
+    -31857,
+    -121262,
+    63903
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-02-11",
+    "2023-02-12"
+   ],
+   "bytes_full": 2469606195,
+   "bytes_5m": 377487360
+  },
+  {
+   "kind": "u",
+   "folder": "drygalski03",
+   "tail": "p836s2750_summer_09am",
+   "title": "Drygalski uncontrolled mosaic",
+   "name": "Drygalski",
+   "extent_m": [
+    -272082,
+    -15018,
+    -114874,
+    49003
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-03-10",
+    "2023-03-11"
+   ],
+   "bytes_full": 1825361101,
+   "bytes_5m": 270532608
+  },
+  {
+   "kind": "u",
+   "folder": "drygalski04",
+   "tail": "p846s2748_fall_05pm",
+   "title": "Drygalski uncontrolled mosaic",
+   "name": "Drygalski",
+   "extent_m": [
+    -237738,
+    -38808,
+    -86064,
+    65902
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-05-18",
+    "2023-05-19"
+   ],
+   "bytes_full": 13958643712,
+   "bytes_5m": 1717986918
+  },
+  {
+   "kind": "u",
+   "folder": "drygalski05",
+   "tail": "p840s2787_winter_04pm",
+   "title": "Drygalski uncontrolled mosaic",
+   "name": "Drygalski",
+   "extent_m": [
+    -262575,
+    -27870,
+    -99629,
+    83450
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-06-14",
+    "2023-06-15"
+   ],
+   "bytes_full": 10737418240,
+   "bytes_5m": 1288490189
+  },
+  {
+   "kind": "u",
+   "folder": "drygalski06",
+   "tail": "p838s2769_winter_10am",
+   "title": "Drygalski uncontrolled mosaic",
+   "name": "Drygalski",
+   "extent_m": [
+    -264879,
+    -34518,
+    -111731,
+    80169
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-09-04",
+    "2023-09-05"
+   ],
+   "bytes_full": 9341553869,
+   "bytes_5m": 1181116006
+  },
+  {
+   "kind": "u",
+   "folder": "drygalski07",
+   "tail": "p832s2711_spring_07am",
+   "title": "Drygalski uncontrolled mosaic",
+   "name": "Drygalski",
+   "extent_m": [
+    -290163,
+    -61219,
+    -121179,
+    69414
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-10-28",
+    "2023-10-30"
+   ],
+   "bytes_full": 16106127360,
+   "bytes_5m": 1825361101
+  },
+  {
+   "kind": "u",
+   "folder": "drygalski08",
+   "tail": "p840s2754_spring_05pm",
+   "title": "Drygalski uncontrolled mosaic",
+   "name": "Drygalski",
+   "extent_m": [
+    -271711,
+    -39864,
+    -92420,
+    74303
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-11-11",
+    "2023-11-12"
+   ],
+   "bytes_full": 8160437862,
+   "bytes_5m": 1181116006
+  },
+  {
+   "kind": "u",
+   "folder": "drygalskip01",
+   "tail": "p825s2594_summer_11am",
+   "title": "Drygalski P uncontrolled mosaic",
+   "name": "Drygalski P",
+   "extent_m": [
+    -303835,
+    -55157,
+    -144746,
+    -28777
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-02-12",
+    "2023-02-12"
+   ],
+   "bytes_full": 588251136,
+   "bytes_5m": 90177536
+  },
+  {
+   "kind": "u",
+   "folder": "drygalskip02",
+   "tail": "p785s2618_fall_07am",
+   "title": "Drygalski P uncontrolled mosaic",
+   "name": "Drygalski P",
+   "extent_m": [
+    -436082,
+    -67613,
+    -256074,
+    -31937
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-04-08",
+    "2023-04-08"
+   ],
+   "bytes_full": 1073741824,
+   "bytes_5m": 163577856
+  },
+  {
+   "kind": "u",
+   "folder": "drygalskip03",
+   "tail": "p788s2622_fall_06am",
+   "title": "Drygalski P uncontrolled mosaic",
+   "name": "Drygalski P",
+   "extent_m": [
+    -414279,
+    -56408,
+    -263774,
+    -36499
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-05-05",
+    "2023-05-05"
+   ],
+   "bytes_full": 1288490189,
+   "bytes_5m": 177209344
+  },
+  {
+   "kind": "u",
+   "folder": "drygalskip04",
+   "tail": "p830s2599_spring_07am",
+   "title": "Drygalski P uncontrolled mosaic",
+   "name": "Drygalski P",
+   "extent_m": [
+    -290163,
+    -61219,
+    -125565,
+    -12626
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-10-30",
+    "2023-10-30"
+   ],
+   "bytes_full": 3650722202,
+   "bytes_5m": 437256192
+  },
+  {
+   "kind": "u",
+   "folder": "drygalskip05",
+   "tail": "p835s2578_fall_06am",
+   "title": "Drygalski P uncontrolled mosaic",
+   "name": "Drygalski P",
+   "extent_m": [
+    -273452,
+    -59339,
+    -114604,
+    -24763
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-04-24",
+    "2024-04-24"
+   ],
+   "bytes_full": 2791728742,
+   "bytes_5m": 413138944
+  },
+  {
+   "kind": "u",
+   "folder": "drygalskiv01",
+   "tail": "p780s2666_fall_08am",
+   "title": "Drygalski V uncontrolled mosaic",
+   "name": "Drygalski V",
+   "extent_m": [
+    -450878,
+    -36714,
+    -275977,
+    -6198
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-04-07",
+    "2023-04-08"
+   ],
+   "bytes_full": 1932735283,
+   "bytes_5m": 285212672
+  },
+  {
+   "kind": "u",
+   "folder": "faustini01",
+   "tail": "p881s0868_summer_12pm",
+   "title": "Faustini uncontrolled mosaic",
+   "name": "Faustini",
+   "extent_m": [
+    -16611,
+    -22391,
+    129101,
+    28701
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-01-28",
+    "2023-01-29"
+   ],
+   "bytes_full": 2576980378,
+   "bytes_5m": 315621376
+  },
+  {
+   "kind": "u",
+   "folder": "faustini02",
+   "tail": "p888s0833_summer_04pm",
+   "title": "Faustini uncontrolled mosaic",
+   "name": "Faustini",
+   "extent_m": [
+    -36819,
+    -21699,
+    107540,
+    30032
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-11-25",
+    "2023-11-26"
+   ],
+   "bytes_full": 3865470566,
+   "bytes_5m": 463470592
+  },
+  {
+   "kind": "u",
+   "folder": "faustini03",
+   "tail": "p880s0846_summer_01pm",
+   "title": "Faustini uncontrolled mosaic",
+   "name": "Faustini",
+   "extent_m": [
+    -21639,
+    -29114,
+    144566,
+    40797
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-01-18",
+    "2024-01-20"
+   ],
+   "bytes_full": 4402341478,
+   "bytes_5m": 535822336
+  },
+  {
+   "kind": "u",
+   "folder": "ganswindt02",
+   "tail": "p792s1128_summer_11am",
+   "title": "Ganswindt uncontrolled mosaic",
+   "name": "Ganswindt",
+   "extent_m": [
+    240428,
+    -154440,
+    366833,
+    -100579
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-02-24",
+    "2023-02-24"
+   ],
+   "bytes_full": 789577728,
+   "bytes_5m": 106954752
+  },
+  {
+   "kind": "u",
+   "folder": "haworth01",
+   "tail": "p871s3514_summer_02pm",
+   "title": "Haworth uncontrolled mosaic",
+   "name": "Haworth",
+   "extent_m": [
+    -58098,
+    -22230,
+    31526,
+    198090
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-01-08",
+    "2023-01-11"
+   ],
+   "bytes_full": 4939212390,
+   "bytes_5m": 812646400
+  },
+  {
+   "kind": "u",
+   "folder": "haworth02",
+   "tail": "p867s3420_summer_10am",
+   "title": "Haworth uncontrolled mosaic",
+   "name": "Haworth",
+   "extent_m": [
+    -81727,
+    -18534,
+    19944,
+    208546
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-03-04",
+    "2023-03-06"
+   ],
+   "bytes_full": 5690831667,
+   "bytes_5m": 848297984
+  },
+  {
+   "kind": "u",
+   "folder": "haworth03",
+   "tail": "p885s3514_summer_05pm",
+   "title": "Haworth uncontrolled mosaic",
+   "name": "Haworth",
+   "extent_m": [
+    -67959,
+    -37136,
+    54254,
+    127539
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-12-03",
+    "2023-12-06"
+   ],
+   "bytes_full": 7623566950,
+   "bytes_5m": 1073741824
+  },
+  {
+   "kind": "u",
+   "folder": "haworth04",
+   "tail": "p882s3420_summer_01pm",
+   "title": "Haworth uncontrolled mosaic",
+   "name": "Haworth",
+   "extent_m": [
+    -72194,
+    -27356,
+    38403,
+    131556
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-01-27",
+    "2024-01-29"
+   ],
+   "bytes_full": 5368709120,
+   "bytes_5m": 802160640
+  },
+  {
+   "kind": "u",
+   "folder": "hedervari01",
+   "tail": "p810s0892_summer_12pm",
+   "title": "Hedervari uncontrolled mosaic",
+   "name": "Hedervari",
+   "extent_m": [
+    261849,
+    -4496,
+    287710,
+    11971
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-01-29",
+    "2023-01-29"
+   ],
+   "bytes_full": 327155712,
+   "bytes_5m": 39845888
+  },
+  {
+   "kind": "u",
+   "folder": "hedervari02",
+   "tail": "p825s0905_fall_08am",
+   "title": "Hedervari uncontrolled mosaic",
+   "name": "Hedervari",
+   "extent_m": [
+    153371,
+    -21043,
+    302117,
+    17177
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-03-24",
+    "2023-03-25"
+   ],
+   "bytes_full": 2791728742,
+   "bytes_5m": 344981504
+  },
+  {
+   "kind": "u",
+   "folder": "hedervari03",
+   "tail": "p825s0884_fall_07am",
+   "title": "Hedervari uncontrolled mosaic",
+   "name": "Hedervari",
+   "extent_m": [
+    156701,
+    -4010,
+    296160,
+    16628
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-04-21",
+    "2023-04-21"
+   ],
+   "bytes_full": 1181116006,
+   "bytes_5m": 136314880
+  },
+  {
+   "kind": "u",
+   "folder": "hedervari04",
+   "tail": "p833s0845_winter_11am",
+   "title": "Hedervari uncontrolled mosaic",
+   "name": "Hedervari",
+   "extent_m": [
+    111300,
+    -21489,
+    295743,
+    60714
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-08-22",
+    "2023-08-23"
+   ],
+   "bytes_full": 6012954214,
+   "bytes_5m": 908066816
+  },
+  {
+   "kind": "u",
+   "folder": "hedervari05",
+   "tail": "p836s0847_spring_09am",
+   "title": "Hedervari uncontrolled mosaic",
+   "name": "Hedervari",
+   "extent_m": [
+    102108,
+    -19722,
+    284143,
+    55607
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-09-18",
+    "2023-09-19"
+   ],
+   "bytes_full": 4939212390,
+   "bytes_5m": 738197504
+  },
+  {
+   "kind": "u",
+   "folder": "hedervari06",
+   "tail": "p833s0905_spring_08am",
+   "title": "Hedervari uncontrolled mosaic",
+   "name": "Hedervari",
+   "extent_m": [
+    121000,
+    -23277,
+    285180,
+    19944
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-10-16",
+    "2023-10-16"
+   ],
+   "bytes_full": 4617089843,
+   "bytes_5m": 691011584
+  },
+  {
+   "kind": "u",
+   "folder": "ibnbajja01",
+   "tail": "p864s2850_summer_01pm",
+   "title": "Ibn Bajja uncontrolled mosaic",
+   "name": "Ibn Bajja",
+   "extent_m": [
+    -118058,
+    18630,
+    -91788,
+    37616
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-01-14",
+    "2023-01-14"
+   ],
+   "bytes_full": 149946368,
+   "bytes_5m": 25165824
+  },
+  {
+   "kind": "u",
+   "folder": "ibnbajja02",
+   "tail": "p852s2867_summer_11am",
+   "title": "Ibn Bajja uncontrolled mosaic",
+   "name": "Ibn Bajja",
+   "extent_m": [
+    -175818,
+    19217,
+    -101534,
+    64218
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-02-10",
+    "2023-02-10"
+   ],
+   "bytes_full": 1073741824,
+   "bytes_5m": 155189248
+  },
+  {
+   "kind": "u",
+   "folder": "ibnbajja03",
+   "tail": "p867s2842_summer_09am",
+   "title": "Ibn Bajja uncontrolled mosaic",
+   "name": "Ibn Bajja",
+   "extent_m": [
+    -200137,
+    -22048,
+    6100,
+    71165
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-03-09",
+    "2023-03-10"
+   ],
+   "bytes_full": 2684354560,
+   "bytes_5m": 359661568
+  },
+  {
+   "kind": "u",
+   "folder": "ibnbajja04",
+   "tail": "p841s2854_winter_04pm",
+   "title": "Ibn Bajja uncontrolled mosaic",
+   "name": "Ibn Bajja",
+   "extent_m": [
+    -246816,
+    21349,
+    -100929,
+    74516
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-06-14",
+    "2023-06-14"
+   ],
+   "bytes_full": 3972844749,
+   "bytes_5m": 479199232
+  },
+  {
+   "kind": "u",
+   "folder": "ibnbajja05",
+   "tail": "p876s2945_winter_03pm",
+   "title": "Ibn Bajja uncontrolled mosaic",
+   "name": "Ibn Bajja",
+   "extent_m": [
+    -146548,
+    6178,
+    15360,
+    53565
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-07-11",
+    "2023-07-12"
+   ],
+   "bytes_full": 3113851290,
+   "bytes_5m": 378535936
+  },
+  {
+   "kind": "u",
+   "folder": "ibnbajja06",
+   "tail": "p860s2860_winter_12pm",
+   "title": "Ibn Bajja uncontrolled mosaic",
+   "name": "Ibn Bajja",
+   "extent_m": [
+    -243447,
+    6638,
+    10149,
+    60251
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-08-07",
+    "2023-08-08"
+   ],
+   "bytes_full": 5046586573,
+   "bytes_5m": 607125504
+  },
+  {
+   "kind": "u",
+   "folder": "ibnbajja07",
+   "tail": "p884s2837_spring_05pm",
+   "title": "Ibn Bajja uncontrolled mosaic",
+   "name": "Ibn Bajja",
+   "extent_m": [
+    -123833,
+    -21974,
+    30622,
+    44708
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-11-10",
+    "2023-11-11"
+   ],
+   "bytes_full": 3006477107,
+   "bytes_5m": 394264576
+  },
+  {
+   "kind": "u",
+   "folder": "ibnbajja08",
+   "tail": "p841s2871_spring_06pm",
+   "title": "Ibn Bajja uncontrolled mosaic",
+   "name": "Ibn Bajja",
+   "extent_m": [
+    -258153,
+    14607,
+    -83908,
+    90799
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-11-10",
+    "2023-11-11"
+   ],
+   "bytes_full": 3113851290,
+   "bytes_5m": 467664896
+  },
+  {
+   "kind": "u",
+   "folder": "ibnbajja09",
+   "tail": "p857s2868_summer_04pm",
+   "title": "Ibn Bajja uncontrolled mosaic",
+   "name": "Ibn Bajja",
+   "extent_m": [
+    -199917,
+    2696,
+    -48526,
+    72319
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-12-08",
+    "2023-12-08"
+   ],
+   "bytes_full": 1932735283,
+   "bytes_5m": 261095424
+  },
+  {
+   "kind": "u",
+   "folder": "ibnbajja10",
+   "tail": "p845s2889_summer_12pm",
+   "title": "Ibn Bajja uncontrolled mosaic",
+   "name": "Ibn Bajja",
+   "extent_m": [
+    -243722,
+    11054,
+    -74113,
+    98044
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-01-31",
+    "2024-01-31"
+   ],
+   "bytes_full": 2362232013,
+   "bytes_5m": 326107136
+  },
+  {
+   "kind": "u",
+   "folder": "idelson01",
+   "tail": "p796s1125_summer_10am",
+   "title": "Idel'son uncontrolled mosaic",
+   "name": "Idel'son",
+   "extent_m": [
+    240428,
+    -154440,
+    342677,
+    -87012
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-02-24",
+    "2023-02-24"
+   ],
+   "bytes_full": 517996544,
+   "bytes_5m": 70254592
+  },
+  {
+   "kind": "u",
+   "folder": "idelson02",
+   "tail": "p797s1116_fall_09am",
+   "title": "Idel'son uncontrolled mosaic",
+   "name": "Idel'son",
+   "extent_m": [
+    213619,
+    -160160,
+    371182,
+    -71928
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-03-23",
+    "2023-03-23"
+   ],
+   "bytes_full": 2254857830,
+   "bytes_5m": 304087040
+  },
+  {
+   "kind": "u",
+   "folder": "idelson03",
+   "tail": "p796s1114_fall_07am",
+   "title": "Idel'son uncontrolled mosaic",
+   "name": "Idel'son",
+   "extent_m": [
+    224116,
+    -155016,
+    363334,
+    -75123
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-04-19",
+    "2023-04-19"
+   ],
+   "bytes_full": 3006477107,
+   "bytes_5m": 406847488
+  },
+  {
+   "kind": "u",
+   "folder": "idelson04",
+   "tail": "p834s1170_winter_11am",
+   "title": "Idel'son uncontrolled mosaic",
+   "name": "Idel'son",
+   "extent_m": [
+    96216,
+    -145952,
+    261923,
+    -36256
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-08-20",
+    "2023-08-21"
+   ],
+   "bytes_full": 3972844749,
+   "bytes_5m": 615514112
+  },
+  {
+   "kind": "u",
+   "folder": "idelson05",
+   "tail": "p831s1184_spring_10am",
+   "title": "Idel'son uncontrolled mosaic",
+   "name": "Idel'son",
+   "extent_m": [
+    99098,
+    -162800,
+    271641,
+    -37337
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-09-16",
+    "2023-09-17"
+   ],
+   "bytes_full": 4617089843,
+   "bytes_5m": 702545920
+  },
+  {
+   "kind": "u",
+   "folder": "idelson06",
+   "tail": "p829s1177_spring_08am",
+   "title": "Idel'son uncontrolled mosaic",
+   "name": "Idel'son",
+   "extent_m": [
+    110185,
+    -159442,
+    271138,
+    -40915
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-10-13",
+    "2023-10-14"
+   ],
+   "bytes_full": 6442450944,
+   "bytes_5m": 979369984
+  },
+  {
+   "kind": "u",
+   "folder": "idelsonl01",
+   "tail": "p839s1192_summer_10am",
+   "title": "Idel'son L uncontrolled mosaic",
+   "name": "Idel'son L",
+   "extent_m": [
+    129073,
+    -116584,
+    193066,
+    -63382
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-02-23",
+    "2023-02-23"
+   ],
+   "bytes_full": 890241024,
+   "bytes_5m": 120586240
+  },
+  {
+   "kind": "u",
+   "folder": "idelsonl02",
+   "tail": "p820s1210_fall_09am",
+   "title": "Idel'son L uncontrolled mosaic",
+   "name": "Idel'son L",
+   "extent_m": [
+    133297,
+    -191020,
+    285311,
+    -60352
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-03-22",
+    "2023-03-23"
+   ],
+   "bytes_full": 3865470566,
+   "bytes_5m": 537919488
+  },
+  {
+   "kind": "u",
+   "folder": "idelsonl03",
+   "tail": "p836s1178_fall_07am",
+   "title": "Idel'son L uncontrolled mosaic",
+   "name": "Idel'son L",
+   "extent_m": [
+    140056,
+    -116012,
+    201469,
+    -64411
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-04-19",
+    "2023-04-19"
+   ],
+   "bytes_full": 1288490189,
+   "bytes_5m": 174063616
+  },
+  {
+   "kind": "u",
+   "folder": "idelsonl04",
+   "tail": "p841s1214_fall_05pm",
+   "title": "Idel'son L uncontrolled mosaic",
+   "name": "Idel'son L",
+   "extent_m": [
+    76059,
+    -147153,
+    230443,
+    -40143
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-05-30",
+    "2023-05-31"
+   ],
+   "bytes_full": 6979321856,
+   "bytes_5m": 1073741824
+  },
+  {
+   "kind": "u",
+   "folder": "idelsonl05",
+   "tail": "p852s1204_spring_05pm",
+   "title": "Idel'son L uncontrolled mosaic",
+   "name": "Idel'son L",
+   "extent_m": [
+    47236,
+    -123676,
+    201847,
+    -22493
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-11-23",
+    "2023-11-24"
+   ],
+   "bytes_full": 4509715661,
+   "bytes_5m": 608174080
+  },
+  {
+   "kind": "u",
+   "folder": "idelsonl06",
+   "tail": "p851s1210_summer_01pm",
+   "title": "Idel'son L uncontrolled mosaic",
+   "name": "Idel'son L",
+   "extent_m": [
+    47761,
+    -118771,
+    204678,
+    -33165
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-01-17",
+    "2024-01-17"
+   ],
+   "bytes_full": 1288490189,
+   "bytes_5m": 174063616
+  },
+  {
+   "kind": "u",
+   "folder": "idelsonl07",
+   "tail": "p833s1198_fall_09am",
+   "title": "Idel'son L uncontrolled mosaic",
+   "name": "Idel'son L",
+   "extent_m": [
+    103509,
+    -162776,
+    249764,
+    -39685
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-03-11",
+    "2024-03-12"
+   ],
+   "bytes_full": 3221225472,
+   "bytes_5m": 444596224
+  },
+  {
+   "kind": "u",
+   "folder": "idelsonl08",
+   "tail": "p845s1165_fall_07am",
+   "title": "Idel'son L uncontrolled mosaic",
+   "name": "Idel'son L",
+   "extent_m": [
+    62325,
+    -122375,
+    234463,
+    -25729
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-04-08",
+    "2024-04-08"
+   ],
+   "bytes_full": 3543348019,
+   "bytes_5m": 483393536
+  },
+  {
+   "kind": "u",
+   "folder": "idelsonl09",
+   "tail": "p832s1206_winter_04pm",
+   "title": "Idels'on L uncontrolled mosaic",
+   "name": "Idels'on L",
+   "extent_m": [
+    92055,
+    -170259,
+    261828,
+    -39311
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-06-15",
+    "2024-06-16"
+   ],
+   "bytes_full": 9448928051,
+   "bytes_5m": 1395864371
+  },
+  {
+   "kind": "u",
+   "folder": "kocher01",
+   "tail": "p832s2252_summer_01pm",
+   "title": "Kocher uncontrolled mosaic",
+   "name": "Kocher",
+   "extent_m": [
+    -242184,
+    -229210,
+    -49504,
+    -60258
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-01-18",
+    "2023-01-19"
+   ],
+   "bytes_full": 2362232013,
+   "bytes_5m": 364904448
+  },
+  {
+   "kind": "u",
+   "folder": "kocher02",
+   "tail": "p836s2268_summer_09am",
+   "title": "Kocher uncontrolled mosaic",
+   "name": "Kocher",
+   "extent_m": [
+    -218616,
+    -201100,
+    -64807,
+    -64625
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-03-14",
+    "2023-03-14"
+   ],
+   "bytes_full": 3113851290,
+   "bytes_5m": 473956352
+  },
+  {
+   "kind": "u",
+   "folder": "kocher03",
+   "tail": "p822s2290_fall_08am",
+   "title": "Kocher uncontrolled mosaic",
+   "name": "Kocher",
+   "extent_m": [
+    -263982,
+    -214271,
+    -92661,
+    -95473
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-04-10",
+    "2023-04-11"
+   ],
+   "bytes_full": 4509715661,
+   "bytes_5m": 665845760
+  },
+  {
+   "kind": "u",
+   "folder": "kocher04",
+   "tail": "p842s2246_fall_05pm",
+   "title": "Kocher uncontrolled mosaic",
+   "name": "Kocher",
+   "extent_m": [
+    -185954,
+    -189079,
+    -62123,
+    -62184
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-05-22",
+    "2023-05-22"
+   ],
+   "bytes_full": 6120328397,
+   "bytes_5m": 732954624
+  },
+  {
+   "kind": "u",
+   "folder": "kocher05",
+   "tail": "p843s2246_winter_03pm",
+   "title": "Kocher uncontrolled mosaic",
+   "name": "Kocher",
+   "extent_m": [
+    -183615,
+    -185013,
+    -60857,
+    -62667
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-06-18",
+    "2023-06-18"
+   ],
+   "bytes_full": 4509715661,
+   "bytes_5m": 544210944
+  },
+  {
+   "kind": "u",
+   "folder": "kocher06",
+   "tail": "p836s2240_winter_12pm",
+   "title": "Kocher uncontrolled mosaic",
+   "name": "Kocher",
+   "extent_m": [
+    -194033,
+    -201064,
+    -74047,
+    -76752
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-08-12",
+    "2023-08-12"
+   ],
+   "bytes_full": 3435973837,
+   "bytes_5m": 420478976
+  },
+  {
+   "kind": "u",
+   "folder": "kocher07",
+   "tail": "p835s2245_spring_10am",
+   "title": "Kocher uncontrolled mosaic",
+   "name": "Kocher",
+   "extent_m": [
+    -202303,
+    -205780,
+    -74999,
+    -76153
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-09-08",
+    "2023-09-08"
+   ],
+   "bytes_full": 5261334938,
+   "bytes_5m": 636485632
+  },
+  {
+   "kind": "u",
+   "folder": "kocher08",
+   "tail": "p849s2280_spring_08am",
+   "title": "Kocher uncontrolled mosaic",
+   "name": "Kocher",
+   "extent_m": [
+    -185960,
+    -156412,
+    -42345,
+    -49072
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-10-05",
+    "2023-10-05"
+   ],
+   "bytes_full": 4080218931,
+   "bytes_5m": 476053504
+  },
+  {
+   "kind": "u",
+   "folder": "kocher09",
+   "tail": "p829s2245_spring_05pm",
+   "title": "Kocher uncontrolled mosaic",
+   "name": "Kocher",
+   "extent_m": [
+    -224510,
+    -226794,
+    -78565,
+    -81350
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-11-15",
+    "2023-11-16"
+   ],
+   "bytes_full": 5368709120,
+   "bytes_5m": 805306368
+  },
+  {
+   "kind": "u",
+   "folder": "kocher10",
+   "tail": "p827s2259_summer_04pm",
+   "title": "Kocher uncontrolled mosaic",
+   "name": "Kocher",
+   "extent_m": [
+    -229322,
+    -220601,
+    -89224,
+    -88344
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-12-12",
+    "2023-12-13"
+   ],
+   "bytes_full": 1610612736,
+   "bytes_5m": 246415360
+  },
+  {
+   "kind": "u",
+   "folder": "kocher11",
+   "tail": "p836s2252_fall_10am",
+   "title": "Kocher uncontrolled mosaic",
+   "name": "Kocher",
+   "extent_m": [
+    -211607,
+    -204320,
+    -62193,
+    -67157
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-03-03",
+    "2024-03-04"
+   ],
+   "bytes_full": 3972844749,
+   "bytes_5m": 603979776
+  },
+  {
+   "kind": "u",
+   "folder": "kocher12",
+   "tail": "p842s2249_fall_08am",
+   "title": "Kocher uncontrolled mosaic",
+   "name": "Kocher",
+   "extent_m": [
+    -200982,
+    -191495,
+    -48836,
+    -59611
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-03-30",
+    "2024-03-31"
+   ],
+   "bytes_full": 6012954214,
+   "bytes_5m": 891289600
+  },
+  {
+   "kind": "u",
+   "folder": "kocher13",
+   "tail": "p848s2204_winter_04pm",
+   "title": "Kocher uncontrolled mosaic",
+   "name": "Kocher",
+   "extent_m": [
+    -166921,
+    -208418,
+    -38930,
+    -33349
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-06-07",
+    "2024-06-08"
+   ],
+   "bytes_full": 5583457485,
+   "bytes_5m": 673185792
+  },
+  {
+   "kind": "u",
+   "folder": "kuhn01",
+   "tail": "p852s2107_summer_01pm",
+   "title": "Kuhn uncontrolled mosaic",
+   "name": "Kuhn",
+   "extent_m": [
+    -137626,
+    -239807,
+    -10957,
+    -10167
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-01-20",
+    "2023-01-21"
+   ],
+   "bytes_full": 1503238554,
+   "bytes_5m": 230686720
+  },
+  {
+   "kind": "u",
+   "folder": "kuhn02",
+   "tail": "p865s2110_summer_12pm",
+   "title": "Kuhn uncontrolled mosaic",
+   "name": "Kuhn",
+   "extent_m": [
+    -94546,
+    -168864,
+    -14161,
+    -12156
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-02-17",
+    "2023-02-17"
+   ],
+   "bytes_full": 1073741824,
+   "bytes_5m": 159383552
+  },
+  {
+   "kind": "u",
+   "folder": "kuhn03",
+   "tail": "p853s2086_fall_09am",
+   "title": "Kuhn uncontrolled mosaic",
+   "name": "Kuhn",
+   "extent_m": [
+    -114895,
+    -221979,
+    -21854,
+    -28804
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-03-16",
+    "2023-03-16"
+   ],
+   "bytes_full": 1395864371,
+   "bytes_5m": 218103808
+  },
+  {
+   "kind": "u",
+   "folder": "kuhn04",
+   "tail": "p848s2091_fall_08am",
+   "title": "Kuhn uncontrolled mosaic",
+   "name": "Kuhn",
+   "extent_m": [
+    -132565,
+    -251286,
+    -21246,
+    -25374
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-04-12",
+    "2023-04-13"
+   ],
+   "bytes_full": 2147483648,
+   "bytes_5m": 321912832
+  },
+  {
+   "kind": "u",
+   "folder": "kuhn05",
+   "tail": "p844s2091_winter_03pm",
+   "title": "Kuhn uncontrolled mosaic",
+   "name": "Kuhn",
+   "extent_m": [
+    -131913,
+    -213581,
+    -33006,
+    -82265
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-06-19",
+    "2023-06-19"
+   ],
+   "bytes_full": 3543348019,
+   "bytes_5m": 433061888
+  },
+  {
+   "kind": "u",
+   "folder": "kuhn06",
+   "tail": "p836s2093_winter_11am",
+   "title": "Kuhn uncontrolled mosaic",
+   "name": "Kuhn",
+   "extent_m": [
+    -142351,
+    -235829,
+    -48413,
+    -104698
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-08-13",
+    "2023-08-13"
+   ],
+   "bytes_full": 1932735283,
+   "bytes_5m": 242221056
+  },
+  {
+   "kind": "u",
+   "folder": "kuhn07",
+   "tail": "p854s2077_spring_09am",
+   "title": "Kuhn uncontrolled mosaic",
+   "name": "Kuhn",
+   "extent_m": [
+    -110430,
+    -193366,
+    -19193,
+    -53946
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-09-09",
+    "2023-09-09"
+   ],
+   "bytes_full": 2147483648,
+   "bytes_5m": 265289728
+  },
+  {
+   "kind": "u",
+   "folder": "kuhn08",
+   "tail": "p854s2082_spring_08am",
+   "title": "Kuhn uncontrolled mosaic",
+   "name": "Kuhn",
+   "extent_m": [
+    -111124,
+    -185944,
+    -19944,
+    -58609
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-10-06",
+    "2023-10-06"
+   ],
+   "bytes_full": 2254857830,
+   "bytes_5m": 267386880
+  },
+  {
+   "kind": "u",
+   "folder": "kuhn09",
+   "tail": "p833s2095_fall_10am",
+   "title": "Kuhn uncontrolled mosaic",
+   "name": "Kuhn",
+   "extent_m": [
+    -150622,
+    -256732,
+    -49970,
+    -98486
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-03-05",
+    "2024-03-06"
+   ],
+   "bytes_full": 1825361101,
+   "bytes_5m": 276824064
+  },
+  {
+   "kind": "u",
+   "folder": "kuhn10",
+   "tail": "p837s2085_fall_08am",
+   "title": "Kuhn uncontrolled mosaic",
+   "name": "Kuhn",
+   "extent_m": [
+    -136975,
+    -256739,
+    -44316,
+    -76581
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-04-01",
+    "2024-04-02"
+   ],
+   "bytes_full": 3113851290,
+   "bytes_5m": 479199232
+  },
+  {
+   "kind": "u",
+   "folder": "kuhn11",
+   "tail": "p837s2109_winter_04pm",
+   "title": "Kuhn uncontrolled mosaic",
+   "name": "Kuhn",
+   "extent_m": [
+    -154668,
+    -232631,
+    -40344,
+    -93517
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-06-08",
+    "2024-06-09"
+   ],
+   "bytes_full": 5476083302,
+   "bytes_5m": 655360000
+  },
+  {
+   "kind": "u",
+   "folder": "laveran01",
+   "tail": "p813s2002_fall_09am",
+   "title": "Laveran uncontrolled mosaic",
+   "name": "Laveran",
+   "extent_m": [
+    -103679,
+    -273138,
+    -79986,
+    -225747
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-03-17",
+    "2023-03-17"
+   ],
+   "bytes_full": 150994944,
+   "bytes_5m": 23068672
+  },
+  {
+   "kind": "u",
+   "folder": "laveran02",
+   "tail": "p824s2006_fall_08am",
+   "title": "Laveran uncontrolled mosaic",
+   "name": "Laveran",
+   "extent_m": [
+    -99479,
+    -261518,
+    -63684,
+    -171463
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-04-13",
+    "2023-04-13"
+   ],
+   "bytes_full": 705691648,
+   "bytes_5m": 96468992
+  },
+  {
+   "kind": "u",
+   "folder": "laveran03",
+   "tail": "p835s1999_winter_11am",
+   "title": "Laveran uncontrolled mosaic",
+   "name": "Laveran",
+   "extent_m": [
+    -102979,
+    -253526,
+    -31707,
+    -118524
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-08-13",
+    "2023-08-13"
+   ],
+   "bytes_full": 978321408,
+   "bytes_5m": 121634816
+  },
+  {
+   "kind": "u",
+   "folder": "laveran04",
+   "tail": "p834s2013_fall_10am",
+   "title": "Laveran uncontrolled mosaic",
+   "name": "Laveran",
+   "extent_m": [
+    -105316,
+    -264249,
+    -40804,
+    -111245
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-03-06",
+    "2024-03-06"
+   ],
+   "bytes_full": 865075200,
+   "bytes_5m": 122683392
+  },
+  {
+   "kind": "u",
+   "folder": "laveran05",
+   "tail": "p836s2009_fall_08am",
+   "title": "Laveran uncontrolled mosaic",
+   "name": "Laveran",
+   "extent_m": [
+    -101639,
+    -257409,
+    -37602,
+    -106418
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-04-02",
+    "2024-04-02"
+   ],
+   "bytes_full": 1395864371,
+   "bytes_5m": 190840832
+  },
+  {
+   "kind": "u",
+   "folder": "laveran06",
+   "tail": "p838s1997_winter_03pm",
+   "title": "Laveran uncontrolled mosaic",
+   "name": "Laveran",
+   "extent_m": [
+    -99659,
+    -244848,
+    -26085,
+    -106956
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-06-09",
+    "2024-06-09"
+   ],
+   "bytes_full": 1825361101,
+   "bytes_5m": 223346688
+  },
+  {
+   "kind": "u",
+   "folder": "malapert01",
+   "tail": "p825s0068_summer_02pm",
+   "title": "Malapert uncontrolled mosaic",
+   "name": "Malapert",
+   "extent_m": [
+    -8738,
+    137756,
+    62514,
+    313042
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-01-08",
+    "2023-01-09"
+   ],
+   "bytes_full": 2040109466,
+   "bytes_5m": 336592896
+  },
+  {
+   "kind": "u",
+   "folder": "malapert02",
+   "tail": "p837s0042_summer_12pm",
+   "title": "Malapert uncontrolled mosaic",
+   "name": "Malapert",
+   "extent_m": [
+    -7907,
+    145649,
+    35543,
+    235111
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-02-05",
+    "2023-02-05"
+   ],
+   "bytes_full": 1610612736,
+   "bytes_5m": 209715200
+  },
+  {
+   "kind": "u",
+   "folder": "malapert03",
+   "tail": "p836s0052_summer_10am",
+   "title": "Malapert uncontrolled mosaic",
+   "name": "Malapert",
+   "extent_m": [
+    -1366,
+    137952,
+    36130,
+    247626
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-03-04",
+    "2023-03-04"
+   ],
+   "bytes_full": 1717986918,
+   "bytes_5m": 225443840
+  },
+  {
+   "kind": "u",
+   "folder": "malapert04",
+   "tail": "p838s0072_winter_04pm",
+   "title": "Malapert uncontrolled mosaic",
+   "name": "Malapert",
+   "extent_m": [
+    -23231,
+    110308,
+    69907,
+    261675
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-06-07",
+    "2023-06-08"
+   ],
+   "bytes_full": 8482560410,
+   "bytes_5m": 1181116006
+  },
+  {
+   "kind": "u",
+   "folder": "malapert05",
+   "tail": "p835s0075_winter_10am",
+   "title": "Malapert uncontrolled mosaic",
+   "name": "Malapert",
+   "extent_m": [
+    -16200,
+    117711,
+    68065,
+    276023
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-08-27",
+    "2023-08-29"
+   ],
+   "bytes_full": 8804682957,
+   "bytes_5m": 1181116006
+  },
+  {
+   "kind": "u",
+   "folder": "malapert06",
+   "tail": "p838s0063_spring_09am",
+   "title": "Malapert uncontrolled mosaic",
+   "name": "Malapert",
+   "extent_m": [
+    -37339,
+    96404,
+    78838,
+    279585
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-09-24",
+    "2023-09-25"
+   ],
+   "bytes_full": 10737418240,
+   "bytes_5m": 1395864371
+  },
+  {
+   "kind": "u",
+   "folder": "malapert07",
+   "tail": "p846s0088_summer_05pm",
+   "title": "Malapert uncontrolled mosaic",
+   "name": "Malapert",
+   "extent_m": [
+    -40707,
+    70351,
+    90398,
+    252347
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-12-01",
+    "2023-12-03"
+   ],
+   "bytes_full": 9019431322,
+   "bytes_5m": 1181116006
+  },
+  {
+   "kind": "u",
+   "folder": "malapert08",
+   "tail": "p843s3593_summer_01pm",
+   "title": "Malapert uncontrolled mosaic",
+   "name": "Malapert",
+   "extent_m": [
+    -31180,
+    98539,
+    27034,
+    249955
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-01-26",
+    "2024-01-27"
+   ],
+   "bytes_full": 2899102925,
+   "bytes_5m": 390070272
+  },
+  {
+   "kind": "u",
+   "folder": "malapert09",
+   "tail": "p836s0034_fall_09am",
+   "title": "Malapert uncontrolled mosaic",
+   "name": "Malapert",
+   "extent_m": [
+    -59803,
+    115297,
+    82829,
+    274041
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-03-20",
+    "2024-03-22"
+   ],
+   "bytes_full": 13958643712,
+   "bytes_5m": 1825361101
+  },
+  {
+   "kind": "u",
+   "folder": "malapert10",
+   "tail": "p840s0107_winter_04pm",
+   "title": "Malapert uncontrolled mosaic",
+   "name": "Malapert",
+   "extent_m": [
+    -16020,
+    87145,
+    84283,
+    273287
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-05-26",
+    "2024-05-28"
+   ],
+   "bytes_full": 8160437862,
+   "bytes_5m": 1073741824
+  },
+  {
+   "kind": "u",
+   "folder": "malapert11",
+   "tail": "p833s0100_winter_03pm",
+   "title": "Malapert uncontrolled mosaic",
+   "name": "Malapert",
+   "extent_m": [
+    -10145,
+    123725,
+    80462,
+    276682
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-06-23",
+    "2024-06-24"
+   ],
+   "bytes_full": 7838315315,
+   "bytes_5m": 1073741824
+  },
+  {
+   "kind": "u",
+   "folder": "malaperta01",
+   "tail": "p816s3554_summer_10am",
+   "title": "Malapert A uncontrolled mosaic",
+   "name": "Malapert A",
+   "extent_m": [
+    -35554,
+    218077,
+    -5125,
+    292804
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-03-05",
+    "2023-03-05"
+   ],
+   "bytes_full": 1073741824,
+   "bytes_5m": 139460608
+  },
+  {
+   "kind": "u",
+   "folder": "malaperta02",
+   "tail": "p802s3560_fall_08am",
+   "title": "Malapert A uncontrolled mosaic",
+   "name": "Malapert A",
+   "extent_m": [
+    -35708,
+    217786,
+    -6001,
+    377350
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-04-01",
+    "2023-04-01"
+   ],
+   "bytes_full": 1610612736,
+   "bytes_5m": 212860928
+  },
+  {
+   "kind": "u",
+   "folder": "malaperta03",
+   "tail": "p834s3541_winter_10am",
+   "title": "Malapert A uncontrolled mosaic",
+   "name": "Malapert A",
+   "extent_m": [
+    -46071,
+    120434,
+    4991,
+    276023
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-08-29",
+    "2023-08-29"
+   ],
+   "bytes_full": 4724464026,
+   "bytes_5m": 636485632
+  },
+  {
+   "kind": "u",
+   "folder": "malaperta04",
+   "tail": "p833s3546_spring_08am",
+   "title": "Malapert A uncontrolled mosaic",
+   "name": "Malapert A",
+   "extent_m": [
+    -37339,
+    128551,
+    -1348,
+    278800
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-09-25",
+    "2023-09-25"
+   ],
+   "bytes_full": 2791728742,
+   "bytes_5m": 379584512
+  },
+  {
+   "kind": "u",
+   "folder": "malapertb01",
+   "tail": "p800s3585_fall_08am",
+   "title": "Malapert B uncontrolled mosaic",
+   "name": "Malapert B",
+   "extent_m": [
+    -22406,
+    220064,
+    6656,
+    388312
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-04-01",
+    "2023-04-01"
+   ],
+   "bytes_full": 2469606195,
+   "bytes_5m": 332398592
+  },
+  {
+   "kind": "u",
+   "folder": "malapertc01",
+   "tail": "p818s0120_summer_02pm",
+   "title": "Malapert C uncontrolled mosaic",
+   "name": "Malapert C",
+   "extent_m": [
+    23619,
+    151550,
+    80803,
+    338580
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-01-08",
+    "2023-01-08"
+   ],
+   "bytes_full": 1181116006,
+   "bytes_5m": 177209344
+  },
+  {
+   "kind": "u",
+   "folder": "malapertc02",
+   "tail": "p815s0109_summer_10am",
+   "title": "Malapert C uncontrolled mosaic",
+   "name": "Malapert C",
+   "extent_m": [
+    30530,
+    198380,
+    66497,
+    307528
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-03-04",
+    "2023-03-04"
+   ],
+   "bytes_full": 1073741824,
+   "bytes_5m": 150994944
+  },
+  {
+   "kind": "u",
+   "folder": "malapertc03",
+   "tail": "p806s0104_fall_07am",
+   "title": "Malapert C uncontrolled mosaic",
+   "name": "Malapert C",
+   "extent_m": [
+    37444,
+    212135,
+    66548,
+    352276
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-04-27",
+    "2023-04-27"
+   ],
+   "bytes_full": 1503238554,
+   "bytes_5m": 180355072
+  },
+  {
+   "kind": "u",
+   "folder": "malapertc04",
+   "tail": "p834s0097_winter_10am",
+   "title": "Malapert C uncontrolled mosaic",
+   "name": "Malapert C",
+   "extent_m": [
+    -875,
+    119471,
+    68065,
+    273746
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-08-28",
+    "2023-08-28"
+   ],
+   "bytes_full": 4617089843,
+   "bytes_5m": 614465536
+  },
+  {
+   "kind": "u",
+   "folder": "malapertc05",
+   "tail": "p834s0098_spring_09am",
+   "title": "Malapert C uncontrolled mosaic",
+   "name": "Malapert C",
+   "extent_m": [
+    2884,
+    116411,
+    64658,
+    276404
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-09-24",
+    "2023-09-24"
+   ],
+   "bytes_full": 3543348019,
+   "bytes_5m": 475004928
+  },
+  {
+   "kind": "u",
+   "folder": "malaperte01",
+   "tail": "p820s0187_fall_09am",
+   "title": "Malapert E uncontrolled mosaic",
+   "name": "Malapert E",
+   "extent_m": [
+    52772,
+    154769,
+    102618,
+    304367
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-03-30",
+    "2023-03-31"
+   ],
+   "bytes_full": 1288490189,
+   "bytes_5m": 179306496
+  },
+  {
+   "kind": "u",
+   "folder": "malaperte02",
+   "tail": "p825s0197_fall_05pm",
+   "title": "Malapert E uncontrolled mosaic",
+   "name": "Malapert E",
+   "extent_m": [
+    41216,
+    126200,
+    112518,
+    303066
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-05-10",
+    "2023-05-10"
+   ],
+   "bytes_full": 1825361101,
+   "bytes_5m": 244318208
+  },
+  {
+   "kind": "u",
+   "folder": "malaperte03",
+   "tail": "p837s0199_winter_04pm",
+   "title": "Malapert E uncontrolled mosaic",
+   "name": "Malapert E",
+   "extent_m": [
+    21310,
+    107444,
+    108981,
+    252623
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-06-06",
+    "2023-06-06"
+   ],
+   "bytes_full": 2791728742,
+   "bytes_5m": 383778816
+  },
+  {
+   "kind": "u",
+   "folder": "malaperte04",
+   "tail": "p850s0206_winter_02pm",
+   "title": "Malapert E uncontrolled mosaic",
+   "name": "Malapert E",
+   "extent_m": [
+    10049,
+    62299,
+    97654,
+    224418
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-07-03",
+    "2023-07-03"
+   ],
+   "bytes_full": 2040109466,
+   "bytes_5m": 305135616
+  },
+  {
+   "kind": "u",
+   "folder": "malaperte05",
+   "tail": "p835s0204_winter_10am",
+   "title": "Malapert E uncontrolled mosaic",
+   "name": "Malapert E",
+   "extent_m": [
+    23287,
+    112570,
+    115484,
+    260035
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-08-27",
+    "2023-08-27"
+   ],
+   "bytes_full": 3543348019,
+   "bytes_5m": 477102080
+  },
+  {
+   "kind": "u",
+   "folder": "malaperte06",
+   "tail": "p842s0199_spring_09am",
+   "title": "Malapert E uncontrolled mosaic",
+   "name": "Malapert E",
+   "extent_m": [
+    14032,
+    81915,
+    105277,
+    247897
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-09-23",
+    "2023-09-24"
+   ],
+   "bytes_full": 4080218931,
+   "bytes_5m": 612368384
+  },
+  {
+   "kind": "u",
+   "folder": "malaperte07",
+   "tail": "p817s0196_spring_06pm",
+   "title": "Malapert E uncontrolled mosaic",
+   "name": "Malapert E",
+   "extent_m": [
+    58048,
+    161318,
+    110714,
+    311701
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-11-04",
+    "2023-11-04"
+   ],
+   "bytes_full": 3435973837,
+   "bytes_5m": 454033408
+  },
+  {
+   "kind": "u",
+   "folder": "malaperte08",
+   "tail": "p846s0203_summer_05pm",
+   "title": "Malapert E uncontrolled mosaic",
+   "name": "Malapert E",
+   "extent_m": [
+    32832,
+    70351,
+    81556,
+    238401
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-12-01",
+    "2023-12-02"
+   ],
+   "bytes_full": 1932735283,
+   "bytes_5m": 240123904
+  },
+  {
+   "kind": "u",
+   "folder": "malaperte09",
+   "tail": "p835s0205_fall_09am",
+   "title": "Malapert E uncontrolled mosaic",
+   "name": "Malapert E",
+   "extent_m": [
+    31588,
+    109400,
+    107051,
+    261856
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-03-19",
+    "2024-03-20"
+   ],
+   "bytes_full": 5261334938,
+   "bytes_5m": 627048448
+  },
+  {
+   "kind": "u",
+   "folder": "malaperte10",
+   "tail": "p845s0214_winter_04pm",
+   "title": "Malapert E uncontrolled mosaic",
+   "name": "Malapert E",
+   "extent_m": [
+    19224,
+    75335,
+    101401,
+    233167
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-05-26",
+    "2024-05-26"
+   ],
+   "bytes_full": 1932735283,
+   "bytes_5m": 260046848
+  },
+  {
+   "kind": "u",
+   "folder": "malaperte11",
+   "tail": "p833s0176_winter_03pm",
+   "title": "Malapert E uncontrolled mosaic",
+   "name": "Malapert E",
+   "extent_m": [
+    20641,
+    118028,
+    102085,
+    269838
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-06-23",
+    "2024-06-23"
+   ],
+   "bytes_full": 2899102925,
+   "bytes_5m": 392167424
+  },
+  {
+   "kind": "u",
+   "folder": "malapertf01",
+   "tail": "p799s0147_summer_02pm",
+   "title": "Malapert F uncontrolled mosaic",
+   "name": "Malapert F",
+   "extent_m": [
+    46067,
+    194155,
+    110356,
+    401829
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-01-08",
+    "2023-01-08"
+   ],
+   "bytes_full": 501219328,
+   "bytes_5m": 76546048
+  },
+  {
+   "kind": "u",
+   "folder": "malapertf02",
+   "tail": "p805s0147_fall_08am",
+   "title": "Malapert F uncontrolled mosaic",
+   "name": "Malapert F",
+   "extent_m": [
+    50627,
+    171785,
+    96237,
+    387479
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-03-31",
+    "2023-03-31"
+   ],
+   "bytes_full": 990904320,
+   "bytes_5m": 135266304
+  },
+  {
+   "kind": "u",
+   "folder": "malapertf03",
+   "tail": "p838s0140_winter_04pm",
+   "title": "Malapert F uncontrolled mosaic",
+   "name": "Malapert F",
+   "extent_m": [
+    15952,
+    110308,
+    75382,
+    255800
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-06-06",
+    "2023-06-07"
+   ],
+   "bytes_full": 1181116006,
+   "bytes_5m": 166723584
+  },
+  {
+   "kind": "u",
+   "folder": "malapertf04",
+   "tail": "p807s0163_winter_10am",
+   "title": "Malapert F uncontrolled mosaic",
+   "name": "Malapert F",
+   "extent_m": [
+    58990,
+    234034,
+    99761,
+    309089
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-08-27",
+    "2023-08-27"
+   ],
+   "bytes_full": 504365056,
+   "bytes_5m": 70254592
+  },
+  {
+   "kind": "u",
+   "folder": "malapertf05",
+   "tail": "p835s0139_spring_07am",
+   "title": "Malapert F uncontrolled mosaic",
+   "name": "Malapert F",
+   "extent_m": [
+    16729,
+    120569,
+    79128,
+    265347
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-10-21",
+    "2023-10-21"
+   ],
+   "bytes_full": 2576980378,
+   "bytes_5m": 343932928
+  },
+  {
+   "kind": "u",
+   "folder": "monsmouton01",
+   "tail": "p833s0323_winter_03pm",
+   "title": "Mons Mouton uncontrolled mosaic",
+   "name": "Mons Mouton",
+   "extent_m": [
+    43107,
+    88559,
+    172911,
+    253287
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-06-21",
+    "2024-06-22"
+   ],
+   "bytes_full": 6227702579,
+   "bytes_5m": 921698304
+  },
+  {
+   "kind": "u",
+   "folder": "nefedev01",
+   "tail": "p804s1371_summer_11am",
+   "title": "Nefed'ev uncontrolled mosaic",
+   "name": "Nefed'ev",
+   "extent_m": [
+    171341,
+    -236609,
+    227496,
+    -192976
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-02-22",
+    "2023-02-22"
+   ],
+   "bytes_full": 458227712,
+   "bytes_5m": 55574528
+  },
+  {
+   "kind": "u",
+   "folder": "nefedev02",
+   "tail": "p817s1354_fall_09am",
+   "title": "Nefed'ev uncontrolled mosaic",
+   "name": "Nefed'ev",
+   "extent_m": [
+    97124,
+    -260766,
+    256833,
+    -97553
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-03-21",
+    "2023-03-22"
+   ],
+   "bytes_full": 5153960755,
+   "bytes_5m": 632291328
+  },
+  {
+   "kind": "u",
+   "folder": "nefedev03",
+   "tail": "p812s1357_fall_07am",
+   "title": "Nefed'ev uncontrolled mosaic",
+   "name": "Nefed'ev",
+   "extent_m": [
+    135172,
+    -243704,
+    239443,
+    -139927
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-04-18",
+    "2023-04-18"
+   ],
+   "bytes_full": 1825361101,
+   "bytes_5m": 222298112
+  },
+  {
+   "kind": "u",
+   "folder": "nefedev04",
+   "tail": "p828s1360_winter_11am",
+   "title": "Nefed'ev uncontrolled mosaic",
+   "name": "Nefed'ev",
+   "extent_m": [
+    84312,
+    -249037,
+    220347,
+    -66937
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-08-18",
+    "2023-08-19"
+   ],
+   "bytes_full": 4617089843,
+   "bytes_5m": 713031680
+  },
+  {
+   "kind": "u",
+   "folder": "nefedev05",
+   "tail": "p832s1353_spring_09am",
+   "title": "Nefed'ev uncontrolled mosaic",
+   "name": "Nefed'ev",
+   "extent_m": [
+    63595,
+    -232951,
+    228213,
+    -61416
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-09-14",
+    "2023-09-15"
+   ],
+   "bytes_full": 4080218931,
+   "bytes_5m": 633339904
+  },
+  {
+   "kind": "u",
+   "folder": "nefedev06",
+   "tail": "p828s1360_spring_07am",
+   "title": "Nefed'ev uncontrolled mosaic",
+   "name": "Nefed'ev",
+   "extent_m": [
+    76467,
+    -230949,
+    226712,
+    -82599
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-10-11",
+    "2023-10-12"
+   ],
+   "bytes_full": 7945689498,
+   "bytes_5m": 1181116006
+  },
+  {
+   "kind": "u",
+   "folder": "nefedev07",
+   "tail": "p831s1364_winter_03pm",
+   "title": "Nefed'ev uncontrolled mosaic",
+   "name": "Nefed'ev",
+   "extent_m": [
+    64957,
+    -230504,
+    222636,
+    -71349
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-06-13",
+    "2024-06-15"
+   ],
+   "bytes_full": 7194070221,
+   "bytes_5m": 1073741824
+  },
+  {
+   "kind": "u",
+   "folder": "newtona01",
+   "tail": "p804s3391_fall_08am",
+   "title": "Newton A uncontrolled mosaic",
+   "name": "Newton A",
+   "extent_m": [
+    -144228,
+    190088,
+    -64256,
+    355288
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-04-02",
+    "2023-04-02"
+   ],
+   "bytes_full": 1395864371,
+   "bytes_5m": 240123904
+  },
+  {
+   "kind": "u",
+   "folder": "newtonb01",
+   "tail": "p804s3451_fall_08am",
+   "title": "Newton B uncontrolled mosaic",
+   "name": "Newton B",
+   "extent_m": [
+    -114863,
+    184623,
+    -34574,
+    376375
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-04-02",
+    "2023-04-02"
+   ],
+   "bytes_full": 4617089843,
+   "bytes_5m": 684720128
+  },
+  {
+   "kind": "u",
+   "folder": "newtonb02",
+   "tail": "p833s3380_winter_10am",
+   "title": "Newton B uncontrolled mosaic",
+   "name": "Newton B",
+   "extent_m": [
+    -118719,
+    104713,
+    -32440,
+    269849
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-08-30",
+    "2023-08-30"
+   ],
+   "bytes_full": 4939212390,
+   "bytes_5m": 676331520
+  },
+  {
+   "kind": "u",
+   "folder": "newtonb03",
+   "tail": "p832s3431_fall_09am",
+   "title": "Newton B uncontrolled mosaic",
+   "name": "Newton B",
+   "extent_m": [
+    -107068,
+    121651,
+    -12771,
+    272750
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-03-22",
+    "2024-03-22"
+   ],
+   "bytes_full": 4831838208,
+   "bytes_5m": 654311424
+  },
+  {
+   "kind": "u",
+   "folder": "newtone01",
+   "tail": "p806s3223_fall_08am",
+   "title": "Newton E uncontrolled mosaic",
+   "name": "Newton E",
+   "extent_m": [
+    -242947,
+    152659,
+    -107610,
+    301254
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-04-03",
+    "2023-04-04"
+   ],
+   "bytes_full": 1825361101,
+   "bytes_5m": 273678336
+  },
+  {
+   "kind": "u",
+   "folder": "nobile01",
+   "tail": "p850s0596_summer_02pm",
+   "title": "Nobile uncontrolled mosaic",
+   "name": "Nobile",
+   "extent_m": [
+    8127,
+    21566,
+    254007,
+    132444
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-01-03",
+    "2023-01-05"
+   ],
+   "bytes_full": 7301444403,
+   "bytes_5m": 976224256
+  },
+  {
+   "kind": "u",
+   "folder": "nobile02",
+   "tail": "p863s0505_summer_12pm",
+   "title": "Nobile uncontrolled mosaic",
+   "name": "Nobile",
+   "extent_m": [
+    16629,
+    23363,
+    158564,
+    120980
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-01-31",
+    "2023-02-01"
+   ],
+   "bytes_full": 4509715661,
+   "bytes_5m": 535822336
+  },
+  {
+   "kind": "u",
+   "folder": "nobile03",
+   "tail": "p852s0486_summer_10am",
+   "title": "Nobile uncontrolled mosaic",
+   "name": "Nobile",
+   "extent_m": [
+    32629,
+    37091,
+    187206,
+    156666
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-02-27",
+    "2023-03-01"
+   ],
+   "bytes_full": 3758096384,
+   "bytes_5m": 396361728
+  },
+  {
+   "kind": "u",
+   "folder": "nobile04",
+   "tail": "p851s0543_fall_07am",
+   "title": "Nobile uncontrolled mosaic",
+   "name": "Nobile",
+   "extent_m": [
+    19066,
+    25478,
+    222902,
+    148269
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-04-23",
+    "2023-04-25"
+   ],
+   "bytes_full": 5368709120,
+   "bytes_5m": 570425344
+  },
+  {
+   "kind": "u",
+   "folder": "nobile05",
+   "tail": "p845s0395_winter_11am",
+   "title": "Nobile uncontrolled mosaic",
+   "name": "Nobile",
+   "extent_m": [
+    57450,
+    84297,
+    153309,
+    171800
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-08-25",
+    "2023-08-26"
+   ],
+   "bytes_full": 2254857830,
+   "bytes_5m": 329252864
+  },
+  {
+   "kind": "u",
+   "folder": "nobile06",
+   "tail": "p837s0476_spring_09am",
+   "title": "Nobile uncontrolled mosaic",
+   "name": "Nobile",
+   "extent_m": [
+    30881,
+    52379,
+    253471,
+    207094
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-09-21",
+    "2023-09-23"
+   ],
+   "bytes_full": 8697308774,
+   "bytes_5m": 1288490189
+  },
+  {
+   "kind": "u",
+   "folder": "nobile07",
+   "tail": "p837s0498_spring_07am",
+   "title": "Nobile uncontrolled mosaic",
+   "name": "Nobile",
+   "extent_m": [
+    42269,
+    38811,
+    252155,
+    209929
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-10-18",
+    "2023-10-20"
+   ],
+   "bytes_full": 16106127360,
+   "bytes_5m": 2362232013
+  },
+  {
+   "kind": "u",
+   "folder": "nobile08",
+   "tail": "p832s0531_fall_09am",
+   "title": "Nobile uncontrolled mosaic",
+   "name": "Nobile",
+   "extent_m": [
+    79346,
+    57360,
+    248806,
+    188795
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2024-03-15",
+    "2024-03-17"
+   ],
+   "bytes_full": 8267812045,
+   "bytes_5m": 898629632
+  },
+  {
+   "kind": "u",
+   "folder": "nobile09",
+   "tail": "p842s0490_fall_07am",
+   "title": "Nobile uncontrolled mosaic",
+   "name": "Nobile",
+   "extent_m": [
+    3961,
+    9955,
+    261819,
+    221083
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-04-12",
+    "2024-04-14"
+   ],
+   "bytes_full": 18253611008,
+   "bytes_5m": 2147483648
+  },
+  {
+   "kind": "u",
+   "folder": "schombergera01",
+   "tail": "p797s0240_fall_08am",
+   "title": "Schomberger A uncontrolled mosaic",
+   "name": "Schomberger A",
+   "extent_m": [
+    90890,
+    211749,
+    162472,
+    357974
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-03-30",
+    "2023-03-30"
+   ],
+   "bytes_full": 2362232013,
+   "bytes_5m": 287309824
+  },
+  {
+   "kind": "u",
+   "folder": "schombergera02",
+   "tail": "p782s0235_fall_07am",
+   "title": "Schomberger A uncontrolled mosaic",
+   "name": "Schomberger A",
+   "extent_m": [
+    126542,
+    303947,
+    159838,
+    354766
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-04-26",
+    "2023-04-26"
+   ],
+   "bytes_full": 929038336,
+   "bytes_5m": 98566144
+  },
+  {
+   "kind": "u",
+   "folder": "schrodingerg02",
+   "tail": "p749s1395_spring_09am",
+   "title": "Schroedinger G uncontrolled mosaic",
+   "name": "Schroedinger G",
+   "extent_m": [
+    240070,
+    -419230,
+    357364,
+    -279210
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-09-14",
+    "2023-09-15"
+   ],
+   "bytes_full": 344981504,
+   "bytes_5m": 58720256
+  },
+  {
+   "kind": "u",
+   "folder": "schrodingerj01",
+   "tail": "p797s1556_fall_09am",
+   "title": "Schroedinger J uncontrolled mosaic",
+   "name": "Schroedinger J",
+   "extent_m": [
+    91118,
+    -353624,
+    167914,
+    -218560
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-03-20",
+    "2023-03-20"
+   ],
+   "bytes_full": 833617920,
+   "bytes_5m": 100663296
+  },
+  {
+   "kind": "u",
+   "folder": "scott01",
+   "tail": "p799s0432_summer_10am",
+   "title": "Scott uncontrolled mosaic",
+   "name": "Scott",
+   "extent_m": [
+    178418,
+    179894,
+    240845,
+    266819
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-03-01",
+    "2023-03-01"
+   ],
+   "bytes_full": 1181116006,
+   "bytes_5m": 125829120
+  },
+  {
+   "kind": "u",
+   "folder": "scott02",
+   "tail": "p804s0465_fall_08am",
+   "title": "Scott uncontrolled mosaic",
+   "name": "Scott",
+   "extent_m": [
+    144920,
+    116955,
+    276505,
+    282358
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-03-28",
+    "2023-03-28"
+   ],
+   "bytes_full": 6442450944,
+   "bytes_5m": 775946240
+  },
+  {
+   "kind": "u",
+   "folder": "scott03",
+   "tail": "p830s0554_winter_11am",
+   "title": "Scott uncontrolled mosaic",
+   "name": "Scott",
+   "extent_m": [
+    100880,
+    58351,
+    248723,
+    183033
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-08-24",
+    "2023-08-25"
+   ],
+   "bytes_full": 3972844749,
+   "bytes_5m": 601882624
+  },
+  {
+   "kind": "u",
+   "folder": "scott04",
+   "tail": "p805s0394_winter_11am",
+   "title": "Scott uncontrolled mosaic",
+   "name": "Scott",
+   "extent_m": [
+    126950,
+    175254,
+    239486,
+    270125
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-08-25",
+    "2023-08-26"
+   ],
+   "bytes_full": 3006477107,
+   "bytes_5m": 449839104
+  },
+  {
+   "kind": "u",
+   "folder": "scott05",
+   "tail": "p831s0484_fall_07am",
+   "title": "Scott uncontrolled mosaic",
+   "name": "Scott",
+   "extent_m": [
+    79859,
+    64757,
+    234291,
+    214008
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2024-04-12",
+    "2024-04-14"
+   ],
+   "bytes_full": 10093173146,
+   "bytes_5m": 1073741824
+  },
+  {
+   "kind": "u",
+   "folder": "scotte01",
+   "tail": "p803s0371_summer_10am",
+   "title": "Scott E uncontrolled mosaic",
+   "name": "Scott E",
+   "extent_m": [
+    148181,
+    206362,
+    206947,
+    263078
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-03-01",
+    "2023-03-02"
+   ],
+   "bytes_full": 1181116006,
+   "bytes_5m": 125829120
+  },
+  {
+   "kind": "u",
+   "folder": "scotte02",
+   "tail": "p803s0332_fall_08am",
+   "title": "Scott E uncontrolled mosaic",
+   "name": "Scott E",
+   "extent_m": [
+    97046,
+    160675,
+    224016,
+    330706
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-03-29",
+    "2023-03-30"
+   ],
+   "bytes_full": 5153960755,
+   "bytes_5m": 563085312
+  },
+  {
+   "kind": "u",
+   "folder": "scotte03",
+   "tail": "p806s0362_fall_07am",
+   "title": "Scott E uncontrolled mosaic",
+   "name": "Scott E",
+   "extent_m": [
+    135160,
+    192045,
+    203414,
+    270149
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-04-25",
+    "2023-04-25"
+   ],
+   "bytes_full": 1932735283,
+   "bytes_5m": 206569472
+  },
+  {
+   "kind": "u",
+   "folder": "scotte04",
+   "tail": "p807s0361_winter_11am",
+   "title": "Scott E uncontrolled mosaic",
+   "name": "Scott E",
+   "extent_m": [
+    126950,
+    187165,
+    206144,
+    270125
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-08-26",
+    "2023-08-26"
+   ],
+   "bytes_full": 1503238554,
+   "bytes_5m": 233832448
+  },
+  {
+   "kind": "u",
+   "folder": "scottm01",
+   "tail": "p842s0352_winter_04pm",
+   "title": "Scott M uncontrolled mosaic",
+   "name": "Scott M",
+   "extent_m": [
+    44120,
+    73897,
+    158644,
+    213385
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-06-05",
+    "2023-06-05"
+   ],
+   "bytes_full": 3543348019,
+   "bytes_5m": 519045120
+  },
+  {
+   "kind": "u",
+   "folder": "scottm02",
+   "tail": "p853s0337_winter_02pm",
+   "title": "Scott M uncontrolled mosaic",
+   "name": "Scott M",
+   "extent_m": [
+    17917,
+    33543,
+    139981,
+    203477
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-07-02",
+    "2023-07-03"
+   ],
+   "bytes_full": 4294967296,
+   "bytes_5m": 635437056
+  },
+  {
+   "kind": "u",
+   "folder": "scottm03",
+   "tail": "p847s0352_winter_11am",
+   "title": "Scott M uncontrolled mosaic",
+   "name": "Scott M",
+   "extent_m": [
+    57450,
+    91563,
+    128056,
+    171800
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-08-26",
+    "2023-08-26"
+   ],
+   "bytes_full": 1288490189,
+   "bytes_5m": 199229440
+  },
+  {
+   "kind": "u",
+   "folder": "scottm04",
+   "tail": "p846s0347_spring_09am",
+   "title": "Scott M uncontrolled mosaic",
+   "name": "Scott M",
+   "extent_m": [
+    37120,
+    68961,
+    151050,
+    202954
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-09-22",
+    "2023-09-23"
+   ],
+   "bytes_full": 2147483648,
+   "bytes_5m": 315621376
+  },
+  {
+   "kind": "u",
+   "folder": "scottm05",
+   "tail": "p836s0357_fall_09am",
+   "title": "Scott M uncontrolled mosaic",
+   "name": "Scott M",
+   "extent_m": [
+    65832,
+    97612,
+    161064,
+    218565
+   ],
+   "m_per_px": 1.5,
+   "pictures": [
+    "2024-03-18",
+    "2024-03-18"
+   ],
+   "bytes_full": 2576980378,
+   "bytes_5m": 250609664
+  },
+  {
+   "kind": "u",
+   "folder": "shackleton01",
+   "tail": "p897s1517_summer_10pm",
+   "title": "Shackleton uncontrolled mosaic",
+   "name": "Shackleton",
+   "extent_m": [
+    -5250,
+    -21046,
+    13404,
+    5932
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-01-07",
+    "2023-01-07"
+   ],
+   "bytes_full": 291504128,
+   "bytes_5m": 42991616
+  },
+  {
+   "kind": "u",
+   "folder": "shackleton02",
+   "tail": "p897s1168_summer_06am",
+   "title": "Shackleton uncontrolled mosaic",
+   "name": "Shackleton",
+   "extent_m": [
+    -7406,
+    -19384,
+    21759,
+    12141
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-01-19",
+    "2023-01-20"
+   ],
+   "bytes_full": 427819008,
+   "bytes_5m": 62914560
+  },
+  {
+   "kind": "u",
+   "folder": "shackleton03",
+   "tail": "p874s1266_summer_12pm",
+   "title": "Shackleton uncontrolled mosaic",
+   "name": "Shackleton",
+   "extent_m": [
+    1154,
+    -99207,
+    127320,
+    3939
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-01-25",
+    "2023-01-26"
+   ],
+   "bytes_full": 2040109466,
+   "bytes_5m": 249561088
+  },
+  {
+   "kind": "u",
+   "folder": "shackleton04",
+   "tail": "p876s0593_spring_09am",
+   "title": "Shackleton uncontrolled mosaic",
+   "name": "Shackleton",
+   "extent_m": [
+    -17626,
+    -19819,
+    140830,
+    92845
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-09-19",
+    "2023-09-21"
+   ],
+   "bytes_full": 8053063680,
+   "bytes_5m": 1181116006
+  },
+  {
+   "kind": "u",
+   "folder": "shackleton05",
+   "tail": "p889s1427_spring_06pm",
+   "title": "Shackleton uncontrolled mosaic",
+   "name": "Shackleton",
+   "extent_m": [
+    -49676,
+    -82176,
+    89893,
+    29412
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-11-22",
+    "2023-11-24"
+   ],
+   "bytes_full": 6979321856,
+   "bytes_5m": 832569344
+  },
+  {
+   "kind": "u",
+   "folder": "shackleton06",
+   "tail": "p883s0479_summer_05pm",
+   "title": "Shackleton uncontrolled mosaic",
+   "name": "Shackleton",
+   "extent_m": [
+    -22216,
+    -28318,
+    100563,
+    99182
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-11-28",
+    "2023-11-30"
+   ],
+   "bytes_full": 5368709120,
+   "bytes_5m": 571473920
+  },
+  {
+   "kind": "u",
+   "folder": "shackleton07",
+   "tail": "p891s2427_summer_03pm",
+   "title": "Shackleton uncontrolled mosaic",
+   "name": "Shackleton",
+   "extent_m": [
+    -108009,
+    -54640,
+    57771,
+    28701
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-12-10",
+    "2023-12-11"
+   ],
+   "bytes_full": 3221225472,
+   "bytes_5m": 485490688
+  },
+  {
+   "kind": "u",
+   "folder": "shackleton08",
+   "tail": "p887s2383_summer_01pm",
+   "title": "Shackleton uncontrolled mosaic",
+   "name": "Shackleton",
+   "extent_m": [
+    -112322,
+    -65560,
+    44032,
+    23307
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-01-06",
+    "2024-01-08"
+   ],
+   "bytes_full": 3650722202,
+   "bytes_5m": 547356672
+  },
+  {
+   "kind": "u",
+   "folder": "shackleton09",
+   "tail": "p880s1143_summer_01pm",
+   "title": "Shackleton uncontrolled mosaic",
+   "name": "Shackleton",
+   "extent_m": [
+    -35948,
+    -69744,
+    144566,
+    20687
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-01-16",
+    "2024-01-18"
+   ],
+   "bytes_full": 3435973837,
+   "bytes_5m": 416284672
+  },
+  {
+   "kind": "u",
+   "folder": "shackletondegerlacheridge01",
+   "tail": "p884s0447_summer_09am",
+   "title": "Shackleton de Gerlache Ridge uncontrolled mosaic",
+   "name": "Shackleton de Gerlache Ridge",
+   "extent_m": [
+    -37691,
+    -19696,
+    104037,
+    86841
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-02-27",
+    "2023-03-01"
+   ],
+   "bytes_full": 3435973837,
+   "bytes_5m": 402653184
+  },
+  {
+   "kind": "u",
+   "folder": "shackletondegerlacheridge02",
+   "tail": "p889s2995_fall_08am",
+   "title": "Shackleton de Gerlache Ridge uncontrolled mosaic",
+   "name": "Shackleton de Gerlache Ridge",
+   "extent_m": [
+    -112640,
+    -44530,
+    52254,
+    78694
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-04-04",
+    "2023-04-07"
+   ],
+   "bytes_full": 5261334938,
+   "bytes_5m": 701497344
+  },
+  {
+   "kind": "u",
+   "folder": "shackletondegerlacheridge03",
+   "tail": "p892s2531_fall_03am",
+   "title": "Shackleton de Gerlache Ridge uncontrolled mosaic",
+   "name": "Shackleton de Gerlache Ridge",
+   "extent_m": [
+    -80977,
+    -32936,
+    36047,
+    19291
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-05-03",
+    "2023-05-03"
+   ],
+   "bytes_full": 1610612736,
+   "bytes_5m": 206569472
+  },
+  {
+   "kind": "u",
+   "folder": "shackletondegerlacheridge04",
+   "tail": "p899s2397_fall_07am",
+   "title": "Shackleton de Gerlache Ridge uncontrolled mosaic",
+   "name": "Shackleton de Gerlache Ridge",
+   "extent_m": [
+    -13673,
+    -10971,
+    9430,
+    8491
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-05-08",
+    "2023-05-09"
+   ],
+   "bytes_full": 208666624,
+   "bytes_5m": 28311552
+  },
+  {
+   "kind": "u",
+   "folder": "shoemaker01",
+   "tail": "p887s0331_summer_12pm",
+   "title": "Shoemaker uncontrolled mosaic",
+   "name": "Shoemaker",
+   "extent_m": [
+    -67788,
+    4288,
+    109406,
+    59580
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-01-03",
+    "2023-01-04"
+   ],
+   "bytes_full": 2040109466,
+   "bytes_5m": 301989888
+  },
+  {
+   "kind": "u",
+   "folder": "shoemaker02",
+   "tail": "p862s0549_summer_02pm",
+   "title": "Shoemaker uncontrolled mosaic",
+   "name": "Shoemaker",
+   "extent_m": [
+    1089,
+    340,
+    187632,
+    132444
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-01-03",
+    "2023-01-06"
+   ],
+   "bytes_full": 5583457485,
+   "bytes_5m": 737148928
+  },
+  {
+   "kind": "u",
+   "folder": "shoemaker03",
+   "tail": "p875s0410_spring_09am",
+   "title": "Shoemaker uncontrolled mosaic",
+   "name": "Shoemaker",
+   "extent_m": [
+    -26406,
+    -18890,
+    125216,
+    132557
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-09-21",
+    "2023-09-23"
+   ],
+   "bytes_full": 10522669875,
+   "bytes_5m": 1503238554
+  },
+  {
+   "kind": "u",
+   "folder": "slater01",
+   "tail": "p873s1240_summer_01pm",
+   "title": "Slater uncontrolled mosaic",
+   "name": "Slater",
+   "extent_m": [
+    6487,
+    -95232,
+    127320,
+    5047
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-01-26",
+    "2023-01-27"
+   ],
+   "bytes_full": 2254857830,
+   "bytes_5m": 276824064
+  },
+  {
+   "kind": "u",
+   "folder": "slater02",
+   "tail": "p874s1209_summer_10am",
+   "title": "Slater uncontrolled mosaic",
+   "name": "Slater",
+   "extent_m": [
+    -5754,
+    -92113,
+    138854,
+    12408
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-02-22",
+    "2023-02-23"
+   ],
+   "bytes_full": 3221225472,
+   "bytes_5m": 383778816
+  },
+  {
+   "kind": "u",
+   "folder": "slater03",
+   "tail": "p876s1242_spring_10am",
+   "title": "Slater uncontrolled mosaic",
+   "name": "Slater",
+   "extent_m": [
+    -18002,
+    -113962,
+    140617,
+    30676
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-09-14",
+    "2023-09-18"
+   ],
+   "bytes_full": 6764573491,
+   "bytes_5m": 1019215872
+  },
+  {
+   "kind": "u",
+   "folder": "slater04",
+   "tail": "p891s1326_spring_06pm",
+   "title": "Slater uncontrolled mosaic",
+   "name": "Slater",
+   "extent_m": [
+    -49676,
+    -66057,
+    89893,
+    29084
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-11-23",
+    "2023-11-24"
+   ],
+   "bytes_full": 4617089843,
+   "bytes_5m": 552599552
+  },
+  {
+   "kind": "u",
+   "folder": "slater05",
+   "tail": "p887s1266_summer_02pm",
+   "title": "Slater uncontrolled mosaic",
+   "name": "Slater",
+   "extent_m": [
+    -35183,
+    -66725,
+    97111,
+    20687
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-01-17",
+    "2024-01-17"
+   ],
+   "bytes_full": 2040109466,
+   "bytes_5m": 244318208
+  },
+  {
+   "kind": "u",
+   "folder": "spudis01",
+   "tail": "p889s3107_summer_02pm",
+   "title": "Spudis uncontrolled mosaic",
+   "name": "Spudis",
+   "extent_m": [
+    -69014,
+    -21716,
+    17850,
+    65680
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-01-12",
+    "2023-01-13"
+   ],
+   "bytes_full": 1395864371,
+   "bytes_5m": 226492416
+  },
+  {
+   "kind": "u",
+   "folder": "spudis02",
+   "tail": "p885s0397_summer_11am",
+   "title": "Spudis uncontrolled mosaic",
+   "name": "Spudis",
+   "extent_m": [
+    -43088,
+    -20145,
+    99322,
+    87837
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-01-31",
+    "2023-02-02"
+   ],
+   "bytes_full": 3650722202,
+   "bytes_5m": 434110464
+  },
+  {
+   "kind": "u",
+   "folder": "spudis03",
+   "tail": "p884s2963_summer_11am",
+   "title": "Spudis uncontrolled mosaic",
+   "name": "Spudis",
+   "extent_m": [
+    -107909,
+    -25127,
+    19836,
+    68626
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-02-09",
+    "2023-02-09"
+   ],
+   "bytes_full": 1503238554,
+   "bytes_5m": 229638144
+  },
+  {
+   "kind": "u",
+   "folder": "spudis04",
+   "tail": "p885s0604_summer_04pm",
+   "title": "Spudis uncontrolled mosaic",
+   "name": "Spudis",
+   "extent_m": [
+    -32320,
+    -7420,
+    112812,
+    53054
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-11-27",
+    "2023-11-27"
+   ],
+   "bytes_full": 2254857830,
+   "bytes_5m": 273678336
+  },
+  {
+   "kind": "u",
+   "folder": "spudis05",
+   "tail": "p898s0253_summer_10pm",
+   "title": "Spudis uncontrolled mosaic",
+   "name": "Spudis",
+   "extent_m": [
+    -73861,
+    -38876,
+    79664,
+    51145
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-12-07",
+    "2023-12-08"
+   ],
+   "bytes_full": 3650722202,
+   "bytes_5m": 478150656
+  },
+  {
+   "kind": "u",
+   "folder": "spudis06",
+   "tail": "p876s3036_fall_07am",
+   "title": "Spudis uncontrolled mosaic",
+   "name": "Spudis",
+   "extent_m": [
+    -134868,
+    -21290,
+    11789,
+    103077
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-04-21",
+    "2024-04-22"
+   ],
+   "bytes_full": 7301444403,
+   "bytes_5m": 1073741824
+  },
+  {
+   "kind": "u",
+   "folder": "stose01",
+   "tail": "p884s0319_fall_09pm",
+   "title": "Stose uncontrolled mosaic",
+   "name": "Stose",
+   "extent_m": [
+    -21746,
+    -25475,
+    73672,
+    108876
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-03-15",
+    "2023-03-16"
+   ],
+   "bytes_full": 1717986918,
+   "bytes_5m": 255852544
+  },
+  {
+   "kind": "u",
+   "folder": "stose02",
+   "tail": "p849s0305_summer_05pm",
+   "title": "Stose uncontrolled mosaic",
+   "name": "Stose",
+   "extent_m": [
+    41007,
+    54116,
+    115056,
+    210698
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-12-01",
+    "2023-12-01"
+   ],
+   "bytes_full": 3221225472,
+   "bytes_5m": 389021696
+  },
+  {
+   "kind": "u",
+   "folder": "svedberg01",
+   "tail": "p812s0656_summer_10am",
+   "title": "Svedberg uncontrolled mosaic",
+   "name": "Svedberg",
+   "extent_m": [
+    225714,
+    99870,
+    260467,
+    120198
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-02-27",
+    "2023-02-27"
+   ],
+   "bytes_full": 173015040,
+   "bytes_5m": 20971520
+  },
+  {
+   "kind": "u",
+   "folder": "svedberg02",
+   "tail": "p804s0649_fall_08am",
+   "title": "Svedberg uncontrolled mosaic",
+   "name": "Svedberg",
+   "extent_m": [
+    194218,
+    94573,
+    336367,
+    153442
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-03-26",
+    "2023-03-27"
+   ],
+   "bytes_full": 1181116006,
+   "bytes_5m": 140509184
+  },
+  {
+   "kind": "u",
+   "folder": "svedberg03",
+   "tail": "p833s0651_winter_11am",
+   "title": "Svedberg uncontrolled mosaic",
+   "name": "Svedberg",
+   "extent_m": [
+    112381,
+    41798,
+    258780,
+    130748
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-08-24",
+    "2023-08-24"
+   ],
+   "bytes_full": 1932735283,
+   "bytes_5m": 285212672
+  },
+  {
+   "kind": "u",
+   "folder": "svedberg04",
+   "tail": "p836s0654_spring_07am",
+   "title": "Svedberg uncontrolled mosaic",
+   "name": "Svedberg",
+   "extent_m": [
+    99894,
+    38811,
+    252155,
+    122288
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-10-18",
+    "2023-10-18"
+   ],
+   "bytes_full": 2899102925,
+   "bytes_5m": 423624704
+  },
+  {
+   "kind": "u",
+   "folder": "svedberg05",
+   "tail": "p835s0640_fall_09am",
+   "title": "Svedberg uncontrolled mosaic",
+   "name": "Svedberg",
+   "extent_m": [
+    102546,
+    56428,
+    250891,
+    116056
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-03-15",
+    "2024-03-16"
+   ],
+   "bytes_full": 2040109466,
+   "bytes_5m": 248512512
+  },
+  {
+   "kind": "u",
+   "folder": "svedberg06",
+   "tail": "p832s0644_fall_07am",
+   "title": "Svedberg uncontrolled mosaic",
+   "name": "Svedberg",
+   "extent_m": [
+    110186,
+    58070,
+    261819,
+    119784
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-04-12",
+    "2024-04-12"
+   ],
+   "bytes_full": 2791728742,
+   "bytes_5m": 333447168
+  },
+  {
+   "kind": "u",
+   "folder": "sverdrup01",
+   "tail": "p870s2166_winter_01pm",
+   "title": "Sverdrup uncontrolled mosaic",
+   "name": "Sverdrup",
+   "extent_m": [
+    -133890,
+    -155820,
+    25480,
+    9780
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-07-15",
+    "2023-07-17"
+   ],
+   "bytes_full": 11811160064,
+   "bytes_5m": 1503238554
+  },
+  {
+   "kind": "u",
+   "folder": "sverdrup02",
+   "tail": "p872s2202_spring_08am",
+   "title": "Sverdrup uncontrolled mosaic",
+   "name": "Sverdrup",
+   "extent_m": [
+    -119432,
+    -129819,
+    9000,
+    -853
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-10-05",
+    "2023-10-06"
+   ],
+   "bytes_full": 8697308774,
+   "bytes_5m": 1073741824
+  },
+  {
+   "kind": "u",
+   "folder": "sverdrup03",
+   "tail": "p886s2159_fall_06am",
+   "title": "Sverdrup uncontrolled mosaic",
+   "name": "Sverdrup",
+   "extent_m": [
+    -106126,
+    -120411,
+    55009,
+    49803
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-04-25",
+    "2024-04-30"
+   ],
+   "bytes_full": 10737418240,
+   "bytes_5m": 1610612736
+  },
+  {
+   "kind": "u",
+   "folder": "vonbaeyer01",
+   "tail": "p814s0621_summer_10am",
+   "title": "von Baeyer uncontrolled mosaic",
+   "name": "von Baeyer",
+   "extent_m": [
+    215936,
+    110322,
+    243752,
+    133162
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-02-27",
+    "2023-02-27"
+   ],
+   "bytes_full": 208666624,
+   "bytes_5m": 22020096
+  },
+  {
+   "kind": "u",
+   "folder": "vonbaeyer02",
+   "tail": "p808s0620_fall_08am",
+   "title": "von Baeyer uncontrolled mosaic",
+   "name": "von Baeyer",
+   "extent_m": [
+    162854,
+    99264,
+    328584,
+    162573
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-03-27",
+    "2023-03-27"
+   ],
+   "bytes_full": 2362232013,
+   "bytes_5m": 256901120
+  },
+  {
+   "kind": "u",
+   "folder": "vonbaeyer03",
+   "tail": "p816s0621_fall_07am",
+   "title": "von Baeyer uncontrolled mosaic",
+   "name": "von Baeyer",
+   "extent_m": [
+    209654,
+    107046,
+    242205,
+    132149
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-04-23",
+    "2023-04-23"
+   ],
+   "bytes_full": 377487360,
+   "bytes_5m": 39845888
+  },
+  {
+   "kind": "u",
+   "folder": "vonbaeyer04",
+   "tail": "p843s0634_fall_04pm",
+   "title": "von Baeyer uncontrolled mosaic",
+   "name": "von Baeyer",
+   "extent_m": [
+    82448,
+    32456,
+    228942,
+    123540
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-06-03",
+    "2023-06-03"
+   ],
+   "bytes_full": 2147483648,
+   "bytes_5m": 352321536
+  },
+  {
+   "kind": "u",
+   "folder": "vonbaeyer05",
+   "tail": "p832s0617_winter_11am",
+   "title": "von Baeyer uncontrolled mosaic",
+   "name": "von Baeyer",
+   "extent_m": [
+    110137,
+    50111,
+    255115,
+    146465
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-08-24",
+    "2023-08-24"
+   ],
+   "bytes_full": 1825361101,
+   "bytes_5m": 269484032
+  },
+  {
+   "kind": "u",
+   "folder": "vonbaeyer06",
+   "tail": "p833s0615_spring_09am",
+   "title": "von Baeyer uncontrolled mosaic",
+   "name": "von Baeyer",
+   "extent_m": [
+    102524,
+    43672,
+    253472,
+    149468
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-09-20",
+    "2023-09-21"
+   ],
+   "bytes_full": 1932735283,
+   "bytes_5m": 312475648
+  },
+  {
+   "kind": "u",
+   "folder": "vonbaeyer07",
+   "tail": "p837s0620_spring_07am",
+   "title": "von Baeyer uncontrolled mosaic",
+   "name": "von Baeyer",
+   "extent_m": [
+    94597,
+    43740,
+    242854,
+    135451
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-10-18",
+    "2023-10-18"
+   ],
+   "bytes_full": 2684354560,
+   "bytes_5m": 394264576
+  },
+  {
+   "kind": "u",
+   "folder": "vonbaeyer08",
+   "tail": "p837s0606_fall_09am",
+   "title": "von Baeyer uncontrolled mosaic",
+   "name": "von Baeyer",
+   "extent_m": [
+    101933,
+    59018,
+    229202,
+    127323
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2024-03-16",
+    "2024-03-16"
+   ],
+   "bytes_full": 1503238554,
+   "bytes_5m": 157286400
+  },
+  {
+   "kind": "u",
+   "folder": "vonbaeyer09",
+   "tail": "p835s0610_winter_03pm",
+   "title": "von Baeyer uncontrolled mosaic",
+   "name": "von Baeyer",
+   "extent_m": [
+    96594,
+    41668,
+    247544,
+    149150
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2024-06-20",
+    "2024-06-20"
+   ],
+   "bytes_full": 3221225472,
+   "bytes_5m": 520093696
+  },
+  {
+   "kind": "u",
+   "folder": "wapowski01",
+   "tail": "p816s0538_fall_08am",
+   "title": "Wapowski uncontrolled mosaic",
+   "name": "Wapowski",
+   "extent_m": [
+    145920,
+    107546,
+    267192,
+    194696
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-03-27",
+    "2023-03-27"
+   ],
+   "bytes_full": 1932735283,
+   "bytes_5m": 208666624
+  },
+  {
+   "kind": "u",
+   "folder": "wapowski02",
+   "tail": "p838s0536_fall_06pm",
+   "title": "Wapowski uncontrolled mosaic",
+   "name": "Wapowski",
+   "extent_m": [
+    125185,
+    89275,
+    178839,
+    134476
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-05-08",
+    "2023-05-08"
+   ],
+   "bytes_full": 683671552,
+   "bytes_5m": 99614720
+  },
+  {
+   "kind": "u",
+   "folder": "wapowski03",
+   "tail": "p843s0544_winter_04pm",
+   "title": "Wapowski uncontrolled mosaic",
+   "name": "Wapowski",
+   "extent_m": [
+    75979,
+    46654,
+    206684,
+    155354
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-06-04",
+    "2023-06-04"
+   ],
+   "bytes_full": 1717986918,
+   "bytes_5m": 248512512
+  },
+  {
+   "kind": "u",
+   "folder": "wapowski04",
+   "tail": "p831s0539_winter_11am",
+   "title": "Wapowski uncontrolled mosaic",
+   "name": "Wapowski",
+   "extent_m": [
+    101388,
+    67716,
+    236506,
+    178904
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-08-25",
+    "2023-08-25"
+   ],
+   "bytes_full": 1932735283,
+   "bytes_5m": 294649856
+  },
+  {
+   "kind": "u",
+   "folder": "wapowski05",
+   "tail": "p837s0534_fall_09am",
+   "title": "Wapowski uncontrolled mosaic",
+   "name": "Wapowski",
+   "extent_m": [
+    94909,
+    74549,
+    214187,
+    155373
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2024-03-16",
+    "2024-03-16"
+   ],
+   "bytes_full": 1610612736,
+   "bytes_5m": 171966464
+  },
+  {
+   "kind": "u",
+   "folder": "wapowski06",
+   "tail": "p831s0544_winter_05pm",
+   "title": "Wapowski uncontrolled mosaic",
+   "name": "Wapowski",
+   "extent_m": [
+    104538,
+    68658,
+    235809,
+    175404
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-05-24",
+    "2024-05-24"
+   ],
+   "bytes_full": 1503238554,
+   "bytes_5m": 219152384
+  },
+  {
+   "kind": "u",
+   "folder": "wapowski07",
+   "tail": "p835s0541_winter_03pm",
+   "title": "Wapowski uncontrolled mosaic",
+   "name": "Wapowski",
+   "extent_m": [
+    93524,
+    60034,
+    225927,
+    171435
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-06-20",
+    "2024-06-20"
+   ],
+   "bytes_full": 1610612736,
+   "bytes_5m": 235929600
+  },
+  {
+   "kind": "u",
+   "folder": "wiechert01",
+   "tail": "p849s1664_summer_01pm",
+   "title": "Wiechert uncontrolled mosaic",
+   "name": "Wiechert",
+   "extent_m": [
+    7577,
+    -241388,
+    65146,
+    -58480
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-01-24",
+    "2023-01-24"
+   ],
+   "bytes_full": 1717986918,
+   "bytes_5m": 205520896
+  },
+  {
+   "kind": "u",
+   "folder": "wiechert02",
+   "tail": "p840s1634_summer_11am",
+   "title": "Wiechert uncontrolled mosaic",
+   "name": "Wiechert",
+   "extent_m": [
+    29731,
+    -212728,
+    74157,
+    -135519
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-02-20",
+    "2023-02-20"
+   ],
+   "bytes_full": 1073741824,
+   "bytes_5m": 132120576
+  },
+  {
+   "kind": "u",
+   "folder": "wiechert03",
+   "tail": "p829s1619_fall_09am",
+   "title": "Wiechert uncontrolled mosaic",
+   "name": "Wiechert",
+   "extent_m": [
+    26931,
+    -285206,
+    107350,
+    -126205
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-03-19",
+    "2023-03-20"
+   ],
+   "bytes_full": 3006477107,
+   "bytes_5m": 363855872
+  },
+  {
+   "kind": "u",
+   "folder": "wiechert04",
+   "tail": "p832s1614_fall_07am",
+   "title": "Wiechert uncontrolled mosaic",
+   "name": "Wiechert",
+   "extent_m": [
+    27758,
+    -274402,
+    103953,
+    -116588
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-04-16",
+    "2023-04-16"
+   ],
+   "bytes_full": 2791728742,
+   "bytes_5m": 326107136
+  },
+  {
+   "kind": "u",
+   "folder": "wiechert05",
+   "tail": "p844s1611_fall_04pm",
+   "title": "Wiechert uncontrolled mosaic",
+   "name": "Wiechert",
+   "extent_m": [
+    15069,
+    -242248,
+    95475,
+    -80351
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-05-26",
+    "2023-05-27"
+   ],
+   "bytes_full": 6120328397,
+   "bytes_5m": 903872512
+  },
+  {
+   "kind": "u",
+   "folder": "wiechert06",
+   "tail": "p829s1634_winter_11am",
+   "title": "Wiechert uncontrolled mosaic",
+   "name": "Wiechert",
+   "extent_m": [
+    19084,
+    -285851,
+    104869,
+    -128814
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-08-15",
+    "2023-08-16"
+   ],
+   "bytes_full": 4831838208,
+   "bytes_5m": 728760320
+  },
+  {
+   "kind": "u",
+   "folder": "wiechert07",
+   "tail": "p835s1617_spring_09am",
+   "title": "Wiechert uncontrolled mosaic",
+   "name": "Wiechert",
+   "extent_m": [
+    19663,
+    -271637,
+    103681,
+    -100645
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-09-12",
+    "2023-09-13"
+   ],
+   "bytes_full": 5368709120,
+   "bytes_5m": 801112064
+  },
+  {
+   "kind": "u",
+   "folder": "wiechert08",
+   "tail": "p834s1613_spring_07am",
+   "title": "Wiechert uncontrolled mosaic",
+   "name": "Wiechert",
+   "extent_m": [
+    21136,
+    -272466,
+    107937,
+    -109303
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-10-09",
+    "2023-10-10"
+   ],
+   "bytes_full": 7516192768,
+   "bytes_5m": 1073741824
+  },
+  {
+   "kind": "u",
+   "folder": "wiechert09",
+   "tail": "p844s1623_summer_04pm",
+   "title": "Wiechert uncontrolled mosaic",
+   "name": "Wiechert",
+   "extent_m": [
+    5260,
+    -238007,
+    99098,
+    -88356
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-12-17",
+    "2023-12-18"
+   ],
+   "bytes_full": 4509715661,
+   "bytes_5m": 546308096
+  },
+  {
+   "kind": "u",
+   "folder": "wiechert10",
+   "tail": "p834s1646_fall_10am",
+   "title": "Wiechert uncontrolled mosaic",
+   "name": "Wiechert",
+   "extent_m": [
+    10498,
+    -271764,
+    96329,
+    -117351
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-03-08",
+    "2024-03-09"
+   ],
+   "bytes_full": 5046586573,
+   "bytes_5m": 618659840
+  },
+  {
+   "kind": "u",
+   "folder": "wiechert11",
+   "tail": "p840s1635_fall_08am",
+   "title": "Wiechert uncontrolled mosaic",
+   "name": "Wiechert",
+   "extent_m": [
+    7732,
+    -251923,
+    96310,
+    -99195
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-04-04",
+    "2024-04-05"
+   ],
+   "bytes_full": 5690831667,
+   "bytes_5m": 684720128
+  },
+  {
+   "kind": "u",
+   "folder": "wiechert12",
+   "tail": "p849s1586_winter_05pm",
+   "title": "Wiechert uncontrolled mosaic",
+   "name": "Wiechert",
+   "extent_m": [
+    11660,
+    -226005,
+    101061,
+    -62318
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-05-15",
+    "2024-05-16"
+   ],
+   "bytes_full": 6657199309,
+   "bytes_5m": 984612864
+  },
+  {
+   "kind": "u",
+   "folder": "wiechert13",
+   "tail": "p840s1624_winter_03pm",
+   "title": "Wiechert uncontrolled mosaic",
+   "name": "Wiechert",
+   "extent_m": [
+    14419,
+    -261774,
+    96512,
+    -86967
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-06-11",
+    "2024-06-12"
+   ],
+   "bytes_full": 6227702579,
+   "bytes_5m": 933232640
+  },
+  {
+   "kind": "u",
+   "folder": "wiecherta01",
+   "tail": "p821s1686_summer_01pm",
+   "title": "Wiechert A uncontrolled mosaic",
+   "name": "Wiechert A",
+   "extent_m": [
+    38592,
+    -244816,
+    56277,
+    -224300
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-01-23",
+    "2023-01-23"
+   ],
+   "bytes_full": 138412032,
+   "bytes_5m": 18874368
+  },
+  {
+   "kind": "u",
+   "folder": "wiecherta02",
+   "tail": "p826s1694_fall_09am",
+   "title": "Wiechert A uncontrolled mosaic",
+   "name": "Wiechert A",
+   "extent_m": [
+    15620,
+    -298736,
+    66888,
+    -141508
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-03-19",
+    "2023-03-19"
+   ],
+   "bytes_full": 1825361101,
+   "bytes_5m": 225443840
+  },
+  {
+   "kind": "u",
+   "folder": "wiecherta03",
+   "tail": "p820s1684_fall_07am",
+   "title": "Wiechert A uncontrolled mosaic",
+   "name": "Wiechert A",
+   "extent_m": [
+    38388,
+    -255994,
+    59842,
+    -220759
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-04-15",
+    "2023-04-15"
+   ],
+   "bytes_full": 405798912,
+   "bytes_5m": 49283072
+  },
+  {
+   "kind": "u",
+   "folder": "wiecherta04",
+   "tail": "p844s1656_fall_04pm",
+   "title": "Wiechert A uncontrolled mosaic",
+   "name": "Wiechert A",
+   "extent_m": [
+    15068,
+    -242246,
+    68778,
+    -84236
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-05-26",
+    "2023-05-26"
+   ],
+   "bytes_full": 5261334938,
+   "bytes_5m": 696254464
+  },
+  {
+   "kind": "u",
+   "folder": "wiecherta05",
+   "tail": "p835s1663_spring_09am",
+   "title": "Wiechert A uncontrolled mosaic",
+   "name": "Wiechert A",
+   "extent_m": [
+    19663,
+    -271636,
+    73863,
+    -112464
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-09-12",
+    "2023-09-12"
+   ],
+   "bytes_full": 3221225472,
+   "bytes_5m": 430964736
+  },
+  {
+   "kind": "u",
+   "folder": "wiecherta06",
+   "tail": "p829s1701_fall_06am",
+   "title": "Wiechert A uncontrolled mosaic",
+   "name": "Wiechert A",
+   "extent_m": [
+    10525,
+    -291768,
+    63690,
+    -135478
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-05-01",
+    "2024-05-02"
+   ],
+   "bytes_full": 4509715661,
+   "bytes_5m": 536870912
+  },
+  {
+   "kind": "u",
+   "folder": "wiecherte01",
+   "tail": "p835s1764_summer_01pm",
+   "title": "Wiechert E uncontrolled mosaic",
+   "name": "Wiechert E",
+   "extent_m": [
+    4950,
+    -215334,
+    19962,
+    -180583
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-01-23",
+    "2023-01-23"
+   ],
+   "bytes_full": 192937984,
+   "bytes_5m": 26214400
+  },
+  {
+   "kind": "u",
+   "folder": "wiecherte02",
+   "tail": "p835s1741_summer_11am",
+   "title": "Wiechert E uncontrolled mosaic",
+   "name": "Wiechert E",
+   "extent_m": [
+    4606,
+    -232312,
+    36234,
+    -160794
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-02-19",
+    "2023-02-19"
+   ],
+   "bytes_full": 588251136,
+   "bytes_5m": 80740352
+  },
+  {
+   "kind": "u",
+   "folder": "wiecherte03",
+   "tail": "p833s1745_fall_09am",
+   "title": "Wiechert E uncontrolled mosaic",
+   "name": "Wiechert E",
+   "extent_m": [
+    -2828,
+    -291427,
+    42010,
+    -112646
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-03-18",
+    "2023-03-19"
+   ],
+   "bytes_full": 1503238554,
+   "bytes_5m": 206569472
+  },
+  {
+   "kind": "u",
+   "folder": "wiecherte04",
+   "tail": "p840s1757_fall_07am",
+   "title": "Wiechert E uncontrolled mosaic",
+   "name": "Wiechert E",
+   "extent_m": [
+    895,
+    -225697,
+    26161,
+    -134608
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-04-15",
+    "2023-04-15"
+   ],
+   "bytes_full": 962592768,
+   "bytes_5m": 131072000
+  },
+  {
+   "kind": "u",
+   "folder": "wiecherte05",
+   "tail": "p831s1753_winter_11am",
+   "title": "Wiechert E uncontrolled mosaic",
+   "name": "Wiechert E",
+   "extent_m": [
+    -3296,
+    -286148,
+    37714,
+    -131737
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-08-15",
+    "2023-08-15"
+   ],
+   "bytes_full": 2469606195,
+   "bytes_5m": 335544320
+  },
+  {
+   "kind": "u",
+   "folder": "wiecherte06",
+   "tail": "p836s1751_spring_09am",
+   "title": "Wiechert E uncontrolled mosaic",
+   "name": "Wiechert E",
+   "extent_m": [
+    -472,
+    -271287,
+    33467,
+    -113350
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-09-11",
+    "2023-09-12"
+   ],
+   "bytes_full": 2147483648,
+   "bytes_5m": 288358400
+  },
+  {
+   "kind": "u",
+   "folder": "wiecherte07",
+   "tail": "p837s1745_spring_07am",
+   "title": "Wiechert E uncontrolled mosaic",
+   "name": "Wiechert E",
+   "extent_m": [
+    1490,
+    -265068,
+    35158,
+    -115771
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-10-09",
+    "2023-10-09"
+   ],
+   "bytes_full": 2469606195,
+   "bytes_5m": 346030080
+  },
+  {
+   "kind": "u",
+   "folder": "wiecherte08",
+   "tail": "p844s1752_summer_02pm",
+   "title": "Wiechert E uncontrolled mosaic",
+   "name": "Wiechert E",
+   "extent_m": [
+    -9792,
+    -247484,
+    38304,
+    -93896
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2024-01-13",
+    "2024-01-13"
+   ],
+   "bytes_full": 1825361101,
+   "bytes_5m": 226492416
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertj01",
+   "tail": "p854s1836_summer_01pm",
+   "title": "Wiechert J uncontrolled mosaic",
+   "name": "Wiechert J",
+   "extent_m": [
+    -40882,
+    -256824,
+    23346,
+    -22561
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-01-22",
+    "2023-01-23"
+   ],
+   "bytes_full": 2576980378,
+   "bytes_5m": 351272960
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertj02",
+   "tail": "p862s1824_summer_11am",
+   "title": "Wiechert J uncontrolled mosaic",
+   "name": "Wiechert J",
+   "extent_m": [
+    -16974,
+    -189648,
+    7193,
+    -39782
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-02-19",
+    "2023-02-19"
+   ],
+   "bytes_full": 1181116006,
+   "bytes_5m": 166723584
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertj03",
+   "tail": "p838s1816_fall_09am",
+   "title": "Wiechert J uncontrolled mosaic",
+   "name": "Wiechert J",
+   "extent_m": [
+    -32873,
+    -261333,
+    22347,
+    -112646
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-03-18",
+    "2023-03-18"
+   ],
+   "bytes_full": 2147483648,
+   "bytes_5m": 293601280
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertj04",
+   "tail": "p842s1810_fall_07am",
+   "title": "Wiechert J uncontrolled mosaic",
+   "name": "Wiechert J",
+   "extent_m": [
+    -20399,
+    -225697,
+    14449,
+    -123952
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-04-14",
+    "2023-04-15"
+   ],
+   "bytes_full": 1503238554,
+   "bytes_5m": 206569472
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertj05",
+   "tail": "p844s1849_fall_05pm",
+   "title": "Wiechert J uncontrolled mosaic",
+   "name": "Wiechert J",
+   "extent_m": [
+    -52495,
+    -246753,
+    23672,
+    -92587
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-05-24",
+    "2023-05-25"
+   ],
+   "bytes_full": 9019431322,
+   "bytes_5m": 1181116006
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertj06",
+   "tail": "p878s1818_winter_01pm",
+   "title": "Wiechert J uncontrolled mosaic",
+   "name": "Wiechert J",
+   "extent_m": [
+    -25393,
+    -149562,
+    21170,
+    14904
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-07-18",
+    "2023-07-19"
+   ],
+   "bytes_full": 3221225472,
+   "bytes_5m": 429916160
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertj07",
+   "tail": "p831s1873_winter_11am",
+   "title": "Wiechert J uncontrolled mosaic",
+   "name": "Wiechert J",
+   "extent_m": [
+    -65948,
+    -284908,
+    13327,
+    -128129
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-08-14",
+    "2023-08-15"
+   ],
+   "bytes_full": 3758096384,
+   "bytes_5m": 522190848
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertj08",
+   "tail": "p839s1868_spring_09am",
+   "title": "Wiechert J uncontrolled mosaic",
+   "name": "Wiechert J",
+   "extent_m": [
+    -61238,
+    -265219,
+    17109,
+    -105331
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-09-10",
+    "2023-09-11"
+   ],
+   "bytes_full": 4402341478,
+   "bytes_5m": 597688320
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertj09",
+   "tail": "p838s1860_spring_08am",
+   "title": "Wiechert J uncontrolled mosaic",
+   "name": "Wiechert J",
+   "extent_m": [
+    -50848,
+    -263637,
+    11306,
+    -111917
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-10-08",
+    "2023-10-08"
+   ],
+   "bytes_full": 3435973837,
+   "bytes_5m": 476053504
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertj10",
+   "tail": "p842s1801_spring_05pm",
+   "title": "Wiechert J uncontrolled mosaic",
+   "name": "Wiechert J",
+   "extent_m": [
+    -35413,
+    -253764,
+    35066,
+    -95963
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-11-19",
+    "2023-11-20"
+   ],
+   "bytes_full": 7086696038,
+   "bytes_5m": 940572672
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertj11",
+   "tail": "p844s1784_summer_04pm",
+   "title": "Wiechert J uncontrolled mosaic",
+   "name": "Wiechert J",
+   "extent_m": [
+    -29975,
+    -256945,
+    39469,
+    -85487
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2023-12-16",
+    "2023-12-17"
+   ],
+   "bytes_full": 4294967296,
+   "bytes_5m": 586153984
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertj12",
+   "tail": "p835s1807_fall_10am",
+   "title": "Wiechert J uncontrolled mosaic",
+   "name": "Wiechert J",
+   "extent_m": [
+    -42460,
+    -274739,
+    37521,
+    -119815
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-03-07",
+    "2024-03-08"
+   ],
+   "bytes_full": 3435973837,
+   "bytes_5m": 475004928
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertj13",
+   "tail": "p840s1800_fall_08am",
+   "title": "Wiechert J uncontrolled mosaic",
+   "name": "Wiechert J",
+   "extent_m": [
+    -37395,
+    -260590,
+    37453,
+    -102128
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-04-03",
+    "2024-04-04"
+   ],
+   "bytes_full": 4294967296,
+   "bytes_5m": 592445440
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertj14",
+   "tail": "p839s1833_winter_03pm",
+   "title": "Wiechert J uncontrolled mosaic",
+   "name": "Wiechert J",
+   "extent_m": [
+    -60680,
+    -263657,
+    39514,
+    -106598
+   ],
+   "m_per_px": 1.8,
+   "pictures": [
+    "2024-06-09",
+    "2024-06-11"
+   ],
+   "bytes_full": 9771050598,
+   "bytes_5m": 1288490189
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertp01",
+   "tail": "p852s1498_summer_01pm",
+   "title": "Wiechert P uncontrolled mosaic",
+   "name": "Wiechert P",
+   "extent_m": [
+    29915,
+    -187418,
+    117310,
+    -65525
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-01-25",
+    "2023-01-25"
+   ],
+   "bytes_full": 957349888,
+   "bytes_5m": 117440512
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertp02",
+   "tail": "p845s1535_summer_11am",
+   "title": "Wiechert P uncontrolled mosaic",
+   "name": "Wiechert P",
+   "extent_m": [
+    53373,
+    -166794,
+    94574,
+    -130332
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-02-21",
+    "2023-02-21"
+   ],
+   "bytes_full": 476053504,
+   "bytes_5m": 58720256
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertp03",
+   "tail": "p830s1495_fall_09am",
+   "title": "Wiechert P uncontrolled mosaic",
+   "name": "Wiechert P",
+   "extent_m": [
+    53434,
+    -247778,
+    162034,
+    -117700
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-03-20",
+    "2023-03-21"
+   ],
+   "bytes_full": 2684354560,
+   "bytes_5m": 324009984
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertp04",
+   "tail": "p840s1486_fall_04pm",
+   "title": "Wiechert P uncontrolled mosaic",
+   "name": "Wiechert P",
+   "extent_m": [
+    42314,
+    -241228,
+    148438,
+    -70774
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-05-27",
+    "2023-05-28"
+   ],
+   "bytes_full": 5261334938,
+   "bytes_5m": 875560960
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertp05",
+   "tail": "p873s1417_winter_12pm",
+   "title": "Wiechert P uncontrolled mosaic",
+   "name": "Wiechert P",
+   "extent_m": [
+    7714,
+    -142006,
+    92847,
+    14535
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-07-20",
+    "2023-07-21"
+   ],
+   "bytes_full": 2147483648,
+   "bytes_5m": 331350016
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertp06",
+   "tail": "p832s1463_spring_09am",
+   "title": "Wiechert P uncontrolled mosaic",
+   "name": "Wiechert P",
+   "extent_m": [
+    48976,
+    -254868,
+    180413,
+    -89256
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2023-09-13",
+    "2023-09-14"
+   ],
+   "bytes_full": 5583457485,
+   "bytes_5m": 840957952
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertp07",
+   "tail": "p855s1489_spring_05pm",
+   "title": "Wiechert P uncontrolled mosaic",
+   "name": "Wiechert P",
+   "extent_m": [
+    10672,
+    -178163,
+    129264,
+    -53634
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-11-21",
+    "2023-11-22"
+   ],
+   "bytes_full": 5476083302,
+   "bytes_5m": 589299712
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertp08",
+   "tail": "p834s1493_fall_10am",
+   "title": "Wiechert P uncontrolled mosaic",
+   "name": "Wiechert P",
+   "extent_m": [
+    39989,
+    -244494,
+    164235,
+    -99274
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2024-03-09",
+    "2024-03-10"
+   ],
+   "bytes_full": 5261334938,
+   "bytes_5m": 583008256
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertp09",
+   "tail": "p846s1481_winter_05pm",
+   "title": "Wiechert P uncontrolled mosaic",
+   "name": "Wiechert P",
+   "extent_m": [
+    33204,
+    -220308,
+    139218,
+    -56918
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2024-05-16",
+    "2024-05-17"
+   ],
+   "bytes_full": 4831838208,
+   "bytes_5m": 800063488
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertp10",
+   "tail": "p837s1487_winter_03pm",
+   "title": "Wiechert P uncontrolled mosaic",
+   "name": "Wiechert P",
+   "extent_m": [
+    37949,
+    -247864,
+    159972,
+    -77197
+   ],
+   "m_per_px": 1.9,
+   "pictures": [
+    "2024-06-12",
+    "2024-06-13"
+   ],
+   "bytes_full": 5905580032,
+   "bytes_5m": 900726784
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertu01",
+   "tail": "p852s1498_summer_01pm",
+   "title": "Wiechert U uncontrolled mosaic",
+   "name": "Wiechert U",
+   "extent_m": [
+    29915,
+    -187418,
+    117310,
+    -65525
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-01-25",
+    "2023-01-25"
+   ],
+   "bytes_full": 957349888,
+   "bytes_5m": 117440512
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertu02",
+   "tail": "p831s1505_summer_11am",
+   "title": "Wiechert U uncontrolled mosaic",
+   "name": "Wiechert U",
+   "extent_m": [
+    87839,
+    -198975,
+    119027,
+    -166585
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-02-21",
+    "2023-02-21"
+   ],
+   "bytes_full": 292552704,
+   "bytes_5m": 35651584
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertu03",
+   "tail": "p847s1499_fall_07am",
+   "title": "Wiechert U uncontrolled mosaic",
+   "name": "Wiechert U",
+   "extent_m": [
+    33306,
+    -199699,
+    127230,
+    -77688
+   ],
+   "m_per_px": 1.6,
+   "pictures": [
+    "2023-04-17",
+    "2023-04-17"
+   ],
+   "bytes_full": 3113851290,
+   "bytes_5m": 329252864
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertu04",
+   "tail": "p826s1493_winter_11am",
+   "title": "Wiechert U uncontrolled mosaic",
+   "name": "Wiechert U",
+   "extent_m": [
+    63034,
+    -276374,
+    167618,
+    -112400
+   ],
+   "m_per_px": 2.0,
+   "pictures": [
+    "2023-08-17",
+    "2023-08-17"
+   ],
+   "bytes_full": 2684354560,
+   "bytes_5m": 450887680
+  },
+  {
+   "kind": "u",
+   "folder": "wiechertu05",
+   "tail": "p850s1492_summer_04pm",
+   "title": "Wiechert U uncontrolled mosaic",
+   "name": "Wiechert U",
+   "extent_m": [
+    26933,
+    -204933,
+    128598,
+    -55860
+   ],
+   "m_per_px": 1.7,
+   "pictures": [
+    "2023-12-18",
+    "2023-12-19"
+   ],
+   "bytes_full": 3221225472,
+   "bytes_5m": 399507456
+  }
+ ]
+}

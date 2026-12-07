@@ -1,5 +1,5 @@
 {
-  "started_utc": "2026-12-07T03:44:46Z",
+  "started_utc": "2026-12-07T08:12:06Z",
   "projection": {
     "chosen_ysign": 1.0,
     "candidates": {
@@ -504,6 +504,68 @@
       ]
     }
   },
+  "photo_psr": {
+    "corr_with_lola_permanent_shadow_593m": {
+      "as placed": 0.4514,
+      "x mirrored": 0.0806,
+      "y mirrored": 0.0696,
+      "turned 180": 0.0379,
+      "x and y swapped": 0.0973
+    },
+    "share_of_permanent_shadow_filled": {
+      "inside_84S": 0.8226,
+      "84S_to_80S": 0.5132
+    },
+    "share_of_pictured_ground_dark_in_other_pictures_160m": {
+      "as placed": 0.8168,
+      "x mirrored": 0.4553,
+      "y mirrored": 0.4504,
+      "turned 180": 0.3994,
+      "x and y swapped": 0.5113,
+      "any ground inside 84S": 0.4223
+    },
+    "shown_as": {
+      "shade_range": [
+        14.0,
+        120.0
+      ],
+      "only_where_other_pictures_darker_than": [
+        18.0,
+        40.0
+      ]
+    },
+    "source": {
+      "product": "LRO LROC NAC south pole permanently shadowed region mosaic, 8-bit stretch, 10 m per pixel (NAC_POLE_PSR_SOUTH_STRETCH)",
+      "credit": "NASA/GSFC/Arizona State University",
+      "citation": "Brown, H. M., et al. (2022), Lunar Polar Volatiles Conference, abstract 5033; Robinson, M. S., et al. (2010), Space Sci. Rev. 150, 81-124",
+      "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_POLE/NAC_POLE_PSR_SOUTH/NAC_POLE_PSR_SOUTH_STRETCH.IMG",
+      "file_size": 3696944006,
+      "etag": "2d49fae3fec02db52824af2717df012d",
+      "last_modified": "2026-08-14T18:25:07.000Z",
+      "label_url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_POLE/NAC_POLE_PSR_SOUTH/NAC_POLE_PSR_SOUTH_STRETCH.xml",
+      "label_sha256": "f247124abdc97063c18c7b18f652322534224810dc2766ceace0ecb672cd0ae9",
+      "image_sha256": "492116fa3f2955070db427b35c795abc39012c1b8567b4c8901eeb1076ee441b",
+      "grid": {
+        "metres_per_pixel": 10.0,
+        "pixels": 60802,
+        "top_left_corner_m": [
+          -304010.0,
+          304010.0
+        ],
+        "row0": "largest y"
+      },
+      "projection": "south polar stereographic, centre 90 S 0 E, sphere 1737400 m, x = rho sin(lon), y = rho cos(lon)",
+      "codes": {
+        "0": "no picture",
+        "1": "too dark to measure",
+        "2": "below the stored range",
+        "3-254": "stretched per PSR, gamma 1.5",
+        "255": "saturated"
+      },
+      "share_with_picture_every_8th_pixel": 0.0743,
+      "fetched_utc": "2026-12-07T04:56:16Z"
+    }
+  },
   "shackleton_check": {
     "lat": -89.67,
     "lon": 129.78,
@@ -513,10 +575,10 @@
     "rim_area_max_elev_m": 1376.0
   },
   "tiles": 2997,
-  "glb_bytes": 405427864,
-  "photo_jpeg_bytes": 256119092,
+  "glb_bytes": 417679960,
+  "photo_jpeg_bytes": 268370933,
   "tileset_json_bytes": 2022510,
-  "finished_utc": "2026-12-07T03:56:34Z",
+  "finished_utc": "2026-12-07T08:27:18Z",
   "cell_size_m": 593.75,
   "levels": 8,
   "vertices_per_tile_edge": 33,
@@ -553,8 +615,8 @@
   "by_level": {
     "0": {
       "tiles": 1,
-      "glb_bytes": 77052,
-      "photo_jpeg_bytes": 27249,
+      "glb_bytes": 77384,
+      "photo_jpeg_bytes": 27582,
       "files_changed": 1,
       "photo_px": {
         "256": 1
@@ -562,8 +624,8 @@
     },
     "1": {
       "tiles": 4,
-      "glb_bytes": 293904,
-      "photo_jpeg_bytes": 94690,
+      "glb_bytes": 296316,
+      "photo_jpeg_bytes": 97105,
       "files_changed": 4,
       "photo_px": {
         "256": 4
@@ -571,45 +633,45 @@
     },
     "2": {
       "tiles": 16,
-      "glb_bytes": 1101944,
-      "photo_jpeg_bytes": 305055,
-      "files_changed": 12,
+      "glb_bytes": 1114280,
+      "photo_jpeg_bytes": 317379,
+      "files_changed": 16,
       "photo_px": {
         "256": 16
       }
     },
     "3": {
       "tiles": 64,
-      "glb_bytes": 4189208,
-      "photo_jpeg_bytes": 1001415,
-      "files_changed": 32,
+      "glb_bytes": 4233264,
+      "photo_jpeg_bytes": 1045488,
+      "files_changed": 43,
       "photo_px": {
         "256": 64
       }
     },
     "4": {
       "tiles": 256,
-      "glb_bytes": 16099212,
-      "photo_jpeg_bytes": 3346706,
-      "files_changed": 88,
+      "glb_bytes": 16235572,
+      "photo_jpeg_bytes": 3483064,
+      "files_changed": 122,
       "photo_px": {
         "256": 256
       }
     },
     "5": {
       "tiles": 1024,
-      "glb_bytes": 61600380,
-      "photo_jpeg_bytes": 10589076,
-      "files_changed": 332,
+      "glb_bytes": 62044316,
+      "photo_jpeg_bytes": 11032967,
+      "files_changed": 316,
       "photo_px": {
         "256": 1024
       }
     },
     "6": {
       "tiles": 1328,
-      "glb_bytes": 260311388,
-      "photo_jpeg_bytes": 194147226,
-      "files_changed": 1328,
+      "glb_bytes": 270989608,
+      "photo_jpeg_bytes": 204825259,
+      "files_changed": 572,
       "photo_px": {
         "128": 96,
         "1024": 1156,
@@ -618,9 +680,9 @@
     },
     "7": {
       "tiles": 304,
-      "glb_bytes": 61754776,
-      "photo_jpeg_bytes": 46607675,
-      "files_changed": 304,
+      "glb_bytes": 62689220,
+      "photo_jpeg_bytes": 47542089,
+      "files_changed": 95,
       "photo_px": {
         "1024": 304
       }
@@ -661,10 +723,10 @@
     },
     "layers": "Elevation, slope, permanent shadow, Sun and Earth: reduced from the LOLA 80 m and 120 m rasters over each finer cell, the same way as level 5. Temperature and ice: each finer cell takes the Diviner triangle whose centre is nearest to the cell centre. Tile summaries: LOLA numbers from the tile's own cells, Diviner numbers from the 593.75 m cells."
   },
-  "tile_files_changed_levels_0_to_5": 469,
-  "tile_files_changed": 2101,
+  "tile_files_changed_levels_0_to_5": 502,
+  "tile_files_changed": 1169,
   "stale_fine_tiles_removed": 0,
-  "build_seconds": 708.1,
+  "build_seconds": 912.2,
   "heights": {
     "cells": 2048,
     "cell_m": 296.875,
