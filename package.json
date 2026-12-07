@@ -1,6 +1,6 @@
 {
   "name": "so-lunar-water-viewer",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "description": "Space Ocean lunar south pole water viewer: 3D Tiles 1.1 tileset with tile metadata from public LRO data",

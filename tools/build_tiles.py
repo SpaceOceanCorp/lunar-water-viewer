@@ -7,15 +7,20 @@ Inputs (public NASA LRO data, see SOURCES.md), all in data-cache/:
   avgvisib_75s_120m_201608_earth.img   LOLA average Earth visibility, 120 m/px
   diviner_prp_south.npz                Diviner polar resource product (tools/fetch_diviner.py)
   wac_south_100m_crop.npy              LROC WAC south polar mosaic, 100 m/px (tools/fetch_wac.py)
+  nac_avg_8m.npy, nac_avg_4m.npy       LROC NAC south pole average mosaic, 8 m/px to 84 S and 4 m/px to
+                                       88.5 S (tools/fetch_nac.py); optional, the WAC picture alone without them
   names/MOON_nomenclature_center_pts.zip  IAU lunar feature names (USGS Gazetteer)
 
 Output (project root):
   tileset.json     3D Tiles 1.1 tileset: schema, tileset metadata, per-tile metadata,
                    statistics, 3DTILES_ellipsoid (Moon sphere, 1737.4 km)
   tiles/L/X/Y.glb  terrain mesh per tile (glTF 2.0, KHR_mesh_quantization normals and texture
-                   coordinates, two custom per-vertex layer attributes, and a grayscale JPEG of the
-                   LROC WAC mosaic as the base color texture: 256 x 256 pixels on levels 0 to 5,
-                   128 x 128 on level 6, 64 x 64 on level 7; the mosaic is 100 m per pixel)
+                   coordinates, two custom per-vertex layer attributes, and a grayscale JPEG picture
+                   of the ground as the base color texture: 256 x 256 pixels on levels 0 to 5; south of
+                   84 S, 1024 x 1024 on tiles with no children (9.3 m per pixel on level 6, 4.6 m on
+                   level 7) and 256 x 256 on level-6 tiles with children; elsewhere on level 6,
+                   128 x 128. The picture is the LROC NAC mosaic south of 84 S, tone-matched to and
+                   faded into the LROC WAC 100 m mosaic, which covers the rest)
   names.json/.js   IAU feature names inside the map square
   build-report.json  checks run during the build (keys written by other tools are kept)
 
@@ -64,8 +69,16 @@ TEX = 256                # photo texture size per tile on levels 0..5 (pixels)
 # Finer levels near the pole. "limit": a tile one level up is split in four when any part of it lies
 # south of this latitude. "tex": photo texture size; 128 and 64 pixels keep level 5's 74 m per pixel,
 # which is already finer than the 100 m mosaic.
-FINE = {6: {"limit": -85.0, "tex": 128},
+FINE = {6: {"limit": -84.0, "tex": 128},
         7: {"limit": -88.7, "tex": 64}}
+# Where the LROC NAC mosaic (8 m per pixel south of 84 S, 4 m per pixel south of 88.5 S) is under a tile,
+# tiles with no children get NAC_TEX pixels (9.3 m per pixel on level 6, 4.6 m on level 7) and tiles with
+# children get INNER_TEX (37 m on level 6), so a tile's texture is never coarser than the picture under it.
+NAC_TEX = 1024
+INNER_TEX = 256
+NAC_EDGE_LAT = -84.0     # the NAC mosaic's outer edge
+NAC_FADE_M = 6000.0      # NAC fades in over this width inside its edge, so the change of picture never shows as a line
+NAC_EDGE_RHO = 2 * R * math.tan(math.radians(NAC_EDGE_LAT + 90.0) / 2)
 FINE_PAD = 2             # cells kept around a fine window so edge vertices and normals see real neighbours
 PHOTO_GAMMA = 0.6        # brightens the dark polar ground; 1.0 would be linear in reflectance
 
@@ -297,6 +310,7 @@ class Photo:
             h, w = b.shape[0] // 2 * 2, b.shape[1] // 2 * 2
             self.levels.append(b[:h, :w].reshape(h // 2, 2, w // 2, 2).mean((1, 3)))
         self.sx, self.sy = 1.0, 1.0   # axis signs, set by check_photo()
+        self.nac = None               # NacPhoto, set in main() when its files are in data-cache
 
     def pix(self, x, y):
         """Fractional (row, col) in the level-0 crop for stereographic x, y (m)."""
@@ -311,17 +325,92 @@ class Photo:
         f = 2 ** k
         return map_coordinates(self.levels[k], [(r + 0.5) / f - 0.5, (c + 0.5) / f - 0.5], order=1, mode="nearest")
 
-    def to_u8(self, v):
-        return np.clip(np.rint(255 * np.clip(v / self.white, 0, 1) ** PHOTO_GAMMA), 0, 255).astype(np.uint8)
+    def shade(self, X, Y, size_m):
+        """Shade 0..255 (float) at points X, Y for texels of size_m: the WAC picture, and over it the
+        NAC picture wherever NAC has one, fading in over NAC_FADE_M inside the NAC edge."""
+        out = 255 * np.clip(self.sample(X.ravel(), Y.ravel(), size_m).reshape(X.shape) / self.white, 0, 1) ** PHOTO_GAMMA
+        if self.nac is not None and self.nac.lut_y is not None:
+            v, m = self.nac.sample(X, Y, size_m)
+            w = m * np.clip((NAC_EDGE_RHO - np.hypot(X, Y)) / NAC_FADE_M, 0, 1)
+            out = out * (1 - w) + self.nac.tone_map(v) * w
+        return out
 
     def tile_jpeg(self, L, tx, ty, tex=TEX):
         w = 2 * B / 2 ** L
         t = (np.arange(tex) + 0.5) / tex * w
         X, Y = np.meshgrid(-B + tx * w + t, B - ty * w - t)   # image row 0 = the tile's top (largest y)
-        img = self.to_u8(self.sample(X.ravel(), Y.ravel(), w / tex).reshape(tex, tex))
+        img = np.clip(np.rint(self.shade(X, Y, w / tex)), 0, 255).astype(np.uint8)
         buf = io.BytesIO()
         Image.fromarray(img, "L").save(buf, "JPEG", quality=82, optimize=True)
         return buf.getvalue()
+
+
+def nac_halve(a, path):
+    """2 x 2 means of the picture pixels (0 = no picture) of a square uint8 raster, saved as .npy and reused."""
+    n = a.shape[0] // 2
+    if path.exists():
+        b = np.load(path, mmap_mode="r")
+        if b.shape == (n, n):
+            return b
+    b = np.lib.format.open_memmap(path, "w+", np.uint8, (n, n))
+    for r in range(0, n, 1024):
+        q = np.asarray(a[2 * r: 2 * min(r + 1024, n), : 2 * n], np.float32).reshape(-1, 2, n, 2)
+        cnt = (q > 0).sum((1, 3))
+        b[r: r + q.shape[0]] = np.where(cnt > 0, np.rint(q.sum((1, 3)) / np.maximum(cnt, 1)), 0).astype(np.uint8)
+    b.flush()
+    return b
+
+
+class NacPhoto:
+    """The LROC NAC south pole average mosaic (tools/fetch_nac.py): 8 m per pixel to 84 S, 4 m per pixel
+    to 88.5 S, and 2 x 2 means of the 8 m grid up to 512 m for coarser texels. Pixel value 0 = no picture.
+    Values are the mosaic's 8-bit numbers; tone_map() turns them into the shade the WAC picture would show."""
+
+    def __init__(self):
+        meta = json.loads((CACHE / "nac_avg.source.json").read_text())
+        self.meta = meta
+        g4, g8 = meta["grids"]["4m"], meta["grids"]["8m"]
+        self.fine = (4.0, float(g4["half_width_m"]), np.load(CACHE / g4["file"], mmap_mode="r"))
+        a = np.load(CACHE / g8["file"], mmap_mode="r")
+        self.levels = [(8.0, float(g8["half_width_m"]), a)]
+        while self.levels[-1][0] < 512:
+            s = self.levels[-1][0] * 2
+            a = nac_halve(a, CACHE / f"nac_avg_{s:.0f}m.npy")
+            self.levels.append((s, float(g8["half_width_m"]), a))
+        self.lut_x = np.arange(256, dtype=np.float32)
+        self.lut_y = None   # set by match_nac()
+
+    @staticmethod
+    def _one(level, X, Y):
+        scale, half, arr = level
+        n = arr.shape[0]
+        r = (half - Y) / scale - 0.5
+        c = (X + half) / scale - 0.5
+        inside = (r > -1) & (r < n) & (c > -1) & (c < n)
+        if not inside.any():
+            return np.zeros(X.shape, np.float32), np.zeros(X.shape, np.float32)
+        r0, r1 = max(int(np.floor(r[inside].min())), 0), min(int(np.ceil(r[inside].max())) + 2, n)
+        c0, c1 = max(int(np.floor(c[inside].min())), 0), min(int(np.ceil(c[inside].max())) + 2, n)
+        win = np.asarray(arr[r0:r1, c0:c1], np.float32)
+        at = [r - r0, c - c0]
+        v = map_coordinates(win, at, order=1, mode="constant", cval=0.0)
+        m = map_coordinates((win > 0).astype(np.float32), at, order=1, mode="constant", cval=0.0)
+        v = np.where(m > 1e-3, v / np.maximum(m, 1e-3), 0.0).astype(np.float32)
+        return v, np.where(m > 1e-3, m, 0.0).astype(np.float32)
+
+    def sample(self, X, Y, size_m):
+        """(mosaic value, weight 0..1) at points X, Y, from the level whose pixels are just finer than size_m."""
+        lv = [l for l in self.levels if l[0] <= size_m]
+        v, m = self._one(lv[-1] if lv else self.levels[0], X, Y)
+        if size_m < 8.0:
+            v4, m4 = self._one(self.fine, X, Y)
+            wsum = m4 + m * (1 - m4)
+            v = np.where(wsum > 0, (v4 * m4 + v * m * (1 - m4)) / np.maximum(wsum, 1e-6), 0.0).astype(np.float32)
+            m = wsum.astype(np.float32)
+        return v, m
+
+    def tone_map(self, v):
+        return np.interp(v, self.lut_x, self.lut_y).astype(np.float32)
 
 
 def check_photo(photo: Photo, g):
@@ -344,6 +433,48 @@ def check_photo(photo: Photo, g):
     return {"chosen_signs": list(best), "white_reflectance": photo.white, "gamma": PHOTO_GAMMA,
             "candidates": {f"{a:+.0f},{b:+.0f}": v for (a, b), v in scores.items()},
             "source": {k2: photo.meta[k2] for k2 in ("product_id", "product_version", "url", "sha256_of_range")}}
+
+
+def check_nac(photo: Photo, nac: NacPhoto):
+    """Check that the NAC mosaic lines up with the WAC picture and set its tone table.
+    Both are sampled every 400 m inside the NAC edge (2 km in) where both have a picture. The NAC
+    picture as placed must match the WAC picture better than any mirrored or turned copy of it.
+    Tone: the NAC picture keeps its own tones (the 8-bit stretch of the LROC files) times one gain, fitted
+    so that the brighter 40% of the ground (60th to 99.5th percentile, sunlit ground) is as bright as in
+    the WAC picture. Matching every percentile instead would crush NAC's partly lit gray ground, because
+    the WAC picture is one Sun angle with long black shadows and the NAC average is many."""
+    S = 400.0
+    k = np.arange(-NAC_EDGE_RHO, NAC_EDGE_RHO, S) + S / 2
+    X, Y = np.meshgrid(k, -k)
+    wac = 255 * np.clip(photo.sample(X.ravel(), Y.ravel(), S).reshape(X.shape) / photo.white, 0, 1) ** PHOTO_GAMMA
+    inside = np.hypot(X, Y) < NAC_EDGE_RHO - 2000
+    variants = {"as placed": (X, Y), "x mirrored": (-X, Y), "y mirrored": (X, -Y),
+                "turned 180": (-X, -Y), "x and y swapped": (Y, X)}
+    corr = {}
+    for name, (xx, yy) in variants.items():
+        v, m = nac.sample(xx, yy, S)
+        ok = inside & (m > 0.99)
+        corr[name] = round(float(np.corrcoef(v[ok], wac[ok])[0, 1]), 4)
+        if name == "as placed":
+            v0, m0, ok0 = v, m, ok
+    q = np.linspace(0.60, 0.995, 80)
+    qn, qw = np.quantile(v0[ok0], q), np.quantile(wac[ok0], q)
+    gain = float((qn * qw).sum() / (qn * qn).sum())
+    nac.lut_y = np.clip(nac.lut_x * gain, 0, 255).astype(np.float32)
+    after = nac.tone_map(v0[ok0])
+    pct = (0.1, 0.25, 0.5, 0.75, 0.9, 0.99)
+    return {"corr_with_wac_400m": corr,
+            "cells_compared": int(ok0.sum()),
+            "share_of_ground_inside_84S_with_nac_picture": round(float((m0[inside] > 0.99).mean()), 4),
+            "tone_gain": round(gain, 4),
+            "percentiles_compared": {f"{p:g}": {"wac_shade": round(float(np.quantile(wac[ok0], p)), 1),
+                                                "nac_shade": round(float(np.quantile(after, p)), 1)} for p in pct},
+            "shade_difference_after_tone_table": {"mean_abs": round(float(np.abs(after - wac[ok0]).mean()), 2),
+                                                  "p95_abs": round(float(np.quantile(np.abs(after - wac[ok0]), 0.95)), 2)},
+            "source": {"product": nac.meta["product"], "credit": nac.meta["credit"], "listing": nac.meta["listing"],
+                       "fetched_utc": nac.meta["fetched_utc"],
+                       "blocks_read": [{"file": blk["file"], "level_m": round(blk["level_m"][0], 5), "byte_range": blk["byte_range"],
+                                        "sha256": blk["sha256"]} for g in nac.meta["grids"].values() for blk in g["blocks"]]}}
 
 
 # ---------------------------------------------------------------- levels
@@ -723,6 +854,19 @@ def main():
     print("photo check:", {k: report["photo"][k] for k in ("chosen_signs", "candidates")}, flush=True)
     if report["photo"]["candidates"]["%+.0f,%+.0f" % tuple(report["photo"]["chosen_signs"])]["corr_with_lola_sunlight"] < 0.3:
         raise SystemExit("The LROC mosaic does not line up with LOLA sunlight; stop and check its projection.")
+    if (CACHE / "nac_avg.source.json").exists():
+        nac = NacPhoto()
+        report["photo_nac"] = check_nac(photo, nac)
+        c = report["photo_nac"]["corr_with_wac_400m"]
+        print("NAC check:", c, report["photo_nac"]["shade_difference_after_tone_table"], flush=True)
+        # The two pictures are lit differently (one Sun angle against an average of many), so they agree
+        # only so far (0.55 when built); what shows the placement is how far it beats every other way round.
+        if c["as placed"] < 0.4 or c["as placed"] < max(v for kk, v in c.items() if kk != "as placed") + 0.25:
+            raise SystemExit("The LROC NAC mosaic does not line up with the WAC picture; stop and check its placement.")
+        photo.nac = nac
+    else:
+        report["photo_nac"] = "not used: data-cache/nac_avg.source.json is missing (run tools/fetch_nac.py)"
+        print("NAC mosaic not in data-cache; tiles get the WAC picture only", flush=True)
 
     # sanity: Shackleton's centre should be low and almost all in permanent shadow
     sh = next((f for f in NAMES if f["name"] == "Shackleton"), None)
@@ -754,10 +898,18 @@ def main():
         # 593.75 m apart, so its skirt hangs as deep as a level-5 skirt.
         skirt = CS if fine else max(300.0, lat[L]["spacing"])
         P, Nn, A, Bq, UV, idx = tile_mesh(lat[L], tx, ty, skirt)
-        jpeg = photo.tile_jpeg(L, tx, ty, FINE[L]["tex"] if fine else TEX)
+        kids = L < LEVELS - 1 or (tx, ty) in split.get(L, ())
+        if not fine:
+            tex = TEX
+        elif photo.nac is not None and reaches_south(L, tx, ty, NAC_EDGE_LAT):
+            tex = INNER_TEX if kids else NAC_TEX
+        else:
+            tex = FINE[L]["tex"]
+        jpeg = photo.tile_jpeg(L, tx, ty, tex)
         data = make_glb(P, Nn, A, Bq, UV, idx, jpeg)
         wanted.add(rel)
-        bl = by_level.setdefault(L, {"tiles": 0, "glb_bytes": 0, "photo_jpeg_bytes": 0, "files_changed": 0})
+        bl = by_level.setdefault(L, {"tiles": 0, "glb_bytes": 0, "photo_jpeg_bytes": 0, "files_changed": 0, "photo_px": {}})
+        bl["photo_px"][str(tex)] = bl["photo_px"].get(str(tex), 0) + 1
         bl["tiles"] += 1; bl["glb_bytes"] += len(data); bl["photo_jpeg_bytes"] += len(jpeg)
         bl["files_changed"] += int(put_bytes(ROOT / rel, data, dry))
         k = M // 2 ** L
@@ -773,7 +925,6 @@ def main():
         for kk, v in props.items():
             if isinstance(v, (int, float)):
                 s = stats.setdefault(kk, [v, v]); s[0] = min(s[0], v); s[1] = max(s[1], v)
-        kids = L < LEVELS - 1 or (tx, ty) in split.get(L, ())
         t = {"boundingVolume": {"box": obb(P)},
              "geometricError": round(lat[L]["spacing"], 2) if kids else 0.0,
              "refine": "REPLACE", "content": {"uri": rel},
@@ -821,7 +972,7 @@ def main():
     fine_report = {}
     for L in sorted(FINE):
         fine_report[str(L)] = {"split_south_of_lat_deg": FINE[L]["limit"], "parents_split": len(split[L - 1]),
-                               "photo_px": FINE[L]["tex"], **fine_notes[L]}
+                               "photo_px_tiles": by_level[L]["photo_px"], **fine_notes[L]}
     fine_report["layers"] = ("Elevation, slope, permanent shadow, Sun and Earth: reduced from the LOLA 80 m and 120 m "
                              "rasters over each finer cell, the same way as level 5. Temperature and ice: each finer cell "
                              "takes the Diviner triangle whose centre is nearest to the cell centre. Tile summaries: LOLA "
@@ -830,7 +981,7 @@ def main():
     report.update({"tiles": count, "glb_bytes": total_bytes, "photo_jpeg_bytes": jpeg_bytes, "tileset_json_bytes": len(tjs), "finished_utc": built,
                    "cell_size_m": CS, "levels": LEVELS + len(FINE), "vertices_per_tile_edge": N + 1,
                    "whole_map_levels": LEVELS, "finest_cell_size_m": 2 * B / (N * 2 ** max(FINE)),
-                   "photo_px": {**{str(L): TEX for L in range(LEVELS)}, **{str(L): FINE[L]["tex"] for L in FINE}},
+                   "photo_px": {str(L): by_level[L]["photo_px"] for L in sorted(by_level)},
                    "by_level": {str(L): by_level[L] for L in sorted(by_level)},
                    "fine_levels": fine_report,
                    "tile_files_changed_levels_0_to_5": low_changed,

@@ -24,7 +24,7 @@ The page needs a browser with WebGL (any current Edge, Chrome, Firefox or Safari
 
 ## Use it
 
-1. **Color the map by:** pick a layer. **Photo (LRO camera)** shows the ground as the LRO Wide Angle Camera saw it. Per-point layers (shadow, sunlight, Earth view, temperature, depth to stable ice, slope) color every spot on the ground. Per-tile layers color each tile by one of its metadata values.
+1. **Color the map by:** pick a layer. **Photo (LRO camera)** shows the ground as LRO's cameras saw it: south of 84 S the Narrow Angle Camera mosaic, sharp to about 9 m (4.6 m south of 88.5 S); farther north the Wide Angle Camera mosaic (100 m). Per-point layers (shadow, sunlight, Earth view, temperature, depth to stable ice, slope) color every spot on the ground. Per-tile layers color each tile by one of its metadata values.
 2. **Click the ground** to read that spot and the summary of the tile it sits in. Hover any underlined word for what it means.
 3. **Move around:** drag to turn, scroll or use the **+** and **−** buttons (bottom right of the map) to zoom toward or away from the middle of the view, and **Reset view** to go back above the pole.
 4. **Find sites:** set how much buried ice, cold traps, sunlight, Earth view and gentle ground matter. Each tile about 19 km wide gets a score from 0 to 100, and the top ten are listed. Click one to fly there.
@@ -49,7 +49,7 @@ Planned landings, the Artemis III regions and the moonquake are shown at approxi
 | `index.html` | The viewer page (guide, controls, details panel). |
 | `app.js` | The viewer code, bundled: three.js 0.187.0 and NASA-AMMOS 3DTilesRendererJS 0.5.4 plus `src/main.js`. |
 | `tileset.json` | The 3D Tiles 1.1 tileset: schema, tileset metadata, per-tile metadata, statistics. |
-| `tiles/L/X/Y.glb` | One glTF 2.0 terrain mesh per tile with its LRO camera picture, 2,565 tiles in 8 levels. |
+| `tiles/L/X/Y.glb` | One glTF 2.0 terrain mesh per tile with its LRO camera picture, 2,997 tiles in 8 levels. |
 | `tools/make_offline.py` | Writes script copies of the map files (not stored in the repository) so the page also works when opened from disk. |
 | `heights.png` | LOLA heights on 296.875 m cells, for true shadows, the spot report and the measure tool. |
 | `hydrogen.json`, `hydrogen.js` | Lunar Prospector hydrogen, 0.5 degree bins from 90 S to 75 S. |
@@ -59,7 +59,7 @@ Planned landings, the Artemis III regions and the moonquake are shown at approxi
 | `names.json`, `names.js` | 76 IAU feature names inside the map square. |
 | `sites.json`, `sites.js` | 17 pins: landings, impacts, planned landings, Artemis III regions and the moonquake, each with its source. |
 | `build-report.json` | Checks run during the build (see below). |
-| `tools/` | Scripts that download the data and build the tileset (`fetch_lola.ps1`, `fetch_diviner.py`, `fetch_wac.py`, `build_tiles.py`), the pins (`build_sites.mjs`), and check the Sun position (`check_sun.mjs`). |
+| `tools/` | Scripts that download the data and build the tileset (`fetch_lola.ps1`, `fetch_diviner.py`, `fetch_wac.py`, `fetch_nac.py`, `build_tiles.py`), the pins (`build_sites.mjs`), and check the Sun position (`check_sun.mjs`). |
 | `src/` | Viewer source: `main.js` (the page), `sun.js` (where the Sun and Earth are over the Moon at a given time), `geo.js` (map projection), `heights.js` and `light.js` (heights and true shadows), `spot.js` (a spot's skyline and year), `tour.js` (the tour stops). |
 | `tools/build_heights.py`, `tools/build_hydrogen.mjs`, `tools/build_ice_seen.mjs`, `tools/check_light.mjs` | Build `heights.png`, the hydrogen and ice files, and check the shadows against LOLA. |
 | `SOURCES.md` | Data sources, file checksums and citations. |
@@ -71,9 +71,9 @@ Planned landings, the Artemis III regions and the moonquake are shown at approxi
 ## The tileset
 
 - **Area:** a square 608 km on a side, centered on the south pole, in south polar stereographic coordinates on a 1737.4 km sphere (the reference all these LOLA and Diviner products use). Its edges reach about 80 degrees south at the middle of each side.
-- **Quadtree:** 8 levels (0 to 7), 2,565 tiles. Levels 0 to 5 cover the whole map (1,365 tiles, cells down to 593.75 m). Level 6 (896 tiles, 296.875 m cells) and level 7 (304 tiles, 148.4375 m cells) cover only ground near the pole; `build-report.json` lists the limits. Each tile is 32 x 32 cells (33 x 33 vertices) plus a skirt that hides cracks between levels.
+- **Quadtree:** 8 levels (0 to 7), 2,997 tiles. Levels 0 to 5 cover the whole map (1,365 tiles, cells down to 593.75 m). Level 6 (1,328 tiles, 296.875 m cells) and level 7 (304 tiles, 148.4375 m cells) cover only ground near the pole; `build-report.json` lists the limits. Each tile is 32 x 32 cells (33 x 33 vertices) plus a skirt that hides cracks between levels.
 - **Meshes:** positions in metres relative to each tile's center (glTF node translation), normals and texture coordinates quantized with `KHR_mesh_quantization`, 16-bit indices.
-- **Picture:** each tile's material has a 256 x 256 grayscale JPEG base color texture cut from the LROC WAC south polar mosaic (100 m per pixel): about 75 m per pixel on the finest tiles. Any glTF viewer shows it.
+- **Picture:** each tile's material has a grayscale JPEG base color texture. South of 84 S it is cut from the LROC NAC south pole mosaic (an average of 18,323 Narrow Angle Camera images), read at 8 m per pixel and at 4 m south of 88.5 S: tiles with no children there get 1024 x 1024 pixels, 9.3 m per pixel on level 6 and 4.6 m on level 7. Elsewhere it is cut from the LROC WAC south polar mosaic (100 m per pixel): 256 x 256 pixels on levels 0 to 5, about 74 m per pixel on level 5. The NAC picture fades in over 6 km inside 84 S. Between about 84 S and 85 S some ground shows streaks that are in the NAC mosaic itself. Any glTF viewer shows it.
 - **Per-vertex layers:** two custom glTF attributes, 4 unsigned bytes each:
   - `_LAYERS_A` = permanent shadow share x 255, sunlight share x 255, Earth view share x 255, slope in degrees x 4.
   - `_LAYERS_B` = hottest yearly temperature in K / 2, depth to stable ice (0 to 250 = 0 to 3 m; 255 = not within reach), cold-trap share x 255, surface-ice share x 255.
@@ -86,17 +86,18 @@ NASA-AMMOS 3DTilesRendererJS draws the meshes and reads `3DTILES_ellipsoid`. It 
 ## Checks
 
 - **3D Tiles validator** (CesiumGS `3d-tiles-validator`) on `tileset.json` and its tile contents: 0 errors, 1 warning (`3DTILES_ellipsoid` is an extension the validator does not know). Report: `checks/3d-tiles-validator-report.json`.
-- **glTF validator** (Khronos `gltf-validator`) on 27 sampled tiles from levels 0 to 7: 0 errors, 0 warnings. Report: `checks/gltf-validator-report.json`.
+- **glTF validator** (Khronos `gltf-validator`) on 31 sampled tiles from levels 0 to 7: 0 errors, 0 warnings. Report: `checks/gltf-validator-report.json`.
 - **Unit tests:** `npm test` runs 84 tests of the map projection, the Sun and Earth positions, height reading, the spot report, the hydrogen lookup and PNG reading: all pass.
 - **True shadows:** `tools/check_light.mjs` compares the page's sunlight math with the LOLA permanent shadow map at 64,516 points: the same answer at 99.1% of them (`checks/light-check.json`). In headless Edge at 2026-12-06 06:00 UTC, the floor of Shackleton reads dark and the ridge toward de Gerlache reads lit.
-- **Opened from disk** (file://, after `tools/make_offline.py`) in headless Microsoft Edge with no special settings: all five scripts run, the names, pins, hydrogen and ice data load, the heights for true shadows load, and 418 tiles near Shackleton load with none failed.
+- **Opened from disk** (file://, after `tools/make_offline.py`) in headless Microsoft Edge with no special settings: all five scripts run, the names, pins, hydrogen and ice data load, the heights for true shadows load, and 222 tiles near Shackleton load with none failed.
 - **Map projection:** 200,000 Diviner points have their own altitude. Compared with the LOLA elevation at the same spot, they agree with a correlation of 0.9996 and a median difference of 28 m. The opposite axis direction gives -0.29, so the orientation is confirmed.
 - **Shackleton crater** (89.67 S, 129.78 E): floor at -2,781 m, fully in permanent shadow, hottest temperature 81.6 K; rim area up to +1,376 m.
 - **Diviner coverage:** all 2,880,000 Diviner triangles fall inside the map square; no finest cell is empty.
-- **Photo orientation:** in the build, the camera picture as placed correlates with LOLA sunlight at 0.42 (mirrored placements: 0.05 to 0.11), and permanently shadowed ground is dark in it (reflectance 0.0027 against 0.036 elsewhere). In the viewer, in two test views (41 and 46 tiles), the picture as mapped correlates with the tiles' own sunlight values at 0.63 and 0.57; flipped inside each tile it would be 0.22 to 0.46.
+- **Photo orientation:** in the build, the camera picture as placed correlates with LOLA sunlight at 0.42 (mirrored placements: 0.05 to 0.11), and permanently shadowed ground is dark in it (reflectance 0.0027 against 0.036 elsewhere). In the viewer, in two test views (41 and 46 tiles), the picture as mapped correlates with the tiles' own sunlight values at 0.63 and 0.57; flipped inside each tile it would be 0.22 to 0.46. The NAC picture, sampled every 400 m inside 84 S, correlates with the WAC picture at 0.55 as placed and 0.04 to 0.15 mirrored, turned or swapped (the two are lit differently, so they cannot agree fully).
 - **Sun position:** `tools/check_sun.mjs` compares `src/sun.js` with NASA JPL Horizons over 122 dates in 2026: largest differences 0.008 degrees in longitude and 0.027 degrees in latitude.
 - **Pins:** `tools/build_sites.mjs` stops if either downloaded source file differs from the one checked here (SHA-256 in `SOURCES.md`). Every pin is inside the map square.
 - **Height stretch:** in headless Edge, all shown tiles stretch to 4x and back to 1x, and the height read at IM-2 stays 5.31 km at both.
+- **Sharper pictures:** in headless Edge, in the photo view, zoomed in at Shackleton, de Gerlache, Amundsen, the ridge at 89.45 S, 222.69 E and Mons Malapert, the tiles shown carry the 1024 x 1024 NAC pictures, drawn with 8x anisotropic filtering, and no tile fails.
 
 ## Data notes
 
@@ -123,6 +124,10 @@ python -I tools/fetch_wac.py
 ```
 
 ```powershell
+python -I tools/fetch_nac.py
+```
+
+```powershell
 python -I tools/build_tiles.py
 ```
 
@@ -138,7 +143,7 @@ npm install
 npm run build
 ```
 
-`fetch_lola.ps1` downloads about 470 MB of LOLA images and the IAU name list into `data-cache\` and checks each file against the SHA-256 this map was built from. `fetch_diviner.py` streams the 605 MB Diviner table and keeps only the columns used (about 70 MB). `fetch_wac.py` downloads about 450 MB of the 1.39 GB camera mosaic, only the rows the map needs. Python needs NumPy, SciPy and Pillow. The build takes a few minutes. Run `python -I tools/make_offline.py` afterwards if you want to open the page straight from disk.
+`fetch_lola.ps1` downloads about 470 MB of LOLA images and the IAU name list into `data-cache\` and checks each file against the SHA-256 this map was built from. `fetch_diviner.py` streams the 605 MB Diviner table and keeps only the columns used (about 70 MB). `fetch_wac.py` downloads about 450 MB of the 1.39 GB camera mosaic, only the rows the map needs. `fetch_nac.py` downloads 3.24 GB of the 223 GB NAC mosaic files, only their 8 m and 4 m levels, one request at a time. Python needs NumPy, SciPy and Pillow. The build takes a few minutes. Run `python -I tools/make_offline.py` afterwards if you want to open the page straight from disk.
 
 `npm run build` bundles `app.js` and then adds a fingerprint of each script to its link in `index.html` (`tools/stamp_html.mjs`), for example `app.js?v=8be1f1c7fe`. Browsers keep files from GitHub Pages for 10 minutes, and a normal reload can fetch a new page but reuse old saved scripts. The fingerprint changes whenever a script changes, so a new page always gets its matching scripts.
 

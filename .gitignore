@@ -6,3 +6,4 @@ notes/
 *.glb.js
 tileset.json.js
 heights.png.js
+__pycache__/

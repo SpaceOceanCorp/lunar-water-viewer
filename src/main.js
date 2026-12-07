@@ -158,7 +158,7 @@ const ICE_CYAN = hex( '#5fe8ff' );
 //   _LAYERS_B = max temperature (K / 2), ice depth code, cold-trap share, ice-at-surface share
 const POINT_MODES = {
 	terrain: { label: 'Terrain only', help: 'Plain ground, lit by the light you set below.' },
-	photo: { label: 'Photo (LRO camera)', help: 'The ground as the Lunar Reconnaissance Orbiter\'s Wide Angle Camera saw it: a mosaic of many pictures (LROC WAC, NASA/GSFC/Arizona State University). Near the pole the Sun is always low, so long shadows are part of the pictures, and ground in permanent shadow is black. The light sliders do not change this view.' },
+	photo: { label: 'Photo (LRO camera)', help: 'The ground as the Lunar Reconnaissance Orbiter\'s cameras saw it (LROC, NASA/GSFC/Arizona State University). South of 84 S: the Narrow Angle Camera, an average of 18,323 pictures, sharp to about 9 m (about 4.6 m south of 88.5 S), so only ground in permanent shadow is black. Farther north: the Wide Angle Camera mosaic, 100 m, one low Sun angle with long shadows. The light sliders do not change this view.' },
 	psr: { label: 'Permanent shadow', ramp: null, legend: [ '#c5c5c5', '#2a5cff' ], lo: 'sunlit', hi: 'never sunlit',
 		help: 'Blue ground never sees the Sun (LOLA, Mazarico et al. 2011). These craters are where water ice can survive.' },
 	sun: { label: 'Sunlight (% of time)', ramp: 'sun', lo: '0%', hi: '100%',
@@ -642,7 +642,13 @@ tiles.addEventListener( 'load-model', ( { scene: s, tile } ) => {
 		o.geometry.setAttribute( 'color', new BufferAttribute( new Float32Array( n * 3 ), 3 ) );
 		// the renderer frees the tile's own textures when it drops the tile; the photo material is freed below
 		const map = o.material && o.material.map;
-		if ( map ) o.userData.photo = patchMaterial( new MeshBasicMaterial( { map, side: DoubleSide } ), false );
+		if ( map ) {
+
+			// sharper pictures on ground seen at a slant (read when the texture is first sent to the GPU)
+			map.anisotropy = Math.min( 8, renderer.capabilities.getMaxAnisotropy() );
+			o.userData.photo = patchMaterial( new MeshBasicMaterial( { map, side: DoubleSide } ), false );
+
+		}
 		if ( o.material && o.material.dispose ) o.material.dispose();
 		prepareHeights( o );
 		applyHeights( o );
